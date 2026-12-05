@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0B0914">
-<title>Corrupted Coffee • ZP6 & Cafec Brew Widget</title>
+<title>Corrupted Coffee • Brew Engine & Coffee Wiki</title>
 <link id="favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0914'/%3E%3Cellipse cx='32' cy='32' rx='14' ry='21' transform='rotate(-24 32 32)' fill='%23A855F7'/%3E%3Cpath d='M25 16 L35 29 L27 35 L38 48' stroke='%230B0914' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <link id="apple-icon-link" rel="apple-touch-icon" href="">
 <link id="manifest-link" rel="manifest" href="">
@@ -19,15 +19,15 @@
   :root {
     /* DARK THEME (DEFAULT) - Obsidian & Vibrant Violet */
     --bg: #0B0914;
-    --bg-glow: radial-gradient(circle at 15% 0%, rgba(157, 78, 221, 0.22), transparent 55%),
-               radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.12), transparent 45%);
+    --bg-glow: radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.24), transparent 55%),
+               radial-gradient(circle at 92% 18%, rgba(56, 189, 248, 0.14), transparent 45%);
     --surface: #141022;
     --surface-2: #1D1731;
     --surface-3: #271F42;
     --border: rgba(168, 85, 247, 0.22);
-    --border-strong: rgba(192, 132, 252, 0.42);
+    --border-strong: rgba(192, 132, 252, 0.44);
     --ink: #F8F6FC;
-    --ink-secondary: #C5BDD9;
+    --ink-secondary: #C7BFD9;
     --ink-muted: #8E83A8;
 
     /* Brand & Paper Accents */
@@ -45,15 +45,15 @@
     --rescue: #FB7185;       /* Vibrant Coral-Rose (Plan B) */
     --rescue-bg: rgba(251, 113, 133, 0.14);
 
-    --nav-bg: rgba(16, 12, 29, 0.92);
+    --nav-bg: rgba(16, 12, 29, 0.94);
     --shadow: 0 12px 32px rgba(4, 2, 12, 0.55);
   }
 
   [data-theme="light"] {
     /* LIGHT THEME (SHAREABLE) - Alabaster & Royal Violet */
     --bg: #F5F2FB;
-    --bg-glow: radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.10), transparent 55%),
-               radial-gradient(circle at 90% 15%, rgba(14, 165, 233, 0.08), transparent 45%);
+    --bg-glow: radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.10), transparent 55%),
+               radial-gradient(circle at 92% 18%, rgba(14, 165, 233, 0.08), transparent 45%);
     --surface: #FFFFFF;
     --surface-2: #EFEBF9;
     --surface-3: #E4DDF5;
@@ -94,19 +94,18 @@
     background-image: var(--bg-glow);
     background-attachment: fixed;
     color: var(--ink);
-    line-height: 1.45;
+    line-height: 1.48;
     -webkit-font-smoothing: antialiased;
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(86px + env(safe-area-inset-bottom));
   }
 
-  /* App Wrapper centered for Phone & Tablet */
   .app-shell {
-    max-width: 540px;
+    max-width: 560px;
     margin: 0 auto;
     padding: 0 14px;
   }
 
-  /* Sticky Top Header */
+  /* Sticky Header */
   .app-header {
     position: sticky;
     top: 0;
@@ -171,11 +170,9 @@
     transition: transform 0.1s ease, background 0.15s ease;
   }
 
-  .icon-btn:active {
-    transform: scale(0.95);
-  }
+  .icon-btn:active { transform: scale(0.95); }
 
-  /* Compact Baseline Pills */
+  /* Compact Baseline Strip */
   .baseline-strip {
     display: flex;
     gap: 6px;
@@ -210,17 +207,16 @@
 
   /* Views */
   .view-section { display: none; }
-  .view-section.active { display: block; animation: fadeIn 0.18s ease; }
+  .view-section.active { display: block; animation: fadeIn 0.16s ease; }
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Bean Selector Dropdown + Quick Pills */
   .selector-label {
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ink-muted);
@@ -230,6 +226,7 @@
     align-items: center;
   }
 
+  /* Dropdown */
   .select-box {
     position: relative;
     margin-bottom: 10px;
@@ -245,7 +242,7 @@
     padding: 12px 42px 12px 14px;
     color: var(--ink);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     cursor: pointer;
     box-shadow: var(--shadow);
@@ -265,40 +262,38 @@
     color: var(--violet-bright);
   }
 
-  /* Horizontal Quick Bean Pills */
-  .quick-beans {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-bottom: 14px;
-    padding-bottom: 2px;
-  }
-  .quick-beans::-webkit-scrollbar { display: none; }
-
-  .q-bean {
-    flex: 0 0 auto;
-    min-height: 36px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
+  /* Roast Level Selector (Removes personal bias - covers all roast profiles) */
+  .roast-switch {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
     background: var(--surface);
-    color: var(--ink-secondary);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+
+  .roast-btn {
+    min-height: 36px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--ink-muted);
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
-  .q-bean.active {
-    background: var(--violet);
-    color: #FFFFFF;
-    border-color: var(--violet);
-    box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
+  .roast-btn.active {
+    background: var(--surface-3);
+    color: var(--violet-bright);
+    border: 1px solid var(--border-strong);
   }
 
-  /* Segmented Control: Plan A vs Plan B */
+  /* Plan A / Plan B Segmented Control */
   .plan-switch {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -307,7 +302,7 @@
     padding: 5px;
     border-radius: 14px;
     border: 1px solid var(--border);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .plan-btn {
@@ -344,9 +339,9 @@
     background: var(--surface);
     border: 1.5px solid var(--border-strong);
     border-radius: 20px;
-    padding: 18px;
+    padding: 16px;
     box-shadow: var(--shadow);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     position: relative;
     overflow: hidden;
   }
@@ -361,7 +356,7 @@
     color: var(--rescue);
     font-size: 12px;
     font-weight: 800;
-    padding: 8px 12px;
+    padding: 8px 11px;
     border-radius: 10px;
     margin-bottom: 12px;
     display: flex;
@@ -373,8 +368,8 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
 
   .paper-tag-lg {
@@ -384,7 +379,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     font-weight: 800;
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 10px;
   }
 
@@ -397,29 +392,28 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
     font-weight: 800;
-    padding: 6px 10px;
+    padding: 6px 9px;
     border-radius: 9px;
     background: var(--surface-2);
     color: var(--ink);
     border: 1px solid var(--border);
   }
 
-  /* Big Click & Fine-Tune Box */
   .click-hero-box {
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 14px 16px;
+    padding: 13px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
 
   .click-main-val {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
     color: var(--ink);
     line-height: 1.1;
@@ -427,7 +421,7 @@
 
   .click-sub-um {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--violet-bright);
     margin-top: 3px;
     display: block;
@@ -437,11 +431,11 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 4px;
+    gap: 3px;
   }
 
   .stepper-label {
-    font-size: 10px;
+    font-size: 9.5px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ink-muted);
@@ -451,13 +445,13 @@
   .stepper-btns {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .step-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
     border: 1px solid var(--border-strong);
     background: var(--surface-3);
     color: var(--ink);
@@ -476,32 +470,31 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 14px;
     font-weight: 800;
-    padding: 8px 10px;
+    padding: 8px 9px;
     border-radius: 10px;
     background: var(--violet-bg);
     color: var(--violet-bright);
-    min-width: 54px;
+    min-width: 50px;
     text-align: center;
   }
 
-  /* 3-Metric Row */
   .params-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 7px;
+    margin-bottom: 12px;
   }
 
   .param-cell {
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 8px;
+    border-radius: 11px;
+    padding: 9px 6px;
     text-align: center;
   }
 
   .param-cell span {
-    font-size: 10px;
+    font-size: 9.5px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--ink-muted);
@@ -511,34 +504,34 @@
 
   .param-cell strong {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     color: var(--ink);
   }
 
   .rationale-text {
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--ink-secondary);
-    line-height: 1.5;
-    margin-bottom: 14px;
+    line-height: 1.48;
+    margin-bottom: 12px;
   }
 
   .setup-box {
     background: var(--violet-bg);
     border-left: 3px solid var(--violet);
-    padding: 11px 13px;
-    border-radius: 0 12px 12px 0;
-    font-size: 13px;
+    padding: 10px 12px;
+    border-radius: 0 11px 11px 0;
+    font-size: 12.8px;
     color: var(--ink);
     line-height: 1.45;
   }
 
-  /* Interactive Brew Timer Card */
+  /* Live Brew Timer */
   .timer-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 16px;
+    padding: 14px 16px;
     margin-bottom: 14px;
   }
 
@@ -546,12 +539,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
 
   .timer-display {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 800;
     color: var(--violet-bright);
     letter-spacing: -0.02em;
@@ -563,32 +556,24 @@
   }
 
   .t-btn {
-    min-height: 44px;
-    padding: 0 16px;
-    border-radius: 12px;
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 11px;
     border: none;
     font-family: inherit;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     cursor: pointer;
   }
 
-  .t-btn-start {
-    background: var(--violet);
-    color: #fff;
-  }
-
-  .t-btn-reset {
-    background: var(--surface-2);
-    color: var(--ink-secondary);
-    border: 1px solid var(--border);
-  }
+  .t-btn-start { background: var(--violet); color: #fff; }
+  .t-btn-reset { background: var(--surface-2); color: var(--ink-secondary); border: 1px solid var(--border); }
 
   .timer-cue {
     background: var(--surface-2);
-    border-radius: 11px;
-    padding: 10px 12px;
-    font-size: 13px;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12.5px;
     font-weight: 700;
     color: var(--ink);
     display: flex;
@@ -596,47 +581,100 @@
     align-items: center;
   }
 
-  /* Overview List (Tab 2) */
-  .overview-card {
+  /* Search Input */
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--violet);
+  }
+
+  .quick-pills {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 12px;
+    padding-bottom: 2px;
+  }
+  .quick-pills::-webkit-scrollbar { display: none; }
+
+  .q-pill {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .q-pill.active {
+    background: var(--violet);
+    color: #FFFFFF;
+    border-color: var(--violet);
+  }
+
+  /* Process List Cards (Tab 2) */
+  .proc-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 15px;
-    margin-bottom: 12px;
+    padding: 14px;
+    margin-bottom: 11px;
     cursor: pointer;
     transition: border-color 0.15s ease;
   }
 
-  .overview-card:active {
-    border-color: var(--violet);
-  }
+  .proc-card:active { border-color: var(--violet); }
 
-  .ov-header {
+  .proc-head {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
 
-  .ov-title {
-    font-size: 15px;
+  .proc-title {
+    font-size: 14.5px;
     font-weight: 800;
     color: var(--ink);
+  }
+
+  .proc-origin {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    display: block;
   }
 
   .ov-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 7px;
   }
 
   .ov-box {
     background: var(--surface-2);
     border-radius: 10px;
-    padding: 9px 10px;
-    font-size: 12px;
+    padding: 8px 10px;
+    font-size: 11.5px;
   }
 
   .ov-box.plan-b {
@@ -645,7 +683,7 @@
   }
 
   .ov-box small {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -655,7 +693,93 @@
 
   .ov-box.plan-b small { color: var(--rescue); }
 
-  /* ZP6 Calculator & Cross-Methods (Tab 3) */
+  /* Wiki Cards (Tab 3 - All Knowledge & Recipe Cards) */
+  .wiki-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 11px;
+    overflow: hidden;
+  }
+
+  .wiki-header {
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .wiki-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--violet-bg);
+    color: var(--violet-bright);
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .wiki-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .wiki-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .wiki-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .wiki-card.open .wiki-body { display: block; }
+  .wiki-card.open .wiki-arrow { transform: rotate(180deg); }
+
+  .wiki-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .wm-box {
+    background: var(--surface-2);
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 11.5px;
+  }
+
+  .wm-box strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink);
+    display: block;
+    font-size: 12.5px;
+  }
+
+  .wiki-list {
+    margin-left: 16px;
+    margin-bottom: 10px;
+  }
+
+  .wiki-list li {
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+
+  /* ZP6 Calculator & Tools (Tab 4) */
   .calc-card {
     background: var(--surface);
     border: 1px solid var(--border-strong);
@@ -676,32 +800,24 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
+    padding: 13px 14px;
+    margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
   }
 
-  .method-info strong {
-    font-size: 14px;
-    font-weight: 800;
-    display: block;
-  }
-
-  .method-info span {
-    font-size: 12px;
-    color: var(--ink-secondary);
-  }
+  .method-info strong { font-size: 13.5px; font-weight: 800; display: block; }
+  .method-info span { font-size: 11.8px; color: var(--ink-secondary); }
 
   .method-clicks {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: var(--violet-bright);
     background: var(--violet-bg);
-    padding: 7px 11px;
+    padding: 7px 10px;
     border-radius: 10px;
     white-space: nowrap;
     text-align: right;
@@ -709,12 +825,12 @@
 
   .method-clicks small {
     display: block;
-    font-size: 10px;
+    font-size: 9.5px;
     color: var(--ink-muted);
     font-weight: 600;
   }
 
-  /* Bottom Tab Bar (Thumb-Friendly Mobile Navigation) */
+  /* Bottom Navigation */
   .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -732,7 +848,7 @@
 
   .nav-inner {
     width: 100%;
-    max-width: 540px;
+    max-width: 560px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
@@ -761,33 +877,127 @@
     color: var(--violet-bright);
   }
 
-  .nav-btn svg {
-    width: 20px;
-    height: 20px;
-  }
+  .nav-btn svg { width: 20px; height: 20px; }
 </style>
 </head>
 <body>
 
 <div class="app-shell">
-  <!-- Sticky Top App Bar -->
+  <!-- Sticky Top Header -->
   <header class="app-header">
     <div class="brand-wrap">
-      <!-- Corrupted Coffee Custom Geometric Glitch-Bean Emblem -->
-      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg width="42" height="42" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="ccGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#A855F7"/>
-            <stop offset="100%" stop-color="#38BDF8"/>
+          <linearGradient id="ccHeadIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F8F6FC"/>
+            <stop offset="50%" stop-color="#C084FC"/>
+            <stop offset="100%" stop-color="#A855F7"/>
           </linearGradient>
         </defs>
-        <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#ccGrad)" fill-opacity="0.18" stroke="url(#ccGrad)" stroke-width="1.8"/>
-        <ellipse cx="18" cy="18" rx="7.5" ry="11" transform="rotate(-24 18 18)" fill="#A855F7"/>
-        <path d="M14.5 9.5 L19.5 16.5 L15.5 19.5 L21 26.5" stroke="#0B0914" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect width="512" height="512" rx="120" fill="#141022" stroke="#A855F7" stroke-width="18" stroke-opacity="0.55"/>
+        <g fill="url(#ccHeadIconGrad)">
+          <path d="M 235.0,87.1 223.9,83.8 212.7,81.6 201.6,80.8 190.7,81.4 180.0,83.5 169.6,87.0 159.6,92.0 150.1,98.5 141.9,107.0 135.2,117.2 129.2,128.3 124.1,140.4 119.7,153.4 116.0,167.4 113.0,182.4 110.7,198.4 109.1,215.4 108.2,233.4 108.0,252.3 108.5,272.3 109.7,293.2 111.6,315.2 114.3,338.1 117.8,362.0 118.2,362.0 116.4,337.9 115.4,314.9 115.1,293.0 115.5,272.3 116.7,252.6 118.5,234.1 121.0,216.8 124.1,200.7 127.8,185.8 132.2,172.1 137.0,159.7 142.4,148.6 148.2,138.9 154.4,130.4 160.9,123.4 167.1,117.1 173.0,111.1 179.5,106.0 186.6,101.9 194.3,98.7 202.8,96.5 212.0,95.4 222.0,95.5 233.0,96.9 Z"/>
+    <path d="M 105.4,361.2 110.3,368.4 115.5,375.3 120.9,381.7 126.5,387.4 132.2,392.5 138.1,397.0 144.2,401.0 150.3,404.4 156.5,407.2 162.8,409.5 169.1,411.1 175.3,412.3 181.6,413.0 187.7,413.2 193.8,412.9 199.8,412.1 205.7,411.0 211.4,409.4 217.0,407.4 222.4,405.1 227.6,402.4 232.7,399.3 237.5,395.9 242.1,392.2 241.9,391.8 236.8,394.8 231.6,397.3 226.3,399.6 221.0,401.4 215.6,402.8 210.1,403.9 204.6,404.5 199.2,404.7 193.7,404.6 188.3,404.0 182.9,403.1 177.7,401.7 172.5,399.9 167.3,397.7 162.3,395.1 157.4,392.0 152.6,388.6 147.9,384.7 143.3,380.4 138.8,375.5 134.5,370.2 130.4,364.3 126.5,358.0 122.6,350.8 Z"/>
+    <path d="M 147.4,110.1 142.6,106.2 138.0,102.3 133.6,98.4 129.5,94.5 125.5,90.7 121.6,86.8 118.0,82.9 114.5,79.0 111.3,75.2 108.2,71.3 105.3,67.4 102.6,63.5 100.0,59.7 97.6,55.8 95.3,52.0 93.2,48.2 91.3,44.3 89.5,40.5 87.9,36.7 86.4,33.0 85.1,29.2 83.9,25.5 82.9,21.7 82.0,18.0 82.0,18.0 82.3,21.8 82.7,25.7 83.2,29.7 84.0,33.7 84.9,37.7 85.9,41.8 87.1,46.0 88.5,50.2 90.1,54.5 91.9,58.8 93.8,63.1 95.9,67.5 98.3,71.9 100.8,76.3 103.5,80.8 106.3,85.2 109.4,89.8 112.7,94.3 116.1,98.9 119.8,103.5 123.7,108.1 127.8,112.7 132.1,117.3 136.6,121.9 Z"/>
+    <path d="M 110.0,178.8 105.4,178.0 100.9,177.2 96.4,176.5 92.0,175.8 87.5,175.2 83.1,174.5 78.7,174.0 74.4,173.3 70.0,172.7 65.7,172.1 61.4,171.6 57.2,171.0 53.0,170.6 48.7,170.1 44.6,169.7 40.4,169.3 36.3,168.9 32.2,168.6 28.1,168.3 24.0,168.0 24.0,168.0 28.0,169.0 31.9,169.9 35.9,171.0 39.9,172.0 43.9,173.1 48.0,174.2 52.0,175.3 56.1,176.5 60.2,177.7 64.3,178.9 68.4,180.1 72.5,181.4 76.7,182.7 80.8,184.1 85.0,185.6 89.2,187.1 93.4,188.6 97.6,190.1 101.8,191.6 106.0,193.2 Z"/>
+    <path d="M 102.0,240.5 97.2,240.9 92.4,241.4 87.7,241.9 83.0,242.5 78.3,243.0 73.7,243.6 69.2,244.2 64.7,244.8 60.2,245.4 55.8,246.0 51.4,246.7 47.1,247.4 42.8,248.1 38.5,248.9 34.3,249.7 30.2,250.5 26.1,251.3 22.0,252.2 18.0,253.1 14.0,254.0 14.0,254.0 18.1,253.8 22.2,253.5 26.3,253.4 30.5,253.2 34.7,253.1 38.9,253.0 43.2,252.9 47.5,252.9 51.9,252.9 56.2,253.0 60.7,253.0 65.1,253.1 69.6,253.2 74.1,253.5 78.7,253.7 83.3,254.0 87.9,254.3 92.6,254.7 97.3,255.1 102.0,255.5 Z"/>
+    <path d="M 106.1,302.8 101.6,304.4 97.1,306.1 92.7,307.8 88.3,309.5 83.9,311.3 79.6,313.0 75.4,314.9 71.2,316.6 67.0,318.4 62.8,320.2 58.7,322.1 54.7,324.0 50.7,325.9 46.7,327.8 42.8,329.8 39.0,331.8 35.2,333.8 31.4,335.8 27.7,337.9 24.0,340.0 24.0,340.0 28.0,338.5 32.0,337.1 36.0,335.7 40.1,334.3 44.2,333.0 48.3,331.7 52.5,330.4 56.7,329.1 60.9,327.9 65.2,326.8 69.5,325.6 73.8,324.5 78.2,323.4 82.6,322.4 87.1,321.5 91.6,320.6 96.1,319.7 100.7,318.9 105.3,318.0 109.9,317.2 Z"/>
+    <path d="M 124.5,378.7 126.9,384.6 129.6,390.5 132.5,396.3 135.5,401.9 138.8,407.4 142.1,412.7 145.6,417.9 149.3,422.9 153.0,427.8 156.9,432.6 160.9,437.2 165.1,441.7 169.3,446.1 173.7,450.4 178.1,454.5 182.7,458.5 187.3,462.3 192.1,466.1 196.9,469.7 201.8,473.2 206.7,476.5 211.8,479.8 216.9,483.0 222.0,486.0 222.0,486.0 217.2,482.4 212.5,478.8 207.9,475.0 203.3,471.1 198.9,467.2 194.6,463.1 190.3,459.0 186.2,454.7 182.2,450.4 178.3,445.9 174.6,441.4 170.9,436.8 167.4,432.0 164.1,427.2 160.9,422.3 157.8,417.2 155.0,412.1 152.3,406.9 149.7,401.5 147.3,396.1 145.1,390.6 143.1,385.0 141.3,379.3 139.5,373.3 Z"/>
+    <path d="M 279.0,96.9 290.0,95.5 300.0,95.4 309.2,96.5 317.7,98.7 325.4,101.9 332.5,106.0 339.0,111.1 344.9,117.1 351.1,123.4 357.6,130.4 363.8,138.9 369.6,148.6 375.0,159.7 379.8,172.1 384.2,185.8 387.9,200.7 391.0,216.8 393.5,234.1 395.3,252.6 396.5,272.3 396.9,293.0 396.6,314.9 395.6,337.9 393.8,362.0 394.2,362.0 397.7,338.1 400.4,315.2 402.3,293.2 403.5,272.3 404.0,252.3 403.8,233.4 402.9,215.4 401.3,198.4 399.0,182.4 396.0,167.4 392.3,153.4 387.9,140.4 382.8,128.3 376.8,117.2 370.1,107.0 361.9,98.5 352.4,92.0 342.4,87.0 332.0,83.5 321.3,81.4 310.4,80.8 299.3,81.6 288.1,83.8 277.0,87.1 Z"/>
+    <path d="M 389.4,350.8 385.5,358.0 381.6,364.3 377.5,370.2 373.2,375.5 368.7,380.4 364.1,384.7 359.4,388.6 354.6,392.0 349.7,395.1 344.7,397.7 339.5,399.9 334.3,401.7 329.1,403.1 323.7,404.0 318.3,404.6 312.8,404.7 307.4,404.5 301.9,403.9 296.4,402.8 291.0,401.4 285.7,399.6 280.4,397.3 275.2,394.8 270.1,391.8 269.9,392.2 274.5,395.9 279.3,399.3 284.4,402.4 289.6,405.1 295.0,407.4 300.6,409.4 306.3,411.0 312.2,412.1 318.2,412.9 324.3,413.2 330.4,413.0 336.7,412.3 342.9,411.1 349.2,409.5 355.5,407.2 361.7,404.4 367.8,401.0 373.9,397.0 379.8,392.5 385.5,387.4 391.1,381.7 396.5,375.3 401.7,368.4 406.6,361.2 Z"/>
+    <path d="M 375.4,121.9 379.9,117.3 384.2,112.7 388.3,108.1 392.2,103.5 395.9,98.9 399.3,94.3 402.6,89.8 405.7,85.2 408.5,80.8 411.2,76.3 413.7,71.9 416.1,67.5 418.2,63.1 420.1,58.8 421.9,54.5 423.5,50.2 424.9,46.0 426.1,41.8 427.1,37.7 428.0,33.7 428.8,29.7 429.3,25.7 429.7,21.8 430.0,18.0 430.0,18.0 429.1,21.7 428.1,25.5 426.9,29.2 425.6,33.0 424.1,36.7 422.5,40.5 420.7,44.3 418.8,48.2 416.7,52.0 414.4,55.8 412.0,59.7 409.4,63.5 406.7,67.4 403.8,71.3 400.7,75.2 397.5,79.0 394.0,82.9 390.4,86.8 386.5,90.7 382.5,94.5 378.4,98.4 374.0,102.3 369.4,106.2 364.6,110.1 Z"/>
+    <path d="M 406.0,193.2 410.2,191.6 414.4,190.1 418.6,188.6 422.8,187.1 427.0,185.6 431.2,184.1 435.3,182.7 439.5,181.4 443.6,180.1 447.7,178.9 451.8,177.7 455.9,176.5 460.0,175.3 464.0,174.2 468.1,173.1 472.1,172.0 476.1,171.0 480.1,169.9 484.0,169.0 488.0,168.0 488.0,168.0 483.9,168.3 479.8,168.6 475.7,168.9 471.6,169.3 467.4,169.7 463.3,170.1 459.0,170.6 454.8,171.0 450.6,171.6 446.3,172.1 442.0,172.7 437.6,173.3 433.3,174.0 428.9,174.5 424.5,175.2 420.0,175.8 415.6,176.5 411.1,177.2 406.6,178.0 402.0,178.8 Z"/>
+    <path d="M 410.0,255.5 414.7,255.1 419.4,254.7 424.1,254.3 428.7,254.0 433.3,253.7 437.9,253.5 442.4,253.2 446.9,253.1 451.3,253.0 455.8,253.0 460.1,252.9 464.5,252.9 468.8,252.9 473.1,253.0 477.3,253.1 481.5,253.2 485.7,253.4 489.8,253.5 493.9,253.8 498.0,254.0 498.0,254.0 494.0,253.1 490.0,252.2 485.9,251.3 481.8,250.5 477.7,249.7 473.5,248.9 469.2,248.1 464.9,247.4 460.6,246.7 456.2,246.0 451.8,245.4 447.3,244.8 442.8,244.2 438.3,243.6 433.7,243.0 429.0,242.5 424.3,241.9 419.6,241.4 414.8,240.9 410.0,240.5 Z"/>
+    <path d="M 402.1,317.2 406.7,318.0 411.3,318.9 415.9,319.7 420.4,320.6 424.9,321.5 429.4,322.4 433.8,323.4 438.2,324.5 442.5,325.6 446.8,326.8 451.1,327.9 455.3,329.1 459.5,330.4 463.7,331.7 467.8,333.0 471.9,334.3 476.0,335.7 480.0,337.1 484.0,338.5 488.0,340.0 488.0,340.0 484.3,337.9 480.6,335.8 476.8,333.8 473.0,331.8 469.2,329.8 465.3,327.8 461.3,325.9 457.3,324.0 453.3,322.1 449.2,320.2 445.0,318.4 440.8,316.6 436.6,314.9 432.4,313.0 428.1,311.3 423.7,309.5 419.3,307.8 414.9,306.1 410.4,304.4 405.9,302.8 Z"/>
+    <path d="M 372.5,373.3 370.7,379.3 368.9,385.0 366.9,390.6 364.7,396.1 362.3,401.5 359.7,406.9 357.0,412.1 354.2,417.2 351.1,422.3 347.9,427.2 344.6,432.0 341.1,436.8 337.4,441.4 333.7,445.9 329.8,450.4 325.8,454.7 321.7,459.0 317.4,463.1 313.1,467.2 308.7,471.1 304.1,475.0 299.5,478.8 294.8,482.4 290.0,486.0 290.0,486.0 295.1,483.0 300.2,479.8 305.3,476.5 310.2,473.2 315.1,469.7 319.9,466.1 324.7,462.3 329.3,458.5 333.9,454.5 338.3,450.4 342.7,446.1 346.9,441.7 351.1,437.2 355.1,432.6 359.0,427.8 362.7,422.9 366.4,417.9 369.9,412.7 373.2,407.4 376.5,401.9 379.5,396.3 382.4,390.5 385.1,384.6 387.5,378.7 Z"/>
+    <path d="M 248.0,118.0 206.0,134.0 176.0,186.0 174.0,256.0 180.0,324.0 210.0,374.0 248.0,388.0 246.0,324.0 224.0,294.0 252.0,254.0 228.0,214.0 248.0,174.0 Z"/>
+    <path d="M 264.0,118.0 306.0,134.0 336.0,186.0 338.0,256.0 332.0,324.0 302.0,374.0 264.0,388.0 266.0,324.0 288.0,294.0 260.0,254.0 284.0,214.0 264.0,174.0 Z"/>
+    <path d="M 248.0,112.0 256.0,32.0 264.0,112.0 256.0,98.0 Z"/>
+    <path d="M 246.0,392.0 256.0,494.0 266.0,392.0 256.0,408.0 Z"/>
+        </g>
       </svg>
       <div>
-        <div class="brand-title">CORRUPTED COFFEE</div>
-        <span class="brand-sub">ZP6 Special • 0 = Lock • 22 µm</span>
+        <svg height="32" viewBox="60 0 840 495" style="display:block;width:auto;" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ccWordHeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F8F6FC"/>
+              <stop offset="55%" stop-color="#C084FC"/>
+              <stop offset="100%" stop-color="#A855F7"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#ccWordHeadGrad)">
+            <path d="M 243.1,67.6 234.0,64.7 225.0,62.7 216.2,61.5 207.7,61.3 199.5,62.0 191.5,63.5 183.9,66.0 176.7,69.4 170.3,74.1 164.8,79.9 160.0,86.2 155.8,93.0 152.3,100.2 149.2,107.8 146.8,115.8 144.9,124.2 143.5,132.9 142.6,141.8 142.2,151.0 142.3,160.5 143.0,170.1 144.1,179.9 145.7,189.9 147.8,200.0 148.2,200.0 147.3,189.7 146.9,179.7 147.0,170.0 147.6,160.6 148.6,151.5 150.1,142.8 152.1,134.6 154.5,126.8 157.4,119.5 160.6,112.7 164.2,106.6 168.2,101.0 172.4,96.1 177.0,91.9 181.8,88.3 186.6,85.0 191.4,81.6 196.7,78.8 202.6,76.6 209.0,75.0 216.1,74.1 223.7,74.0 231.9,74.7 240.9,76.4 Z"/>
+    <path d="M 139.7,200.1 143.2,205.0 147.1,209.6 151.2,213.6 155.5,217.2 159.9,220.3 164.6,222.8 169.3,224.9 174.1,226.5 178.9,227.6 183.8,228.2 188.7,228.4 193.5,228.3 198.3,227.8 203.0,226.9 207.7,225.8 212.3,224.3 216.7,222.6 221.1,220.6 225.3,218.4 229.4,215.9 233.4,213.3 237.2,210.4 240.8,207.4 244.2,204.2 243.8,203.8 240.1,206.4 236.1,208.9 232.1,211.1 227.9,213.1 223.7,214.9 219.4,216.4 215.1,217.7 210.7,218.6 206.3,219.4 202.0,219.8 197.7,219.9 193.5,219.7 189.4,219.2 185.3,218.4 181.4,217.3 177.6,215.9 174.0,214.2 170.4,212.2 167.1,209.8 163.8,207.1 160.7,204.0 157.8,200.5 155.0,196.5 152.3,191.9 Z"/>
+    <path d="M 200.0,72.0 210.5,100.0 206.0,110.0 203.3,180.0 207.3,189.0 197.3,214.0 186.8,188.0 191.3,178.0 192.0,152.0 182.0,144.0 193.0,136.0 194.0,108.0 190.0,101.0 Z"/>
+    <path d="M 176.3,69.1 172.4,66.1 168.7,63.2 165.2,60.3 161.7,57.4 158.3,54.5 155.1,51.6 152.0,48.8 149.0,46.0 146.1,43.2 143.3,40.5 140.7,37.8 138.1,35.1 135.7,32.4 133.4,29.8 131.2,27.2 129.1,24.7 127.1,22.2 125.2,19.7 123.4,17.3 121.7,15.0 120.1,12.7 118.7,10.4 117.3,8.2 116.0,6.0 116.0,6.0 116.8,8.4 117.8,10.9 118.8,13.4 120.0,16.0 121.2,18.7 122.6,21.4 124.1,24.2 125.7,27.0 127.5,29.9 129.3,32.9 131.3,35.9 133.4,38.9 135.6,42.0 137.9,45.2 140.3,48.4 142.9,51.6 145.6,54.9 148.3,58.2 151.3,61.6 154.3,65.0 157.5,68.4 160.8,71.9 164.2,75.4 167.7,78.9 Z"/>
+    <path d="M 145.7,102.8 142.0,101.9 138.3,101.0 134.7,100.2 131.0,99.3 127.4,98.5 123.8,97.7 120.2,97.0 116.7,96.2 113.2,95.4 109.7,94.6 106.2,93.8 102.8,93.1 99.4,92.4 96.0,91.7 92.6,91.0 89.2,90.4 85.9,89.8 82.6,89.2 79.3,88.6 76.0,88.0 76.0,88.0 79.1,89.1 82.3,90.1 85.5,91.2 88.7,92.3 91.9,93.5 95.2,94.6 98.4,95.8 101.7,97.0 105.0,98.2 108.3,99.4 111.6,100.6 115.0,101.9 118.3,103.2 121.7,104.6 125.1,106.0 128.5,107.4 131.9,108.8 135.3,110.3 138.8,111.7 142.3,113.2 Z"/>
+    <path d="M 140.0,138.5 136.2,138.8 132.4,139.2 128.6,139.6 124.8,140.0 121.1,140.5 117.4,141.0 113.7,141.5 110.0,142.0 106.4,142.5 102.8,143.0 99.2,143.6 95.6,144.2 92.1,144.8 88.6,145.5 85.1,146.1 81.6,146.8 78.2,147.6 74.8,148.4 71.4,149.2 68.0,150.0 68.0,150.0 71.5,149.7 74.9,149.4 78.4,149.1 81.9,148.8 85.4,148.6 88.9,148.4 92.5,148.3 96.0,148.1 99.6,148.1 103.2,148.0 106.8,148.0 110.4,148.0 114.1,148.0 117.7,148.1 121.4,148.3 125.1,148.5 128.8,148.7 132.5,148.9 136.3,149.2 140.0,149.5 Z"/>
+    <path d="M 144.0,174.9 140.5,176.6 137.0,178.4 133.5,180.2 130.1,182.0 126.7,183.8 123.3,185.7 119.9,187.6 116.5,189.5 113.2,191.3 109.9,193.3 106.6,195.2 103.3,197.2 100.1,199.2 96.8,201.2 93.6,203.3 90.5,205.4 87.3,207.5 84.2,209.6 81.1,211.8 78.0,214.0 78.0,214.0 81.3,212.2 84.7,210.5 88.1,208.8 91.5,207.1 94.9,205.5 98.3,203.9 101.7,202.3 105.2,200.7 108.6,199.2 112.1,197.7 115.6,196.3 119.1,194.9 122.7,193.5 126.2,192.2 129.8,190.9 133.4,189.7 137.0,188.5 140.7,187.4 144.3,186.2 148.0,185.1 Z"/>
+    <path d="M 158.5,211.5 158.5,214.9 158.3,218.2 158.1,221.5 157.7,224.7 157.2,228.0 156.7,231.2 156.0,234.3 155.2,237.5 154.3,240.6 153.3,243.6 152.2,246.7 151.0,249.7 149.7,252.6 148.4,255.5 147.0,258.4 145.5,261.2 144.0,264.0 142.4,266.7 140.8,269.4 139.1,272.0 137.4,274.6 135.6,277.1 133.8,279.6 132.0,282.0 132.0,282.0 134.1,279.9 136.3,277.6 138.4,275.4 140.5,273.0 142.5,270.6 144.5,268.1 146.5,265.6 148.4,263.0 150.2,260.3 152.1,257.5 153.8,254.7 155.5,251.8 157.1,248.9 158.7,245.9 160.1,242.8 161.5,239.7 162.9,236.5 164.2,233.3 165.3,230.0 166.4,226.6 167.3,223.1 168.2,219.6 168.9,216.0 169.5,212.5 Z"/>
+    <path fill-rule="evenodd" d="M 272.0,84.0 293.0,118.0 290.0,154.0 288.3,190.0 265.3,226.0 244.3,190.0 246.0,154.0 249.0,118.0 Z M 271.0,122.0 261.5,134.0 264.5,154.0 261.5,174.0 266.3,186.0 274.5,174.0 271.5,154.0 274.5,134.0 Z"/>
+    <path d="M 254.1,111.2 252.4,110.2 250.7,109.2 249.0,108.2 247.3,107.2 245.6,106.2 243.9,105.2 242.2,104.2 240.6,103.2 239.0,102.2 237.4,101.3 235.8,100.3 234.2,99.3 232.7,98.4 231.1,97.4 229.6,96.5 228.0,95.6 226.5,94.7 225.0,93.8 223.5,92.9 222.0,92.0 222.0,92.0 223.3,93.1 224.6,94.3 226.0,95.4 227.3,96.6 228.7,97.7 230.0,98.9 231.4,100.1 232.8,101.3 234.2,102.5 235.6,103.7 237.0,105.0 238.4,106.2 239.9,107.5 241.3,108.8 242.7,110.1 244.1,111.4 245.5,112.7 247.0,114.1 248.4,115.4 249.9,116.8 Z"/>
+    <path d="M 260.7,221.0 260.3,223.0 259.9,225.0 259.4,227.0 259.0,229.0 258.6,231.0 258.1,232.9 257.7,234.8 257.1,236.7 256.6,238.6 256.1,240.4 255.5,242.3 254.9,244.1 254.4,245.9 253.8,247.7 253.2,249.4 252.6,251.2 251.9,252.9 251.3,254.6 250.7,256.3 250.0,258.0 250.0,258.0 250.9,256.5 251.9,254.9 252.8,253.3 253.7,251.7 254.6,250.1 255.5,248.4 256.3,246.7 257.2,245.0 258.1,243.3 258.9,241.6 259.8,239.8 260.6,238.0 261.4,236.2 262.3,234.4 263.2,232.5 264.0,230.7 264.9,228.8 265.7,226.9 266.5,225.0 267.3,223.0 Z"/>
+    <path d="M 316.5,76.0 327.8,108.0 323.2,118.0 319.9,192.0 323.9,201.0 313.1,234.0 301.9,200.0 306.4,190.0 307.2,162.0 297.2,154.0 308.2,146.0 309.8,116.0 305.8,109.0 Z"/>
+    <path d="M 319.1,126.0 320.7,123.5 322.2,121.3 323.7,119.1 325.3,116.9 327.0,114.9 328.7,113.0 330.4,111.1 332.2,109.3 334.0,107.6 335.9,105.9 337.8,104.3 339.8,102.9 341.8,101.4 343.9,100.1 346.1,98.9 348.4,97.7 350.7,96.6 353.0,95.7 355.5,94.8 358.0,94.0 358.0,94.0 355.4,94.1 352.7,94.3 350.1,94.7 347.5,95.1 344.9,95.6 342.3,96.3 339.7,97.1 337.2,97.9 334.7,99.0 332.1,100.1 329.6,101.3 327.2,102.7 324.7,104.2 322.4,105.8 320.0,107.6 317.7,109.5 315.4,111.4 313.2,113.5 311.0,115.8 308.9,118.0 Z"/>
+    <path d="M 342.9,101.9 343.9,100.0 344.9,98.1 345.9,96.2 346.9,94.3 347.9,92.5 348.9,90.6 349.8,88.7 350.8,86.9 351.8,85.1 352.8,83.3 353.8,81.6 354.7,79.8 355.7,78.0 356.6,76.3 357.5,74.5 358.4,72.8 359.3,71.1 360.2,69.4 361.1,67.7 362.0,66.0 362.0,66.0 360.9,67.5 359.7,69.1 358.6,70.6 357.4,72.2 356.2,73.7 355.0,75.3 353.8,76.9 352.6,78.5 351.4,80.1 350.2,81.7 349.0,83.3 347.7,84.9 346.5,86.6 345.2,88.2 343.8,89.8 342.5,91.4 341.2,93.1 339.8,94.7 338.5,96.4 337.1,98.1 Z"/>
+    <path d="M 376.5,72.0 387.8,106.0 383.2,116.0 379.9,194.0 383.9,203.0 373.1,238.0 361.9,202.0 366.4,192.0 367.2,162.0 357.2,154.0 368.2,146.0 369.8,114.0 365.8,107.0 Z"/>
+    <path d="M 379.1,124.0 380.7,121.5 382.2,119.3 383.7,117.1 385.3,114.9 387.0,112.9 388.7,111.0 390.4,109.1 392.2,107.3 394.0,105.6 395.9,103.9 397.8,102.3 399.8,100.9 401.8,99.4 403.9,98.1 406.1,96.9 408.4,95.7 410.7,94.6 413.0,93.7 415.5,92.8 418.0,92.0 418.0,92.0 415.4,92.1 412.7,92.3 410.1,92.7 407.5,93.1 404.9,93.6 402.3,94.3 399.7,95.1 397.2,95.9 394.7,97.0 392.1,98.1 389.6,99.3 387.2,100.7 384.7,102.2 382.4,103.8 380.0,105.6 377.7,107.5 375.4,109.4 373.2,111.5 371.0,113.8 368.9,116.0 Z"/>
+    <path d="M 402.9,99.9 403.9,98.0 404.9,96.1 405.9,94.2 406.9,92.3 407.9,90.5 408.9,88.6 409.8,86.7 410.8,84.9 411.8,83.1 412.8,81.3 413.8,79.6 414.7,77.8 415.7,76.0 416.6,74.3 417.5,72.5 418.4,70.8 419.3,69.1 420.2,67.4 421.1,65.7 422.0,64.0 422.0,64.0 420.9,65.5 419.7,67.1 418.6,68.6 417.4,70.2 416.2,71.7 415.0,73.3 413.8,74.9 412.6,76.5 411.4,78.1 410.2,79.7 409.0,81.3 407.7,82.9 406.5,84.6 405.2,86.2 403.8,87.8 402.5,89.4 401.2,91.1 399.8,92.7 398.5,94.4 397.1,96.1 Z"/>
+    <path d="M 438.5,76.0 449.8,108.0 445.2,118.0 441.9,190.0 445.9,199.0 435.1,222.0 423.9,198.0 428.4,188.0 429.2,161.0 419.2,153.0 430.2,145.0 431.8,116.0 427.8,109.0 Z"/>
+    <path d="M 476.5,72.0 487.8,106.0 483.2,116.0 480.8,144.0 490.8,152.0 479.8,160.0 479.9,194.0 483.9,203.0 473.1,238.0 461.9,202.0 466.4,192.0 469.8,114.0 465.8,107.0 Z"/>
+    <path d="M 426.1,207.2 428.6,208.8 431.4,210.4 434.2,211.6 437.0,212.6 439.9,213.4 442.8,213.8 445.7,213.9 448.6,213.7 451.5,213.1 454.3,212.3 457.0,211.2 459.6,209.9 462.3,208.4 464.8,206.7 467.4,204.8 469.9,202.6 472.4,200.3 475.0,197.7 477.5,195.0 480.0,192.0 480.0,192.0 477.0,194.4 474.0,196.6 471.0,198.5 468.2,200.1 465.4,201.5 462.6,202.6 460.0,203.5 457.5,204.2 455.1,204.6 452.7,204.7 450.6,204.7 448.5,204.4 446.5,204.0 444.6,203.5 442.8,202.9 441.0,202.1 439.3,201.1 437.6,199.9 435.8,198.5 433.9,196.8 Z"/>
+    <path d="M 471.0,227.8 472.4,229.7 473.8,231.6 475.2,233.4 476.6,235.2 477.9,237.0 479.3,238.8 480.7,240.6 482.1,242.4 483.4,244.1 484.7,245.9 486.1,247.6 487.4,249.3 488.7,250.9 490.0,252.6 491.4,254.2 492.7,255.8 494.0,257.4 495.4,258.9 496.7,260.5 498.0,262.0 498.0,262.0 496.9,260.3 495.8,258.6 494.8,256.8 493.7,255.1 492.6,253.3 491.6,251.5 490.5,249.7 489.4,247.9 488.3,246.0 487.3,244.1 486.2,242.3 485.1,240.4 484.1,238.4 483.1,236.4 482.1,234.5 481.0,232.4 480.0,230.4 479.0,228.4 478.0,226.3 477.0,224.2 Z"/>
+    <path d="M 512.5,74.0 524.0,106.0 519.5,116.0 516.1,234.0 520.1,243.0 509.1,286.0 497.6,242.0 502.1,232.0 503.0,182.0 493.0,174.0 504.0,166.0 505.5,114.0 501.5,107.0 Z"/>
+    <path d="M 513.8,122.6 516.4,120.4 518.8,118.5 521.2,116.8 523.4,115.4 525.6,114.3 527.8,113.4 529.8,112.7 531.8,112.0 533.7,111.5 535.6,111.3 537.6,111.2 539.6,111.4 541.7,111.8 543.8,112.5 546.0,113.4 548.2,114.7 550.5,116.2 552.7,118.0 554.9,120.2 557.2,122.6 558.8,121.4 557.0,118.5 555.1,115.8 553.2,113.3 551.1,111.1 549.0,109.1 546.7,107.3 544.3,105.7 541.8,104.5 539.1,103.5 536.4,102.7 533.5,102.3 530.5,102.2 527.4,102.5 524.4,103.2 521.4,104.2 518.3,105.5 515.3,107.1 512.2,109.0 509.2,111.1 506.2,113.4 Z"/>
+    <path d="M 552.8,122.1 552.8,127.1 552.6,131.9 552.1,136.5 551.4,141.1 550.5,145.5 549.3,149.9 547.9,154.1 546.6,158.4 545.1,162.7 543.3,166.9 541.3,171.1 538.9,175.2 536.3,179.3 533.4,183.3 530.3,187.3 526.8,191.1 523.0,195.0 519.0,198.7 514.6,202.4 510.0,206.0 510.0,206.0 515.1,203.1 520.0,200.1 524.6,196.9 529.1,193.7 533.2,190.2 537.2,186.7 540.9,183.0 544.4,179.2 547.7,175.2 550.7,171.1 553.4,166.8 555.9,162.4 558.2,157.8 559.8,152.9 561.0,148.0 562.0,142.9 562.8,137.8 563.2,132.5 563.4,127.2 563.2,121.9 Z"/>
+    <path d="M 555.2,151.3 556.8,150.5 558.3,149.7 559.7,148.9 561.2,148.1 562.7,147.3 564.1,146.5 565.5,145.6 566.9,144.9 568.2,144.2 569.6,143.4 570.9,142.7 572.3,141.9 573.6,141.2 574.8,140.4 576.1,139.7 577.3,139.0 578.5,138.2 579.7,137.5 580.9,136.7 582.0,136.0 582.0,136.0 580.7,136.5 579.4,136.9 578.1,137.4 576.8,137.8 575.4,138.3 574.1,138.8 572.7,139.2 571.3,139.7 569.8,140.1 568.4,140.6 566.9,141.0 565.4,141.5 563.9,142.0 562.4,142.3 560.8,142.7 559.3,143.1 557.7,143.5 556.1,143.9 554.4,144.3 552.8,144.7 Z"/>
+    <path d="M 594.5,32.0 606.0,72.0 601.5,82.0 599.0,126.0 609.0,134.0 598.0,142.0 598.1,192.0 602.1,201.0 591.1,232.0 579.6,200.0 584.1,190.0 587.5,80.0 583.5,73.0 Z"/>
+    <path d="M 564.7,119.9 568.1,119.2 571.5,118.5 575.0,117.7 578.4,117.0 581.9,116.3 585.4,115.5 588.9,114.7 592.1,113.0 595.3,111.3 598.6,109.6 601.8,107.9 605.1,106.2 608.4,104.4 611.7,102.7 615.0,100.9 618.4,99.2 621.8,97.4 625.2,95.6 628.6,93.8 632.0,92.0 632.0,92.0 628.2,93.0 624.5,94.0 620.8,94.9 617.1,95.9 613.5,96.8 609.8,97.7 606.2,98.7 602.6,99.6 599.0,100.5 595.4,101.4 591.9,102.2 588.4,103.1 584.8,104.0 581.7,105.7 578.6,107.5 575.5,109.2 572.4,111.0 569.4,112.7 566.3,114.4 563.3,116.1 Z"/>
+    <path d="M 587.1,208.7 589.2,209.7 591.4,210.6 593.7,211.3 596.0,211.8 598.2,212.0 600.4,212.1 602.6,212.0 604.7,211.6 606.8,211.0 608.8,210.3 610.7,209.3 612.6,208.3 614.4,207.0 616.1,205.6 617.9,204.0 619.5,202.3 621.2,200.5 622.8,198.5 624.4,196.3 626.0,194.0 626.0,194.0 624.0,195.9 622.0,197.7 620.0,199.2 618.1,200.6 616.1,201.7 614.3,202.7 612.4,203.5 610.6,204.1 608.9,204.5 607.2,204.7 605.6,204.8 604.1,204.7 602.6,204.5 601.2,204.2 599.8,203.7 598.4,203.1 597.1,202.4 595.8,201.5 594.4,200.6 592.9,199.3 Z"/>
+    <path fill-rule="evenodd" d="M 658.0,84.0 679.0,118.0 676.0,154.0 674.3,190.0 651.3,226.0 630.3,190.0 632.0,154.0 635.0,118.0 Z M 657.0,122.0 647.5,134.0 650.5,154.0 647.5,174.0 652.3,186.0 660.5,174.0 657.5,154.0 660.5,134.0 Z"/>
+    <path d="M 638.6,166.3 640.5,165.0 642.5,163.7 644.4,162.4 646.4,161.1 648.3,159.8 650.2,158.5 652.2,157.2 654.0,155.8 655.9,154.3 657.7,152.8 659.5,151.3 661.3,149.8 663.2,148.4 665.0,146.9 666.8,145.4 668.7,143.9 670.5,142.4 672.3,141.0 674.2,139.5 676.0,138.0 676.0,138.0 673.8,138.9 671.7,139.8 669.5,140.8 667.3,141.7 665.2,142.6 663.0,143.5 660.8,144.4 658.7,145.4 656.5,146.3 654.3,147.2 652.1,148.1 650.0,149.0 647.8,150.0 645.8,151.1 643.7,152.2 641.6,153.3 639.6,154.4 637.5,155.5 635.5,156.6 633.4,157.7 Z"/>
+    <path d="M 649.4,212.3 651.4,213.3 653.6,214.2 655.8,214.9 658.1,215.4 660.3,215.7 662.4,215.8 664.6,215.7 666.7,215.4 668.7,214.8 670.7,214.1 672.6,213.2 674.5,212.1 676.3,210.9 678.1,209.5 679.8,208.0 681.5,206.3 683.2,204.4 684.8,202.4 686.4,200.3 688.0,198.0 688.0,198.0 686.0,199.9 684.0,201.7 682.0,203.2 680.1,204.6 678.2,205.8 676.3,206.8 674.5,207.6 672.7,208.2 671.0,208.6 669.3,208.9 667.7,209.0 666.1,208.9 664.6,208.7 663.2,208.4 661.7,208.0 660.3,207.5 659.0,206.8 657.6,205.9 656.2,205.0 654.6,203.7 Z"/>
+    <path d="M 719.1,76.4 728.1,74.7 736.3,74.0 743.9,74.1 751.0,75.0 757.4,76.6 763.3,78.8 768.6,81.6 773.4,85.0 778.2,88.3 783.0,91.9 787.6,96.1 791.8,101.0 795.8,106.6 799.4,112.7 802.6,119.5 805.5,126.8 807.9,134.6 809.9,142.8 811.4,151.5 812.4,160.6 813.0,170.0 813.1,179.7 812.7,189.7 811.8,200.0 812.2,200.0 814.3,189.9 815.9,179.9 817.0,170.1 817.7,160.5 817.8,151.0 817.4,141.8 816.5,132.9 815.1,124.2 813.2,115.8 810.8,107.8 807.7,100.2 804.2,93.0 800.0,86.2 795.2,79.9 789.7,74.1 783.3,69.4 776.1,66.0 768.5,63.5 760.5,62.0 752.3,61.3 743.8,61.5 735.0,62.7 726.0,64.7 716.9,67.6 Z"/>
+    <path d="M 807.7,191.9 805.0,196.5 802.2,200.5 799.3,204.0 796.2,207.1 792.9,209.8 789.6,212.2 786.0,214.2 782.4,215.9 778.6,217.3 774.7,218.4 770.6,219.2 766.5,219.7 762.3,219.9 758.0,219.8 753.7,219.4 749.3,218.6 744.9,217.7 740.6,216.4 736.3,214.9 732.1,213.1 727.9,211.1 723.9,208.9 719.9,206.4 716.2,203.8 715.8,204.2 719.2,207.4 722.8,210.4 726.6,213.3 730.6,215.9 734.7,218.4 738.9,220.6 743.3,222.6 747.7,224.3 752.3,225.8 757.0,226.9 761.7,227.8 766.5,228.3 771.3,228.4 776.2,228.2 781.1,227.6 785.9,226.5 790.7,224.9 795.4,222.8 800.1,220.3 804.5,217.2 808.8,213.6 812.9,209.6 816.8,205.0 820.3,200.1 Z"/>
+    <path d="M 754.0,48.0 765.2,84.0 760.8,94.0 762.8,127.0 772.8,135.0 761.8,143.0 763.5,182.0 767.5,191.0 756.7,218.0 745.5,190.0 750.0,180.0 747.2,92.0 743.2,85.0 Z"/>
+    <path d="M 758.1,109.2 755.0,107.9 751.7,106.9 748.6,106.1 745.5,105.5 742.5,105.2 739.5,105.1 736.6,105.4 733.8,106.0 731.1,106.9 728.6,108.1 726.2,109.5 724.0,111.1 721.9,113.0 720.0,115.1 718.2,117.3 716.6,119.8 715.0,122.4 713.6,125.3 712.3,128.3 711.1,131.6 712.9,132.4 714.6,129.5 716.3,126.8 718.1,124.4 719.9,122.3 721.8,120.4 723.7,118.8 725.6,117.5 727.5,116.4 729.5,115.5 731.4,114.9 733.4,114.5 735.3,114.3 737.3,114.3 739.4,114.3 741.5,114.6 743.8,115.0 746.1,115.6 748.6,116.4 751.1,117.5 753.9,118.8 Z"/>
+    <path d="M 707.5,132.3 707.7,137.3 708.2,142.3 708.9,147.1 709.7,151.8 710.8,156.3 712.1,160.7 713.7,165.0 715.8,168.9 718.2,172.6 720.8,176.1 723.5,179.4 726.4,182.5 729.6,185.3 732.8,188.0 736.3,190.5 739.9,192.8 743.7,194.9 747.6,196.8 751.7,198.5 756.0,200.0 756.0,200.0 752.1,197.8 748.4,195.4 744.9,192.9 741.7,190.3 738.7,187.5 736.0,184.6 733.4,181.6 731.2,178.5 729.1,175.3 727.2,171.9 725.6,168.4 724.2,164.9 722.9,161.2 721.5,157.5 720.2,153.7 719.1,149.7 718.1,145.5 717.4,141.1 716.9,136.5 716.5,131.7 Z"/>
+    <path d="M 792.3,78.9 795.8,75.4 799.2,71.9 802.5,68.4 805.7,65.0 808.7,61.6 811.7,58.2 814.4,54.9 817.1,51.6 819.7,48.4 822.1,45.2 824.4,42.0 826.6,38.9 828.7,35.9 830.7,32.9 832.5,29.9 834.3,27.0 835.9,24.2 837.4,21.4 838.8,18.7 840.0,16.0 841.2,13.4 842.2,10.9 843.2,8.4 844.0,6.0 844.0,6.0 842.7,8.2 841.3,10.4 839.9,12.7 838.3,15.0 836.6,17.3 834.8,19.7 832.9,22.2 830.9,24.7 828.8,27.2 826.6,29.8 824.3,32.4 821.9,35.1 819.3,37.8 816.7,40.5 813.9,43.2 811.0,46.0 808.0,48.8 804.9,51.6 801.7,54.5 798.3,57.4 794.8,60.3 791.3,63.2 787.6,66.1 783.7,69.1 Z"/>
+    <path d="M 817.7,113.2 821.2,111.7 824.7,110.3 828.1,108.8 831.5,107.4 834.9,106.0 838.3,104.6 841.7,103.2 845.0,101.9 848.4,100.6 851.7,99.4 855.0,98.2 858.3,97.0 861.6,95.8 864.8,94.6 868.1,93.5 871.3,92.3 874.5,91.2 877.7,90.1 880.9,89.1 884.0,88.0 884.0,88.0 880.7,88.6 877.4,89.2 874.1,89.8 870.8,90.4 867.4,91.0 864.0,91.7 860.6,92.4 857.2,93.1 853.8,93.8 850.3,94.6 846.8,95.4 843.3,96.2 839.8,97.0 836.2,97.7 832.6,98.5 829.0,99.3 825.3,100.2 821.7,101.0 818.0,101.9 814.3,102.8 Z"/>
+    <path d="M 820.0,149.5 823.7,149.2 827.5,148.9 831.2,148.7 834.9,148.5 838.6,148.3 842.3,148.1 845.9,148.0 849.6,148.0 853.2,148.0 856.8,148.0 860.4,148.1 864.0,148.1 867.5,148.3 871.1,148.4 874.6,148.6 878.1,148.8 881.6,149.1 885.1,149.4 888.5,149.7 892.0,150.0 892.0,150.0 888.6,149.2 885.2,148.4 881.8,147.6 878.4,146.8 874.9,146.1 871.4,145.5 867.9,144.8 864.4,144.2 860.8,143.6 857.2,143.0 853.6,142.5 850.0,142.0 846.3,141.5 842.6,141.0 838.9,140.5 835.2,140.0 831.4,139.6 827.6,139.2 823.8,138.8 820.0,138.5 Z"/>
+    <path d="M 812.0,185.1 815.7,186.2 819.3,187.4 823.0,188.5 826.6,189.7 830.2,190.9 833.8,192.2 837.3,193.5 840.9,194.9 844.4,196.3 847.9,197.7 851.4,199.2 854.8,200.7 858.3,202.3 861.7,203.9 865.1,205.5 868.5,207.1 871.9,208.8 875.3,210.5 878.7,212.2 882.0,214.0 882.0,214.0 878.9,211.8 875.8,209.6 872.7,207.5 869.5,205.4 866.4,203.3 863.2,201.2 859.9,199.2 856.7,197.2 853.4,195.2 850.1,193.3 846.8,191.3 843.5,189.5 840.1,187.6 836.7,185.7 833.3,183.8 829.9,182.0 826.5,180.2 823.0,178.4 819.5,176.6 816.0,174.9 Z"/>
+    <path d="M 790.5,212.5 791.1,216.0 791.8,219.6 792.7,223.1 793.6,226.6 794.7,230.0 795.8,233.3 797.1,236.5 798.5,239.7 799.9,242.8 801.3,245.9 802.9,248.9 804.5,251.8 806.2,254.7 807.9,257.5 809.8,260.3 811.6,263.0 813.5,265.6 815.5,268.1 817.5,270.6 819.5,273.0 821.6,275.4 823.7,277.6 825.9,279.9 828.0,282.0 828.0,282.0 826.2,279.6 824.4,277.1 822.6,274.6 820.9,272.0 819.2,269.4 817.6,266.7 816.0,264.0 814.5,261.2 813.0,258.4 811.6,255.5 810.3,252.6 809.0,249.7 807.8,246.7 806.7,243.6 805.7,240.6 804.8,237.5 804.0,234.3 803.3,231.2 802.8,228.0 802.3,224.7 801.9,221.5 801.7,218.2 801.5,214.9 801.5,211.5 Z"/>
+    <path d="M 305.1,249.6 295.3,246.5 285.6,244.2 276.2,243.0 267.0,242.7 258.2,243.4 249.7,245.1 241.5,247.7 233.8,251.3 227.0,256.4 221.2,262.5 216.1,269.3 211.7,276.6 208.0,284.3 204.9,292.5 202.4,301.0 200.5,309.9 199.2,319.1 198.5,328.6 198.3,338.4 198.7,348.4 199.6,358.6 201.1,369.0 203.2,379.5 205.8,390.0 206.2,390.0 204.9,379.2 204.1,368.6 203.9,358.4 204.2,348.4 205.1,338.8 206.4,329.5 208.3,320.8 210.7,312.4 213.6,304.7 216.9,297.5 220.6,290.9 224.8,284.9 229.3,279.7 234.1,275.1 239.2,271.3 244.3,267.7 249.4,264.1 255.1,261.0 261.4,258.6 268.4,256.9 276.0,255.9 284.3,255.8 293.2,256.5 302.9,258.4 Z"/>
+    <path d="M 197.5,390.7 201.5,395.8 205.9,400.5 210.5,404.7 215.3,408.3 220.2,411.4 225.2,414.0 230.4,416.0 235.5,417.6 240.8,418.6 246.0,419.2 251.2,419.3 256.4,419.0 261.5,418.3 266.5,417.3 271.4,415.9 276.3,414.3 281.0,412.3 285.7,410.1 290.1,407.6 294.5,404.9 298.7,402.0 302.7,398.9 306.5,395.6 310.2,392.2 309.8,391.8 305.8,394.7 301.6,397.4 297.3,399.8 292.9,402.1 288.4,404.0 283.8,405.8 279.2,407.2 274.5,408.4 269.9,409.3 265.3,409.8 260.7,410.1 256.1,410.0 251.7,409.6 247.3,408.9 243.1,407.8 239.0,406.4 235.0,404.7 231.1,402.6 227.3,400.2 223.7,397.3 220.2,394.1 216.9,390.4 213.7,386.2 210.5,381.3 Z"/>
+    <path d="M 262.0,252.0 273.0,282.0 268.5,292.0 265.8,368.0 269.8,377.0 259.3,404.0 248.3,376.0 252.8,366.0 253.5,337.0 243.5,329.0 254.5,321.0 255.5,290.0 251.5,283.0 Z"/>
+    <path d="M 232.4,254.5 227.8,251.3 223.5,248.1 219.4,244.9 215.4,241.7 211.6,238.4 207.9,235.1 204.4,231.8 201.1,228.4 197.9,225.0 194.9,221.5 192.0,218.0 189.2,214.5 186.6,210.9 184.2,207.2 181.8,203.5 179.6,199.8 177.5,196.0 175.5,192.1 173.6,188.3 171.9,184.3 170.3,180.3 168.7,176.3 167.3,172.2 166.0,168.0 166.0,168.0 166.8,172.3 167.7,176.6 168.7,180.8 169.8,185.0 171.1,189.2 172.5,193.4 174.0,197.6 175.7,201.7 177.5,205.8 179.4,209.9 181.5,214.0 183.8,218.0 186.2,222.1 188.7,226.1 191.5,230.1 194.4,234.1 197.4,238.1 200.6,242.1 204.0,246.0 207.5,249.9 211.3,253.9 215.2,257.8 219.4,261.7 223.6,265.5 Z"/>
+    <path d="M 201.4,294.2 197.4,293.5 193.3,292.9 189.2,292.3 185.2,291.7 181.2,291.1 177.2,290.6 173.3,290.1 169.3,289.5 165.4,288.9 161.6,288.4 157.7,287.8 153.9,287.3 150.1,286.8 146.3,286.4 142.5,285.9 138.8,285.5 135.0,285.1 131.3,284.7 127.7,284.3 124.0,284.0 124.0,284.0 127.6,284.9 131.1,285.8 134.7,286.7 138.4,287.6 142.0,288.6 145.7,289.5 149.3,290.5 153.0,291.6 156.7,292.6 160.4,293.6 164.2,294.7 167.9,295.8 171.7,296.9 175.5,298.1 179.3,299.4 183.1,300.6 186.9,301.9 190.8,303.2 194.7,304.5 198.6,305.8 Z"/>
+    <path d="M 197.4,336.0 193.2,336.8 189.1,337.6 185.0,338.4 180.9,339.3 176.8,340.2 172.8,341.1 168.8,342.1 164.8,343.0 160.9,343.9 157.0,344.9 153.2,345.8 149.3,346.8 145.6,347.9 141.8,349.0 138.1,350.1 134.4,351.2 130.7,352.4 127.1,353.5 123.5,354.8 120.0,356.0 120.0,356.0 123.7,355.3 127.4,354.6 131.1,353.9 134.9,353.3 138.7,352.7 142.5,352.1 146.3,351.6 150.2,351.1 154.1,350.6 158.0,350.1 161.9,349.7 165.9,349.3 169.9,349.0 173.9,348.8 177.9,348.6 182.0,348.4 186.1,348.2 190.2,348.1 194.4,348.0 198.6,348.0 Z"/>
+    <path d="M 205.6,374.5 202.0,376.4 198.3,378.4 194.7,380.4 191.1,382.5 187.6,384.6 184.0,386.7 180.6,388.8 177.1,390.9 173.6,393.0 170.2,395.1 166.8,397.3 163.5,399.5 160.2,401.7 156.9,404.0 153.7,406.2 150.5,408.5 147.3,410.9 144.2,413.2 141.1,415.6 138.0,418.0 138.0,418.0 141.4,416.0 144.8,414.1 148.2,412.2 151.6,410.4 155.1,408.5 158.6,406.7 162.1,405.0 165.6,403.2 169.2,401.5 172.8,399.9 176.4,398.2 180.0,396.6 183.7,395.1 187.4,393.6 191.2,392.2 195.0,390.8 198.8,389.4 202.6,388.1 206.5,386.8 210.4,385.5 Z"/>
+    <path d="M 217.9,398.3 220.0,403.2 222.4,408.1 224.8,412.8 227.4,417.4 230.1,421.9 232.9,426.2 235.9,430.4 238.9,434.4 242.0,438.3 245.2,442.1 248.6,445.8 252.0,449.3 255.4,452.7 259.0,456.0 262.6,459.1 266.3,462.1 270.1,465.0 274.0,467.8 277.8,470.5 281.8,473.0 285.8,475.4 289.8,477.7 293.9,479.9 298.0,482.0 298.0,482.0 294.2,479.5 290.4,476.9 286.6,474.1 283.0,471.3 279.4,468.4 275.9,465.4 272.4,462.3 269.1,459.1 265.8,455.7 262.6,452.3 259.5,448.8 256.5,445.2 253.7,441.5 250.9,437.7 248.2,433.8 245.7,429.7 243.3,425.6 241.0,421.4 238.9,417.0 236.9,412.6 235.0,408.1 233.2,403.4 231.6,398.7 230.1,393.7 Z"/>
+    <path fill-rule="evenodd" d="M 342.0,262.0 364.0,296.0 361.0,336.0 359.3,376.0 335.3,412.0 313.3,376.0 315.0,336.0 318.0,296.0 Z M 341.0,300.0 331.2,312.0 334.2,336.0 331.2,360.0 336.3,372.0 344.8,360.0 341.8,336.0 344.8,312.0 Z"/>
+    <path d="M 332.4,407.1 332.0,409.5 331.6,411.9 331.1,414.3 330.7,416.6 330.2,419.0 329.7,421.3 329.2,423.6 328.6,425.9 328.0,428.2 327.4,430.4 326.7,432.6 326.1,434.9 325.4,437.1 324.7,439.2 324.0,441.4 323.2,443.6 322.4,445.7 321.6,447.8 320.8,449.9 320.0,452.0 320.0,452.0 321.1,450.1 322.3,448.1 323.4,446.1 324.5,444.1 325.5,442.1 326.6,440.0 327.6,438.0 328.7,435.9 329.6,433.7 330.6,431.6 331.6,429.4 332.5,427.2 333.4,425.0 334.4,422.8 335.3,420.5 336.2,418.3 337.1,416.0 338.0,413.6 338.8,411.3 339.6,408.9 Z"/>
+    <path d="M 400.5,212.0 412.2,252.0 407.8,262.0 404.4,384.0 408.4,393.0 397.1,446.0 385.4,392.0 389.9,382.0 390.8,330.0 380.8,322.0 391.8,314.0 393.2,260.0 389.2,253.0 Z"/>
+    <path d="M 401.1,251.2 402.6,248.3 404.2,245.6 405.8,243.1 407.5,240.8 409.2,238.6 411.0,236.6 412.9,234.8 414.8,233.0 416.8,231.4 418.9,229.9 421.1,228.6 423.4,227.5 425.9,226.4 428.4,225.6 431.0,224.9 433.8,224.3 436.7,224.0 439.7,223.8 442.8,223.8 446.0,224.0 446.0,224.0 442.9,223.2 439.8,222.5 436.7,222.0 433.7,221.7 430.7,221.6 427.7,221.7 424.8,222.0 421.8,222.5 418.9,223.2 416.1,224.1 413.3,225.2 410.5,226.5 407.7,228.0 405.1,229.8 402.6,231.9 400.1,234.1 397.6,236.5 395.3,239.1 393.0,241.9 390.9,244.8 Z"/>
+    <path d="M 368.7,305.9 372.1,305.2 375.5,304.5 379.0,303.7 382.4,303.0 385.9,302.3 389.4,301.5 392.9,300.7 396.1,299.0 399.3,297.3 402.6,295.6 405.8,293.9 409.1,292.2 412.4,290.4 415.7,288.7 419.0,286.9 422.4,285.2 425.8,283.4 429.2,281.6 432.6,279.8 436.0,278.0 436.0,278.0 432.2,279.0 428.5,280.0 424.8,280.9 421.1,281.9 417.5,282.8 413.8,283.7 410.2,284.7 406.6,285.6 403.0,286.5 399.4,287.4 395.9,288.2 392.4,289.1 388.8,290.0 385.7,291.7 382.6,293.5 379.5,295.2 376.4,297.0 373.4,298.7 370.3,300.4 367.3,302.1 Z"/>
+    <path d="M 464.5,206.0 476.5,248.0 472.0,258.0 469.5,314.0 479.5,322.0 468.5,330.0 468.6,392.0 472.6,401.0 461.1,470.0 449.1,400.0 453.6,390.0 457.0,256.0 453.0,249.0 Z"/>
+    <path d="M 465.1,247.2 466.6,244.3 468.2,241.6 469.8,239.1 471.5,236.8 473.2,234.6 475.0,232.6 476.9,230.8 478.8,229.0 480.8,227.4 482.9,225.9 485.1,224.6 487.4,223.5 489.9,222.4 492.4,221.6 495.0,220.9 497.8,220.3 500.7,220.0 503.7,219.8 506.8,219.8 510.0,220.0 510.0,220.0 506.9,219.2 503.8,218.5 500.7,218.0 497.7,217.7 494.7,217.6 491.7,217.7 488.8,218.0 485.8,218.5 482.9,219.2 480.1,220.1 477.3,221.2 474.5,222.5 471.7,224.0 469.1,225.8 466.6,227.9 464.1,230.1 461.6,232.5 459.3,235.1 457.0,237.9 454.9,240.8 Z"/>
+    <path d="M 432.7,303.9 436.1,303.2 439.5,302.5 443.0,301.7 446.4,301.0 449.9,300.3 453.4,299.5 456.9,298.7 460.1,297.0 463.3,295.3 466.6,293.6 469.8,291.9 473.1,290.2 476.4,288.4 479.7,286.7 483.0,284.9 486.4,283.2 489.8,281.4 493.2,279.6 496.6,277.8 500.0,276.0 500.0,276.0 496.2,277.0 492.5,278.0 488.8,278.9 485.1,279.9 481.5,280.8 477.8,281.7 474.2,282.7 470.6,283.6 467.0,284.5 463.4,285.4 459.9,286.2 456.4,287.1 452.8,288.0 449.7,289.7 446.6,291.5 443.5,293.2 440.4,295.0 437.4,296.7 434.3,298.4 431.3,300.1 Z"/>
+    <path fill-rule="evenodd" d="M 532.0,262.0 554.0,296.0 551.0,336.0 549.3,376.0 525.3,412.0 503.3,376.0 505.0,336.0 508.0,296.0 Z M 531.0,300.0 521.2,312.0 524.2,336.0 521.2,360.0 526.3,372.0 534.8,360.0 531.8,336.0 534.8,312.0 Z"/>
+    <path d="M 510.5,350.6 512.7,349.3 514.8,348.0 517.0,346.7 519.2,345.3 521.3,344.0 523.5,342.6 525.6,341.3 527.7,339.7 529.7,338.1 531.8,336.5 533.8,334.9 535.8,333.3 537.9,331.6 539.9,330.0 541.9,328.4 543.9,326.7 545.9,325.0 548.0,323.4 550.0,321.7 552.0,320.0 552.0,320.0 549.6,321.1 547.2,322.2 544.9,323.3 542.5,324.3 540.1,325.4 537.7,326.4 535.3,327.5 533.0,328.5 530.6,329.5 528.2,330.5 525.9,331.5 523.5,332.5 521.2,333.5 518.9,334.6 516.7,335.8 514.4,336.9 512.2,338.1 510.0,339.2 507.7,340.3 505.5,341.4 Z"/>
+    <path d="M 523.1,398.4 525.4,399.6 527.8,400.7 530.3,401.5 532.7,402.1 535.1,402.5 537.5,402.7 539.9,402.6 542.2,402.3 544.5,401.8 546.7,401.1 548.8,400.2 550.9,399.1 552.9,397.8 554.9,396.3 556.8,394.7 558.7,392.9 560.5,390.9 562.4,388.8 564.2,386.5 566.0,384.0 566.0,384.0 563.8,386.1 561.6,388.0 559.5,389.7 557.3,391.2 555.2,392.5 553.1,393.6 551.1,394.5 549.1,395.1 547.2,395.6 545.3,395.9 543.5,396.0 541.8,395.9 540.1,395.6 538.5,395.3 536.9,394.7 535.3,394.0 533.7,393.2 532.2,392.2 530.6,391.0 528.9,389.6 Z"/>
+    <path fill-rule="evenodd" d="M 602.0,262.0 624.0,296.0 621.0,336.0 619.3,376.0 595.3,412.0 573.3,376.0 575.0,336.0 578.0,296.0 Z M 601.0,300.0 591.2,312.0 594.2,336.0 591.2,360.0 596.3,372.0 604.8,360.0 601.8,336.0 604.8,312.0 Z"/>
+    <path d="M 580.5,350.6 582.7,349.3 584.8,348.0 587.0,346.7 589.2,345.3 591.3,344.0 593.5,342.6 595.6,341.3 597.7,339.7 599.7,338.1 601.8,336.5 603.8,334.9 605.8,333.3 607.9,331.6 609.9,330.0 611.9,328.4 613.9,326.7 615.9,325.0 618.0,323.4 620.0,321.7 622.0,320.0 622.0,320.0 619.6,321.1 617.2,322.2 614.9,323.3 612.5,324.3 610.1,325.4 607.7,326.4 605.3,327.5 603.0,328.5 600.6,329.5 598.2,330.5 595.9,331.5 593.5,332.5 591.2,333.5 588.9,334.6 586.7,335.8 584.4,336.9 582.2,338.1 580.0,339.2 577.7,340.3 575.5,341.4 Z"/>
+    <path d="M 637.1,258.4 646.8,256.5 655.7,255.8 664.0,255.9 671.6,256.9 678.6,258.6 684.9,261.0 690.6,264.1 695.7,267.7 700.8,271.3 705.9,275.1 710.7,279.7 715.2,284.9 719.4,290.9 723.1,297.5 726.4,304.7 729.3,312.4 731.7,320.8 733.6,329.5 734.9,338.8 735.8,348.4 736.1,358.4 735.9,368.6 735.1,379.2 733.8,390.0 734.2,390.0 736.8,379.5 738.9,369.0 740.4,358.6 741.3,348.4 741.7,338.4 741.5,328.6 740.8,319.1 739.5,309.9 737.6,301.0 735.1,292.5 732.0,284.3 728.3,276.6 723.9,269.3 718.8,262.5 713.0,256.4 706.2,251.3 698.5,247.7 690.3,245.1 681.8,243.4 673.0,242.7 663.8,243.0 654.4,244.2 644.7,246.5 634.9,249.6 Z"/>
+    <path d="M 729.5,381.3 726.3,386.2 723.1,390.4 719.8,394.1 716.3,397.3 712.7,400.2 708.9,402.6 705.0,404.7 701.0,406.4 696.9,407.8 692.7,408.9 688.3,409.6 683.9,410.0 679.3,410.1 674.7,409.8 670.1,409.3 665.5,408.4 660.8,407.2 656.2,405.8 651.6,404.0 647.1,402.1 642.7,399.8 638.4,397.4 634.2,394.7 630.2,391.8 629.8,392.2 633.5,395.6 637.3,398.9 641.3,402.0 645.5,404.9 649.9,407.6 654.3,410.1 659.0,412.3 663.7,414.3 668.6,415.9 673.5,417.3 678.5,418.3 683.6,419.0 688.8,419.3 694.0,419.2 699.2,418.6 704.5,417.6 709.6,416.0 714.8,414.0 719.8,411.4 724.7,408.3 729.5,404.7 734.1,400.5 738.5,395.8 742.5,390.7 Z"/>
+    <path d="M 716.4,265.5 720.6,261.7 724.8,257.8 728.7,253.9 732.5,249.9 736.0,246.0 739.4,242.1 742.6,238.1 745.6,234.1 748.5,230.1 751.3,226.1 753.8,222.1 756.2,218.0 758.5,214.0 760.6,209.9 762.5,205.8 764.3,201.7 766.0,197.6 767.5,193.4 768.9,189.2 770.2,185.0 771.3,180.8 772.3,176.6 773.2,172.3 774.0,168.0 774.0,168.0 772.7,172.2 771.3,176.3 769.7,180.3 768.1,184.3 766.4,188.3 764.5,192.1 762.5,196.0 760.4,199.8 758.2,203.5 755.8,207.2 753.4,210.9 750.8,214.5 748.0,218.0 745.1,221.5 742.1,225.0 738.9,228.4 735.6,231.8 732.1,235.1 728.4,238.4 724.6,241.7 720.6,244.9 716.5,248.1 712.2,251.3 707.6,254.5 Z"/>
+    <path d="M 741.4,305.8 745.3,304.5 749.2,303.2 753.1,301.9 756.9,300.6 760.7,299.4 764.5,298.1 768.3,296.9 772.1,295.8 775.8,294.7 779.6,293.6 783.3,292.6 787.0,291.6 790.7,290.5 794.3,289.5 798.0,288.6 801.6,287.6 805.3,286.7 808.9,285.8 812.4,284.9 816.0,284.0 816.0,284.0 812.3,284.3 808.7,284.7 805.0,285.1 801.2,285.5 797.5,285.9 793.7,286.4 789.9,286.8 786.1,287.3 782.3,287.8 778.4,288.4 774.6,288.9 770.7,289.5 766.7,290.1 762.8,290.6 758.8,291.1 754.8,291.7 750.8,292.3 746.7,292.9 742.6,293.5 738.6,294.2 Z"/>
+    <path d="M 741.4,348.0 745.6,348.0 749.8,348.1 753.9,348.2 758.0,348.4 762.1,348.6 766.1,348.8 770.1,349.0 774.1,349.3 778.1,349.7 782.0,350.1 785.9,350.6 789.8,351.1 793.7,351.6 797.5,352.1 801.3,352.7 805.1,353.3 808.9,353.9 812.6,354.6 816.3,355.3 820.0,356.0 820.0,356.0 816.5,354.8 812.9,353.5 809.3,352.4 805.6,351.2 801.9,350.1 798.2,349.0 794.4,347.9 790.7,346.8 786.8,345.8 783.0,344.9 779.1,343.9 775.2,343.0 771.2,342.1 767.2,341.1 763.2,340.2 759.1,339.3 755.0,338.4 750.9,337.6 746.8,336.8 742.6,336.0 Z"/>
+    <path d="M 729.6,385.5 733.5,386.8 737.4,388.1 741.2,389.4 745.0,390.8 748.8,392.2 752.6,393.6 756.3,395.1 760.0,396.6 763.6,398.2 767.2,399.9 770.8,401.5 774.4,403.2 777.9,405.0 781.4,406.7 784.9,408.5 788.4,410.4 791.8,412.2 795.2,414.1 798.6,416.0 802.0,418.0 802.0,418.0 798.9,415.6 795.8,413.2 792.7,410.9 789.5,408.5 786.3,406.2 783.1,404.0 779.8,401.7 776.5,399.5 773.2,397.3 769.8,395.1 766.4,393.0 762.9,390.9 759.4,388.8 756.0,386.7 752.4,384.6 748.9,382.5 745.3,380.4 741.7,378.4 738.0,376.4 734.4,374.5 Z"/>
+    <path d="M 709.9,393.7 708.4,398.7 706.8,403.4 705.0,408.1 703.1,412.6 701.1,417.0 699.0,421.4 696.7,425.6 694.3,429.7 691.8,433.8 689.1,437.7 686.3,441.5 683.5,445.2 680.5,448.8 677.4,452.3 674.2,455.7 670.9,459.1 667.6,462.3 664.1,465.4 660.6,468.4 657.0,471.3 653.4,474.1 649.6,476.9 645.8,479.5 642.0,482.0 642.0,482.0 646.1,479.9 650.2,477.7 654.2,475.4 658.2,473.0 662.2,470.5 666.0,467.8 669.9,465.0 673.7,462.1 677.4,459.1 681.0,456.0 684.6,452.7 688.0,449.3 691.4,445.8 694.8,442.1 698.0,438.3 701.1,434.4 704.1,430.4 707.1,426.2 709.9,421.9 712.6,417.4 715.2,412.8 717.6,408.1 720.0,403.2 722.1,398.3 Z"/>
+          </g>
+        </svg>
+        <span class="brand-sub">Brew Engine &amp; Wiki • ZP6 (22 µm)</span>
       </div>
     </div>
 
@@ -795,28 +1005,27 @@
       <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Theme wechseln">
         <span id="theme-icon">☀️</span>
       </button>
-      <button class="icon-btn" onclick="shareWidget()" title="Setup teilen">
+      <button class="icon-btn" onclick="shareWidget()" title="Setup & App teilen">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         <span>Teilen</span>
       </button>
     </div>
   </header>
 
-  <!-- Fester Standard-Workflow Strip -->
+  <!-- Baseline Workflow Strip -->
   <div class="baseline-strip">
-    <span class="base-chip"><span class="base-dot"></span>45° Slow-Feed</span>
-    <span class="base-chip"><span class="base-dot" style="background:#38BDF8;"></span>3–5s Dampf-RDT</span>
-    <span class="base-chip"><span class="base-dot" style="background:#34D399;"></span>15g : 225ml (1:15)</span>
-    <span class="base-chip"><span class="base-dot" style="background:#FBBF24;"></span>Brita C500 (10%)</span>
+    <span class="base-chip"><span class="base-dot"></span>ZP6 (0=Lock, 22µm)</span>
+    <span class="base-chip"><span class="base-dot" style="background:#38BDF8;"></span>45° Slow-Feed + 3–5s Dampf</span>
+    <span class="base-chip"><span class="base-dot" style="background:#34D399;"></span>15g : 225ml Basis</span>
   </div>
 
   <!-- =========================================================
-       TAB 1: SMARTPHONE ENTSCHEIDER (PLAN A & PLAN B + TIMER)
+       TAB 1: SCHNELL-ENTSCHEIDER (18 PROZESSE × 4 RÖSTGRADE)
        ========================================================= -->
   <section id="view-decider" class="view-section active">
     <div class="selector-label">
-      <span>1. Kaffee / Aufbereitung wählen</span>
-      <span id="coffee-counter" style="font-family:'JetBrains Mono',monospace;">1 / 9</span>
+      <span>1. Aufbereitung &amp; Herkunft wählen</span>
+      <span id="coffee-counter" style="font-family:'JetBrains Mono',monospace;">1 / 18</span>
     </div>
 
     <div class="select-box">
@@ -824,8 +1033,15 @@
       <svg class="select-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
     </div>
 
-    <!-- Horizontal Quick Pills -->
-    <div class="quick-beans" id="quick-beans"></div>
+    <div class="selector-label">
+      <span>2. Röstgrad anpassen (neutral ohne Bias)</span>
+    </div>
+    <div class="roast-switch">
+      <button class="roast-btn" id="roast-ultralight" onclick="setRoast('ultralight')">Ultra-Light</button>
+      <button class="roast-btn active" id="roast-light" onclick="setRoast('light')">Light</button>
+      <button class="roast-btn" id="roast-medium" onclick="setRoast('medium')">Medium</button>
+      <button class="roast-btn" id="roast-dark" onclick="setRoast('dark')">Dark</button>
+    </div>
 
     <!-- Plan A / Plan B Segmented Control -->
     <div class="plan-switch">
@@ -843,11 +1059,11 @@
 
       <div class="hero-top-row">
         <div>
-          <span style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:4px;">Empfohlenes Filterpapier</span>
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:4px;">Optimal-Filterpapier</span>
           <span id="hero-paper" class="paper-tag-lg tag-t92">Cafec T-92 (TH-1)</span>
         </div>
         <div style="text-align:right;">
-          <span style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:4px;">Rezept</span>
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:4px;">Methode</span>
           <span id="hero-pour-badge" class="pour-badge">3-Pour</span>
         </div>
       </div>
@@ -855,19 +1071,19 @@
       <!-- Klicks + Live Stepper -->
       <div class="click-hero-box">
         <div>
-          <span style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:2px;">ZP6 Zielbereich</span>
-          <div id="hero-clicks" class="click-main-val">5.8 – 6.4</div>
-          <span id="hero-microns" class="click-sub-um">1.276 – 1.408 µm</span>
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:2px;">ZP6 Zielbereich</span>
+          <div id="hero-clicks" class="click-main-val">5.6 – 6.2</div>
+          <span id="hero-microns" class="click-sub-um">1.232 – 1.364 µm</span>
         </div>
 
         <div class="stepper-group">
           <span class="stepper-label">Mein Klick-Test</span>
           <div class="stepper-btns">
             <button class="step-btn" onclick="adjustTestClick(-1)">−</button>
-            <div class="live-click-pill" id="live-click-val">6.1</div>
+            <div class="live-click-pill" id="live-click-val">5.9</div>
             <button class="step-btn" onclick="adjustTestClick(1)">+</button>
           </div>
-          <span id="live-click-um" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-muted);">1.342 µm</span>
+          <span id="live-click-um" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-muted);">1.298 µm</span>
         </div>
       </div>
 
@@ -883,12 +1099,11 @@
         </div>
         <div class="param-cell">
           <span>Zielzeit</span>
-          <strong id="hero-time">2:10–2:30</strong>
+          <strong id="hero-time">2:05–2:30</strong>
         </div>
       </div>
 
       <p id="hero-rationale" class="rationale-text"></p>
-
       <div id="hero-setup-box" class="setup-box"></div>
     </div>
 
@@ -896,7 +1111,7 @@
     <div class="timer-card">
       <div class="timer-top">
         <div>
-          <span style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:800;display:block;">Brüh-Timer (Live)</span>
+          <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:800;display:block;">Brüh-Timer (Live)</span>
           <div class="timer-display" id="timer-display">0:00</div>
         </div>
         <div class="timer-controls">
@@ -912,37 +1127,52 @@
   </section>
 
   <!-- =========================================================
-       TAB 2: ALLE 9 KAFFEES (KOMPAKT-ÜBERSICHT)
+       TAB 2: ALLE 18 PROZESSE & HERKÜNFTE (SUCHE & FILTER)
        ========================================================= -->
   <section id="view-all" class="view-section">
-    <div class="selector-label">
-      <span>Alle 9 Aufbereitungen (Antippen zum Öffnen)</span>
-    </div>
-    <div class="quick-beans" id="overview-filters" style="margin-bottom:12px;">
-      <button class="q-bean active" onclick="filterOverview('all', this)">Alle (9)</button>
-      <button class="q-bean" onclick="filterOverview('washed', this)">Washed</button>
-      <button class="q-bean" onclick="filterOverview('fermented', this)">Honey / Natural / Anaerobic</button>
-      <button class="q-bean" onclick="filterOverview('candy', this)">Thermal / Candyshop</button>
-      <button class="q-bean" onclick="filterOverview('special', this)">Decaf / Dark</button>
+    <input type="search" id="proc-search" class="search-input" placeholder="Prozess oder Herkunft suchen (z. B. Kolumbien, Kenia, Honey, Koji...)" oninput="renderOverview()">
+    <div class="quick-pills" id="overview-filters">
+      <button class="q-pill active" onclick="setProcFilter('all', this)">Alle (18)</button>
+      <button class="q-pill" onclick="setProcFilter('washed', this)">Washed &amp; Herkunft</button>
+      <button class="q-pill" onclick="setProcFilter('honey', this)">Honey &amp; Pulped</button>
+      <button class="q-pill" onclick="setProcFilter('natural', this)">Natural</button>
+      <button class="q-pill" onclick="setProcFilter('ferment', this)">Anaerobic / CM / Shock</button>
+      <button class="q-pill" onclick="setProcFilter('coferment', this)">Co-Ferment / Koji</button>
+      <button class="q-pill" onclick="setProcFilter('special', this)">Wet-Hulled / Decaf</button>
     </div>
     <div id="overview-list"></div>
   </section>
 
   <!-- =========================================================
-       TAB 3: ZP6 RECHNER & CROSS-METHODS
+       TAB 3: KOMPLETTES KAFFEE-WIKI (ALLE WISSENS- & REZEPTKARTEN)
        ========================================================= -->
-  <section id="view-methods" class="view-section">
+  <section id="view-wiki" class="view-section">
+    <input type="search" id="wiki-search" class="search-input" placeholder="Im Wiki suchen (z. B. Temperatur, Adstringenz, Deep 27, Turbo, Lagerung...)" oninput="renderWiki()">
+    <div class="quick-pills" id="wiki-filters">
+      <button class="q-pill active" onclick="setWikiFilter('all', this)">Alle Karten (15)</button>
+      <button class="q-pill" onclick="setWikiFilter('science', this)">Kaffeewissen &amp; Physik</button>
+      <button class="q-pill" onclick="setWikiFilter('pourover', this)">Pour Over &amp; Halter</button>
+      <button class="q-pill" onclick="setWikiFilter('papers', this)">Papiere &amp; Röstgrade</button>
+      <button class="q-pill" onclick="setWikiFilter('other', this)">Espresso, Zuppa &amp; Cold Brew</button>
+    </div>
+    <div id="wiki-list"></div>
+  </section>
+
+  <!-- =========================================================
+       TAB 4: ZP6 RECHNER, MÜHLEN & NOTFALL-GUIDE
+       ========================================================= -->
+  <section id="view-tools" class="view-section">
     <div class="selector-label">
-      <span>ZP6 Klick ↔ Mikron Rechner (22 µm / Klick)</span>
+      <span>ZP6 Klick ↔ Mikron Rechner (0 = Burr Lock • 22 µm)</span>
     </div>
     <div class="calc-card">
       <div style="display:flex;justify-content:space-between;align-items:baseline;">
         <div>
-          <span style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Einstellung</span>
+          <span style="font-size:10.5px;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">ZP6 Einstellung</span>
           <div id="calc-setting" style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:800;color:var(--violet-bright);">5.5</div>
         </div>
         <div style="text-align:right;">
-          <span style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Mahlspalt</span>
+          <span style="font-size:10.5px;color:var(--ink-muted);text-transform:uppercase;font-weight:700;">Mahlspalt</span>
           <div id="calc-microns" style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:800;">1.210 µm</div>
         </div>
       </div>
@@ -951,7 +1181,7 @@
     </div>
 
     <div class="selector-label" style="margin-top:16px;">
-      <span>Deine weiteren Brühmethoden (inkl. 45° + Dampf-RDT)</span>
+      <span>ZP6 Klicks für alle weiteren Brühmethoden</span>
     </div>
 
     <div class="method-item">
@@ -965,7 +1195,7 @@
     <div class="method-item">
       <div class="method-info">
         <strong>AeroPress (Bloom &amp; Slow Press)</strong>
-        <span>15 g : 250 ml, 45 s Bloom, federleicht pressen vor Zischen</span>
+        <span>15–17 g : 250 ml, 45 s Bloom, sanft pressen vor Zischen</span>
       </div>
       <div class="method-clicks">3.6 – 4.1<small>792 – 902 µm</small></div>
     </div>
@@ -981,7 +1211,7 @@
     <div class="method-item">
       <div class="method-info">
         <strong>V60 30 g („Two &amp; Through“)</strong>
-        <span>30 g : 450 ml, 3× sanfter Bloom + Center-Blast @ 85–88 °C</span>
+        <span>30 g : 450 ml, 3× sanfter Bloom + Center-Blast</span>
       </div>
       <div class="method-clicks">+0.5 – 0.8<small>gröber als 15 g</small></div>
     </div>
@@ -993,79 +1223,35 @@
       </div>
       <div class="method-clicks">7.6 – 8.8<small>1.672 – 1.936 µm</small></div>
     </div>
-  </section>
 
-  <!-- =========================================================
-       TAB 4: NOTFALL-GUIDE & PAPIER-PHYSIK
-       ========================================================= -->
-  <section id="view-rescue" class="view-section">
-    <div class="selector-label">
-      <span>Symptom → Sofort-Lösung bei Problembohnen</span>
+    <div class="selector-label" style="margin-top:18px;">
+      <span>Referenz-Mühlen (Falls du vergleichst / teilst)</span>
     </div>
-
-    <div class="hero-card" style="padding:15px;margin-bottom:12px;">
-      <div style="font-size:14px;font-weight:800;color:var(--rescue);margin-bottom:4px;">1. Filter verstopft (Drawdown &gt; 2:45 Min.)</div>
-      <p style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Spröde Ernte (z. B. Äthiopien Heirloom) zerfällt trotz 45° Slow-Feeding in zu viele Fines.</p>
-      <div class="setup-box" style="border-left-color:var(--rescue);background:var(--rescue-bg);">
-        <strong>Sofort-Fix:</strong> Papier auf <strong>Cafec Abaca</strong> (oder Abaca+) wechseln, <strong>+0.4 Klicks gröber</strong> stellen und tief ohne Swirl gießen.
-      </div>
-    </div>
-
-    <div class="hero-card" style="padding:15px;margin-bottom:12px;">
-      <div style="font-size:14px;font-weight:800;color:var(--t92);margin-bottom:4px;">2. Kaffee schmeckt flach, sauer oder hohl</div>
-      <p style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Extrem dichte Nordic-Light-Bohnen rauschen im Abaca in unter 1:45 Min. durch.</p>
-      <div class="setup-box">
-        <strong>Sofort-Fix:</strong> Auf <strong>Cafec T-92</strong> wechseln (<strong>5.8–6.2 Klicks</strong>) und den Hauptguss bei 1:00 zügig (10 ml/s) eingießen.
-      </div>
-    </div>
-
-    <div class="hero-card" style="padding:15px;margin-bottom:16px;">
-      <div style="font-size:14px;font-weight:800;color:var(--t90);margin-bottom:4px;">3. Candyshop / Ferment kippt ins Bittere</div>
-      <p style="font-size:12.5px;color:var(--ink-secondary);margin-bottom:8px;">Stark fermentierte Bohnen sind hochporös und lösen bei zu viel Hitze holzige Noten.</p>
-      <div class="setup-box" style="border-left-color:var(--t90);background:var(--t90-bg);">
-        <strong>Sofort-Fix:</strong> <strong>Cafec Abaca</strong> (<strong>5.3–5.8 Klicks</strong>), Temperatur auf <strong>80–82 °C</strong> senken und auf <strong>2 Pours</strong> (1× Bloom) reduzieren.
-      </div>
-    </div>
-
-    <div class="selector-label">
-      <span>Deine 4 Cafec-Papiere im Kurzprofil</span>
-    </div>
-
     <div class="method-item">
       <div class="method-info">
-        <strong style="color:var(--t92);">Cafec T-92 (TH-1)</strong>
-        <span>0,15 mm, innen glatt → gewollter Rückstau für Süße &amp; Körper</span>
+        <strong>Comandante C40 MK4</strong>
+        <span>Standard-Achse (mit Red Clix Werte verdoppeln)</span>
       </div>
-      <div class="method-clicks" style="color:var(--t92);background:var(--t92-bg);">5.8 – 7.2<small>Nordic / Washed</small></div>
+      <div class="method-clicks">22 – 28 Clix<small>V60 Bereich</small></div>
     </div>
-
     <div class="method-item">
       <div class="method-info">
-        <strong style="color:var(--abacaplus);">Cafec Abaca+</strong>
-        <span>Feine 2-Seiten-Kreppung → linearer Fluss &amp; Tee-Klarheit</span>
+        <strong>1Zpresso K-Ultra / Kingrinder K6</strong>
+        <span>Allrounder Handmühlen</span>
       </div>
-      <div class="method-clicks" style="color:var(--abacaplus);background:var(--abacaplus-bg);">5.0 – 6.2<small>Honey / Natural</small></div>
+      <div class="method-clicks">6.5–8.0 / 90–115<small>V60 Bereich</small></div>
     </div>
-
     <div class="method-item">
       <div class="method-info">
-        <strong style="color:var(--t90);">Cafec T-90 (TH-3)</strong>
-        <span>0,28 mm, tiefe Krepp-Täler → fängt Fines ab, verzeiht Agitation</span>
+        <strong>Sculptor 078 / Fellow Ode Gen 2</strong>
+        <span>Elektrische Filter-Mühlen</span>
       </div>
-      <div class="method-clicks" style="color:var(--t90);background:var(--t90-bg);">4.0 – 5.2<small>Äthiopien / Dark</small></div>
-    </div>
-
-    <div class="method-item">
-      <div class="method-info">
-        <strong style="color:var(--abaca);">Cafec Abaca</strong>
-        <span>Maximaler Durchfluss → höchste Spritzigkeit &amp; null Clogging</span>
-      </div>
-      <div class="method-clicks" style="color:var(--abaca);background:var(--abaca-bg);">4.2 – 5.6<small>Candy / Decaf</small></div>
+      <div class="method-clicks">8.5–11.5 / 4.2–6.0<small>V60 Bereich</small></div>
     </div>
   </section>
 </div>
 
-<!-- Sticky Bottom Navigation Bar -->
+<!-- Bottom Tab Navigation -->
 <nav class="bottom-nav">
   <div class="nav-inner">
     <button class="nav-btn active" id="nav-decider" onclick="switchTab('decider')">
@@ -1074,346 +1260,918 @@
     </button>
     <button class="nav-btn" id="nav-all" onclick="switchTab('all')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      <span>Alle 9</span>
+      <span>18 Prozesse</span>
     </button>
-    <button class="nav-btn" id="nav-methods" onclick="switchTab('methods')">
+    <button class="nav-btn" id="nav-wiki" onclick="switchTab('wiki')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Kaffee-Wiki</span>
+    </button>
+    <button class="nav-btn" id="nav-tools" onclick="switchTab('tools')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       <span>ZP6 &amp; Tools</span>
-    </button>
-    <button class="nav-btn" id="nav-rescue" onclick="switchTab('rescue')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <span>Notfall-Fix</span>
     </button>
   </div>
 </nav>
 
 <script>
-const coffees = [
+/* =========================================================================
+   18 VOLLSTÄNDIGE KAFFEE-AUFBEREITUNGEN & HERKÜNFTE (INKL. PLAN A & PLAN B)
+   Kalibriert auf ZP6 Special (0 = Burr Lock, 22 µm) + 45° Slow-Feed + Dampf-RDT
+   ========================================================================= */
+const processes = [
   {
-    short: "Nordic Light",
-    name: "1. Nordic Light Washed",
+    name: "1. Washed – Süd- & Zentralamerika",
+    origin: "Kolumbien, Peru, Guatemala, Costa Rica, Honduras",
     cat: "washed",
     planA: {
       paper: "Cafec T-92 (TH-1)",
       tagClass: "tag-t92",
-      clicks: "5.8 – 6.4",
-      defaultClick: 61,
-      microns: "1.276 – 1.408 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "91–93 °C",
+      baseClick: 58, // 5.8
+      spread: 3,     // +/- 0.3 -> 5.5 - 6.1
+      baseTemp: 92,
       ratio: "1:15 (225g)",
-      time: "2:10–2:30",
-      rationale: "Gezielter Rückstau („Coffee Puddle“) schenkt dichten, sehr hellen Hochland-Röstungen spürbar mehr Süße und einen seidigen Körper.",
-      setup: "<strong>3-Pour (2× 45 g Bloom):</strong> 45 g @ 0:00 → 90 g @ 0:30 → 225 g @ 1:00 zügig (10 ml/s). Tipp: Teste auch <strong>85 °C</strong> für pure Blüten-Süße!"
+      time: "2:05–2:30",
+      isTwoPour: false,
+      rationale: "Homogene, dichte Bohnen mit geringem Fines-Anteil. Der kontrollierte Rückstau des T-92 hebt Karamell-Süße und seidige Textur hervor.",
+      setup: "<strong>3-Pour (2× 45 g Bloom):</strong> Zügiger Hauptguss bei 1:00 (10 ml/s). Für maximale Klarheit alternativ <strong>Cafec Abaca+</strong> bei 5.0–5.6."
     },
     planB: {
-      trigger: "Problem: Charge ist spröde / verstopft T-92",
+      trigger: "Problem: Charge ist unerwartet spröde / staut",
       paper: "Cafec Abaca+",
       tagClass: "tag-abacaplus",
-      clicks: "5.2 – 5.8",
-      defaultClick: 55,
-      microns: "1.144 – 1.276 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "90–92 °C",
+      baseClick: 53,
+      spread: 3,
+      baseTemp: 91,
       ratio: "1:15 (225g)",
       time: "2:00–2:20",
-      rationale: "Löst den Rückstau sofort auf und sorgt für einen linearen, gleichmäßigen Fluss – hält Zitrus- und Blütennoten glasklar ohne Adstringenz.",
-      setup: "<strong>Kein Swirl!</strong> Ruhig und gleichmäßig gießen, damit feine Partikel nicht in die Filterspitze gespült werden."
+      isTwoPour: false,
+      rationale: "Löst den Rückstau auf und hält den Durchfluss linear und glasklar ohne Adstringenz.",
+      setup: "<strong>Kein Swirl:</strong> Ruhig in kleinen Kreisen in der Mitte gießen."
     }
   },
   {
-    short: "Äthiopien / Kenia",
-    name: "2. Washed: Äthiopien & Kenia",
+    name: "2. Washed – Afrika (Äthiopien, Ruanda, Burundi)",
+    origin: "Heirloom, Bourbon • Hochland-Dichte, spröde Struktur",
     cat: "washed",
     planA: {
       paper: "Cafec T-90 (TH-3)",
       tagClass: "tag-t90",
-      clicks: "4.0 – 4.6",
-      defaultClick: 43,
-      microns: "880 – 1.012 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "90–92 °C",
+      baseClick: 44,
+      spread: 3,
+      baseTemp: 91,
       ratio: "1:15 (225g)",
       time: "2:05–2:25",
-      rationale: "Heirloom- & SL28-Bohnen sind trotz Washed-Prozess extrem spröde. Die tiefe 2-Seiten-Kreppung des T-90 fängt Splitter ab, ohne den Konus zu verschließen.",
-      setup: "<strong>3-Pour (2× 45 g Bloom):</strong> Aus geringer Höhe ruhig gießen (kein Swirl!), damit der Feinstaub seitlich im Papier hängen bleibt."
+      isTwoPour: false,
+      rationale: "Afrikanische Hochland-Heirlooms splittern beim Mahlen stärker als südamerikanische Bohnen. Die tiefen Krepp-Täler des T-90 fangen Fines ab.",
+      setup: "<strong>3-Pour (2× 45 g Bloom):</strong> Aus niedriger Höhe ruhig gießen, damit Fines nicht in den Filterboden wandern."
     },
     planB: {
-      trigger: "Problem: Extreme Fines / Drawdown > 2:45 Min.",
+      trigger: "Problem: Extreme Heirloom-Fines / Drawdown > 2:45",
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "4.4 – 5.0",
-      defaultClick: 47,
-      microns: "968 – 1.100 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "90 °C",
+      baseClick: 48,
+      spread: 3,
+      baseTemp: 90,
       ratio: "1:15 (225g)",
       time: "1:55–2:15",
-      rationale: "Maximale Durchflussrate des Abaca-Papiers rettet empfindliche Jasmin-, Bergamotte- und Johannisbeer-Noten vor Überextraktion.",
-      setup: "<strong>Sofort-Fix:</strong> Gröber auf 4.7 stellen, tief & sanft gießen, bei 2:15 Min. Filter abnehmen falls letzte Tropfen hängen."
+      isTwoPour: false,
+      rationale: "Maximale Durchflussrate des Abaca rettet Jasmin- und Bergamotte-Noten vor Überextraktion.",
+      setup: "<strong>Tief & sanft gießen:</strong> Kein Schwenken nach dem Hauptguss."
     }
   },
   {
-    short: "Honey Process",
-    name: "3. Honey (White/Yellow/Red/Black)",
-    cat: "fermented",
+    name: "3. Kenyan Washed (72h Double Fermentation)",
+    origin: "Kenia (SL28, SL34, Ruiru 11) • Zweifach fermentiert",
+    cat: "washed",
+    planA: {
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 45,
+      spread: 3,
+      baseTemp: 92,
+      ratio: "1:16 (240g)",
+      time: "2:00–2:20",
+      isTwoPour: false,
+      rationale: "Durch die 72h-Doppelfermentation sind SL28/SL34 extrem spröde und säurebetont. Abaca + 1:16 Ratio öffnet Johannisbeere & Zitrus brillant.",
+      setup: "<strong>1:16 Ratio (240 g Wasser):</strong> Streckt die intensive Phosphorsäure harmonisch und verhindert Clogging."
+    },
+    planB: {
+      trigger: "Problem: Säure wirkt zu spitz / unreif",
+      paper: "Cafec Abaca+",
+      tagClass: "tag-abacaplus",
+      baseClick: 52,
+      spread: 3,
+      baseTemp: 93,
+      ratio: "1:16 (240g)",
+      time: "2:15–2:35",
+      isTwoPour: false,
+      rationale: "Etwas feinerer Mahlgrad im Abaca+ erhöht die Extraktion der Süße und rundet spitze Säuren ab.",
+      setup: "<strong>Höhere Agitation:</strong> Hauptguss bei 1:00 mit 10 ml/s zügig in die Mitte geben."
+    }
+  },
+  {
+    name: "4. Washed – Asien & Pazifik",
+    origin: "Papua-Neuguinea, Sumatra Washed, Yunnan, Hawaii",
+    cat: "washed",
     planA: {
       paper: "Cafec Abaca+",
       tagClass: "tag-abacaplus",
-      clicks: "5.0 – 5.6",
-      defaultClick: 53,
-      microns: "1.100 – 1.232 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "88–91 °C",
+      baseClick: 51,
+      spread: 3,
+      baseTemp: 90,
       ratio: "1:15 (225g)",
       time: "2:00–2:20",
-      rationale: "Der lineare Fluss des Abaca+ balanciert die intensive Fruchtfleisch-Süße (Mucilage) und die Steinobst-Säure sauber aus.",
-      setup: "<strong>Temperatur nach Farbe:</strong> White/Yellow Honey bei 90–91 °C; Red/Black Honey 2–3 °C kühler (88 °C) brühen."
+      isTwoPour: false,
+      rationale: "Mittlere Bohnendichte mit würzig-floralem Profil. Abaca+ sorgt für saubere Separation ohne erdige Schwere.",
+      setup: "<strong>3-Pour:</strong> Ausgewogene Temperatur (90 °C bei Light) hält Kräuter- und Steinobstnoten in Balance."
     },
     planB: {
-      trigger: "Problem: Black Honey wirkt klebrig / zu schwer",
-      paper: "Cafec T-90 (TH-3)",
-      tagClass: "tag-t90",
-      clicks: "4.2 – 4.8",
-      defaultClick: 45,
-      microns: "924 – 1.056 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "87 °C",
-      ratio: "1:15.5 (232g)",
-      time: "1:55–2:15",
-      rationale: "Öffnet den schweren, sirupartigen Körper von Black-Honey-Chargen und bringt frische Säure-Kontur zurück.",
-      setup: "<strong>Kühler & minimal mehr Wasser:</strong> 87 °C und 232 g Gesamtwasser nehmen jede Schwere heraus."
-    }
-  },
-  {
-    short: "Natural",
-    name: "4. Natural (Sonnengetrocknet)",
-    cat: "fermented",
-    planA: {
-      paper: "Cafec Abaca+",
-      tagClass: "tag-abacaplus",
-      clicks: "5.3 – 6.0",
-      defaultClick: 56,
-      microns: "1.166 – 1.320 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "87–90 °C",
-      ratio: "1:15 (225g)",
-      time: "2:00–2:15",
-      rationale: "Porösere Bohnenstruktur erzeugt mehr Fines. Abaca+ verhindert dumpfe Ferment-Schwere und definiert Erdbeer- & Beerennoten glasklar.",
-      setup: "<strong>Kontaktzeit begrenzen:</strong> Zielzeit 2:00–2:15 Min. – nicht über 2:30 ziehen lassen, sonst kippt die Frucht."
-    },
-    planB: {
-      trigger: "Problem: Muffig, trocken oder starkes Clogging",
+      trigger: "Problem: Charge wirkt holzig / zu erdig",
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "4.4 – 5.0",
-      defaultClick: 47,
-      microns: "968 – 1.100 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "85 °C",
+      baseClick: 47,
+      spread: 3,
+      baseTemp: 86,
       ratio: "1:15 (225g)",
       time: "1:50–2:05",
-      rationale: "Schneller, sauberer Abfluss bei niedrigerer Temperatur (85 °C) eliminiert trockene Mundgefühle und Ferment-Spitzen sofort.",
-      setup: "<strong>Tipp:</strong> Bei 35–40 °C Trinktemperatur genießen – dann explodiert die Beeren-Süße."
+      isTwoPour: false,
+      rationale: "Niedrigere Temperatur und schneller Durchfluss schneiden schwere Holznoten ab.",
+      setup: "<strong>Low-Temp Test:</strong> 4 °C kühler brühen und unter 2:05 Min. abschließen."
     }
   },
   {
-    short: "Anaerobic / CM",
-    name: "5. Anaerobic & Carbonic Maceration",
-    cat: "fermented",
+    name: "5. Pulped Natural / Semi-Washed",
+    origin: "Brasilien (Cerrado, Mogiana) • Mechanisch entpulpt",
+    cat: "honey",
+    planA: {
+      paper: "Cafec T-90 (TH-3)",
+      tagClass: "tag-t90",
+      baseClick: 44,
+      spread: 3,
+      baseTemp: 89,
+      ratio: "1:15 (225g)",
+      time: "2:00–2:20",
+      isTwoPour: false,
+      rationale: "Niedrige Säure, hohe Nuss- und Schokoladensüße. T-90 betont den runden Körper und hält den Fluss stabil.",
+      setup: "<strong>3-Pour:</strong> Bei 88–90 °C (Light) für cremige Haselnuss- und Milchschokoladen-Noten."
+    },
+    planB: {
+      trigger: "Problem: Tasse schmeckt flach / eindimensional",
+      paper: "Cafec T-92 (TH-1)",
+      tagClass: "tag-t92",
+      baseClick: 56,
+      spread: 3,
+      baseTemp: 91,
+      ratio: "1:14.5 (218g)",
+      time: "2:15–2:35",
+      isTwoPour: false,
+      rationale: "Der Rückstau des T-92 erhöht Dichte und Süße bei milden brasilianischen Varietäten.",
+      setup: "<strong>Kürzere Ratio (1:14.5):</strong> Gibt deutlich mehr Sirup-Textur."
+    }
+  },
+  {
+    name: "6. White & Yellow Honey",
+    origin: "Costa Rica, El Salvador • 10–25 % Mucilage",
+    cat: "honey",
+    planA: {
+      paper: "Cafec Abaca+",
+      tagClass: "tag-abacaplus",
+      baseClick: 52,
+      spread: 3,
+      baseTemp: 91,
+      ratio: "1:15 (225g)",
+      time: "2:00–2:20",
+      isTwoPour: false,
+      rationale: "Nahe am Washed, aber mit feiner Honigsüße. Abaca+ verbindet Washed-Klarheit mit seidigem Abgang.",
+      setup: "<strong>3-Pour:</strong> Wie ein klassischer Washed behandeln, aber 1–2 °C sanfter brühen."
+    },
+    planB: {
+      trigger: "Problem: Zu wenig Körper / zu dünn",
+      paper: "Cafec T-92 (TH-1)",
+      tagClass: "tag-t92",
+      baseClick: 58,
+      spread: 3,
+      baseTemp: 91,
+      ratio: "1:15 (225g)",
+      time: "2:10–2:30",
+      isTwoPour: false,
+      rationale: "Schenkt White-Honey-Lots spürbar mehr Mundgefühl und Steinobst-Süße.",
+      setup: "<strong>T-92 Upgrade:</strong> Perfekt für sehr helle Costa-Rica-Honeys."
+    }
+  },
+  {
+    name: "7. Red & Black Honey",
+    origin: "Costa Rica, Honduras • 50–100 % Mucilage, langsam getrocknet",
+    cat: "honey",
+    planA: {
+      paper: "Cafec Abaca+",
+      tagClass: "tag-abacaplus",
+      baseClick: 55,
+      spread: 3,
+      baseTemp: 88,
+      ratio: "1:15 (225g)",
+      time: "2:00–2:15",
+      isTwoPour: false,
+      rationale: "Viel getrocknetes Fruchtfleisch macht die Bohne poröser und löslicher. Abaca+ verhindert klebrige Überextraktion.",
+      setup: "<strong>Kühler brühen (87–89 °C):</strong> Schützt die karamellige Fruchtsüße vor Bitterkeit."
+    },
+    planB: {
+      trigger: "Problem: Sirupartig-schwer / fermentiert dumpf",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 47,
+      spread: 3,
+      baseTemp: 86,
+      ratio: "1:15.5 (232g)",
+      time: "1:50–2:05",
+      isTwoPour: false,
+      rationale: "Schneller Abfluss im Abaca + 86 °C bringt sofort Transparenz und saftige Säure zurück.",
+      setup: "<strong>Kurze Kontaktzeit:</strong> Maximal 2:05 Min. durchlaufen lassen."
+    }
+  },
+  {
+    name: "8. Raisin Honey (Zweistufig)",
+    origin: "Costa Rica • Erst angetrocknet wie Rosine, dann entpulpt",
+    cat: "honey",
     planA: {
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "4.2 – 4.8",
-      defaultClick: 45,
-      microns: "924 – 1.056 µm",
-      pourBadge: "3-Pour",
+      baseClick: 46,
+      spread: 3,
+      baseTemp: 87,
+      ratio: "1:15.5 (232g)",
+      time: "1:50–2:10",
       isTwoPour: false,
-      temp: "85–88 °C",
-      ratio: "1:15 (225g)",
-      time: "1:50–2:15",
-      rationale: "Hohe Durchflussrate schützt flüchtige Frucht-Ester und verhindert Überextraktion der porösen Tank-Fermente.",
-      setup: "<strong>Samo-Bloom Tipp:</strong> Ersten 45 g Bloom mit <strong>55 °C</strong> gießen, danach mit 88 °C auffüllen – bewahrt tropische Aromen maximal!"
+      rationale: "Extreme Zuckerdichte und weinige Tiefe. Das schnelle Abaca-Papier verhindert, dass die Tasse schwer oder adstringierend wird.",
+      setup: "<strong>1:15.5 Ratio @ 87 °C:</strong> Öffnet Rosinen-, Rumtopf- und Beerennoten sauber."
     },
     planB: {
-      trigger: "Problem: Charge schmeckt zu dünn oder spitz",
-      paper: "Cafec Abaca+",
-      tagClass: "tag-abacaplus",
-      clicks: "5.4 – 6.0",
-      defaultClick: 57,
-      microns: "1.188 – 1.320 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "84–86 °C",
+      trigger: "Problem: Zu weinlastig / trocken im Abgang",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 51,
+      spread: 3,
+      baseTemp: 84,
       ratio: "1:16 (240g)",
-      time: "2:05–2:25",
-      rationale: "Gibt strukturarmen CM-Lots etwas mehr Rundheit und streckt die intensive Säure über ein 1:16 Verhältnis.",
-      setup: "<strong>1:16 Ratio (240 g Wasser):</strong> Öffnet komplexe Wein- und Steinobst-Noten harmonisch."
+      time: "1:45–2:00",
+      isTwoPour: false,
+      rationale: "Gröber + 84 °C senkt die Extraktion schwerer Polyphenole drastisch.",
+      setup: "<strong>Sanfter Guss:</strong> Nicht verwirbeln, tief aus der Kanne gießen."
     }
   },
   {
-    short: "Thermal Shock",
-    name: "6. Thermal Shock & Mosto-Ferment",
-    cat: "candy",
+    name: "9. Natural – Süd- & Zentralamerika",
+    origin: "Brasilien, Kolumbien, Nicaragua • Sonnengetrocknet in Kirsche",
+    cat: "natural",
     planA: {
       paper: "Cafec Abaca+",
       tagClass: "tag-abacaplus",
-      clicks: "5.5 – 6.2",
-      defaultClick: 58,
-      microns: "1.210 – 1.364 µm",
-      pourBadge: "3-Pour",
+      baseClick: 55,
+      spread: 3,
+      baseTemp: 89,
+      ratio: "1:15 (225g)",
+      time: "2:00–2:15",
       isTwoPour: false,
-      temp: "84–86 °C",
+      rationale: "Mittlere Dichte, hohe Süße (Schokolade, rote Beeren). Abaca+ sorgt für einen sauberen, runden Durchlauf.",
+      setup: "<strong>3-Pour:</strong> 88–90 °C (Light) hält die Balance zwischen Beerenfrucht und Kakao."
+    },
+    planB: {
+      trigger: "Problem: Erdige / trockene Natural-Charge",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 47,
+      spread: 3,
+      baseTemp: 86,
+      ratio: "1:15 (225g)",
+      time: "1:50–2:05",
+      isTwoPour: false,
+      rationale: "Schneller Durchfluss bei 86 °C lässt holzige/trockene Schalen-Noten im Filter zurück.",
+      setup: "<strong>Trinktemperatur beachten:</strong> Bei 35–42 °C entfaltet sich die volle Süße."
+    }
+  },
+  {
+    name: "10. Natural – Afrika (Äthiopien, Jemen)",
+    origin: "Guji, Yirgacheffe, Sidama • Hochland-Natural (viele Fines!)",
+    cat: "natural",
+    planA: {
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 46,
+      spread: 3,
+      baseTemp: 88,
+      ratio: "1:15 (225g)",
+      time: "1:55–2:15",
+      isTwoPour: false,
+      rationale: "Kombiniert afrikanische Heirloom-Sprödigkeit mit poröser Natural-Struktur → sehr viele Fines! Abaca verhindert Clogging zuverlässig.",
+      setup: "<strong>Kein Swirl!</strong> Ruhig gießen, damit der Filter offen bleibt und Blaubeer-/Jasminnoten strahlen."
+    },
+    planB: {
+      trigger: "Problem: Filter staut trotzdem (> 2:35 Min.)",
+      paper: "Cafec T-90 (TH-3)",
+      tagClass: "tag-t90",
+      baseClick: 49,
+      spread: 3,
+      baseTemp: 87,
+      ratio: "1:15 (225g)",
+      time: "1:55–2:15",
+      isTwoPour: false,
+      rationale: "Gröbere Klicks (4.9) + tiefe T-90-Kreppung fangen extremen Heirloom-Feinstaub auf.",
+      setup: "<strong>Tief & mittig gießen:</strong> Filterwände nicht unnötig abspülen."
+    }
+  },
+  {
+    name: "11. Anaerobic Washed / Anoxic Washed",
+    origin: "Kolumbien, Costa Rica • Entpulpt im versiegelten Tank fermentiert",
+    cat: "ferment",
+    planA: {
+      paper: "Cafec Abaca+",
+      tagClass: "tag-abacaplus",
+      baseClick: 54,
+      spread: 3,
+      baseTemp: 88,
+      ratio: "1:15 (225g)",
+      time: "2:00–2:20",
+      isTwoPour: false,
+      rationale: "Verbindet Washed-Struktur mit komplexen Tank-Estern. Abaca+ trennt florale und tropische Layer glasklar.",
+      setup: "<strong>Samo-Bloom Option:</strong> Ersten Bloom (45 g) mit <strong>55–60 °C</strong> gießen, Hauptguss mit 89 °C."
+    },
+    planB: {
+      trigger: "Problem: Ferment-Note wirkt zu dominant / spitz",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 47,
+      spread: 3,
+      baseTemp: 85,
+      ratio: "1:16 (240g)",
+      time: "1:50–2:05",
+      isTwoPour: false,
+      rationale: "Schnellerer Fluss + 85 °C + 1:16 Ratio glättet unruhige Ferment-Spitzen sofort.",
+      setup: "<strong>1:16 Ratio (240 g):</strong> Macht den Aufguss deutlich eleganter."
+    }
+  },
+  {
+    name: "12. Anaerobic Natural",
+    origin: "Ganze Kirschen unter Sauerstoffausschluss fermentiert",
+    cat: "ferment",
+    planA: {
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 45,
+      spread: 3,
+      baseTemp: 86,
+      ratio: "1:15 (225g)",
+      time: "1:50–2:10",
+      isTwoPour: false,
+      rationale: "Hohe Zell-Porosität und intensive, oft weinige Frucht-Ester. Abaca hält die Kontaktzeit kurz und sauber.",
+      setup: "<strong>85–87 °C (Light):</strong> Nicht zu heiß brühen, sonst kippt die Frucht ins Alkoholische/Bittere."
+    },
+    planB: {
+      trigger: "Problem: Zu schwer / klebrig im Nachgeschmack",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 51,
+      spread: 3,
+      baseTemp: 83,
+      ratio: "1:16 (240g)",
+      time: "1:40–1:55",
+      isTwoPour: true,
+      rationale: "Wechsel auf <strong>2-Pour</strong> bei 83 °C reduziert Agitation und Extraktion schwerer Verbindungen.",
+      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 240 g @ 0:30."
+    }
+  },
+  {
+    name: "13. Carbonic Maceration (CM)",
+    origin: "Ganze Kirschen in CO₂-Atmosphäre fermentiert",
+    cat: "ferment",
+    planA: {
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 45,
+      spread: 3,
+      baseTemp: 87,
+      ratio: "1:15 (225g)",
+      time: "1:50–2:10",
+      isTwoPour: false,
+      rationale: "Intrazelluläre CO₂-Fermentation erzeugt lebendige Säure und rote Beeren-/Wein-Aromatik bei hoher Bohnen-Porosität.",
+      setup: "<strong>3-Pour @ 86–88 °C:</strong> Bewahrt die spritzige CM-Textur ohne Adstringenz."
+    },
+    planB: {
+      trigger: "Problem: Charge wirkt zu dünn / wenig Körper",
+      paper: "Cafec Abaca+",
+      tagClass: "tag-abacaplus",
+      baseClick: 55,
+      spread: 3,
+      baseTemp: 87,
+      ratio: "1:15 (225g)",
+      time: "2:05–2:20",
+      isTwoPour: false,
+      rationale: "Abaca+ gibt strukturarmen CM-Lots mehr seidige Mitte und Rundheit.",
+      setup: "<strong>Zügiger Hauptguss (10 ml/s):</strong> Erhöht die Süße-Extraktion."
+    }
+  },
+  {
+    name: "14. Thermal Shock (Washed / Natural)",
+    origin: "Kolumbien (z. B. Diego Bermudez) • Heiß- & Kaltwasser-Schock",
+    cat: "ferment",
+    planA: {
+      paper: "Cafec Abaca+",
+      tagClass: "tag-abacaplus",
+      baseClick: 57,
+      spread: 3,
+      baseTemp: 85,
       ratio: "1:16 (240g)",
       time: "2:00–2:20",
-      rationale: "Separiert dichte Pfirsich-, Litschi- und Blüten-Layer (z. B. Diego Bermudez) präzise, ohne dass sich die Aromen überlagern.",
-      setup: "<strong>1:16 Ratio (240 g):</strong> Etwas mehr Wasser öffnet die enorme Aromendichte. Abgekühlt bei ~35 °C trinken!"
+      isTwoPour: false,
+      rationale: "Durch den Temperaturschock sind die Poren geöffnet und Aromen extrem konzentriert. Abaca+ + 1:16 separiert Pfirsich & Blüten glasklar.",
+      setup: "<strong>1:16 Ratio (240 g) @ 85 °C:</strong> Gibt der hohen Aromendichte Raum zum Atmen."
     },
     planB: {
-      trigger: "Problem: Spröde Bohnen / zu intensive Süße",
+      trigger: "Problem: Spröde Bohne / überladene Süße",
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "4.6 – 5.2",
-      defaultClick: 49,
-      microns: "1.012 – 1.144 µm",
-      pourBadge: "3-Pour",
-      isTwoPour: false,
-      temp: "82 °C",
+      baseClick: 48,
+      spread: 3,
+      baseTemp: 82,
       ratio: "1:16 (240g)",
-      time: "1:45–2:05",
-      rationale: "Macht extrem intensive Thermal-Shock-Chargen sofort leichter, sauberer und tee-artiger.",
-      setup: "<strong>Low-Temp 82 °C:</strong> Zieht nur die feinen Blüten- und Fruchtnoten heraus."
+      time: "1:45–2:00",
+      isTwoPour: false,
+      rationale: "82 °C im schnellen Abaca verwandelt schwere Lots in einen kristallklaren, floralen Aufguss.",
+      setup: "<strong>Abgekühlt bei 35 °C trinken:</strong> Maximale retronasale Frucht!"
     }
   },
   {
-    short: "Candyshop",
-    name: "7. Co-Ferment / Candyshop",
-    cat: "candy",
+    name: "15. Double Anaerobic / Mosto / Lactic / Yeast",
+    origin: "Spezialhefen, Milchsäurebakterien oder Kirschsaft (Mosto)",
+    cat: "ferment",
     planA: {
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "4.5 – 5.2",
-      defaultClick: 48,
-      microns: "990 – 1.144 µm",
-      pourBadge: "3-Pour",
+      baseClick: 46,
+      spread: 3,
+      baseTemp: 85,
+      ratio: "1:15.5 (232g)",
+      time: "1:50–2:10",
       isTwoPour: false,
-      temp: "82–86 °C",
-      ratio: "1:15 (225g)",
-      time: "1:45–2:05",
-      rationale: "Frucht-, Hefe- und Koji-Co-Ferments haben die höchste Löslichkeit aller Kaffees. Der schnelle Abfluss im Abaca hält sie maximal juicy.",
-      setup: "<strong>Grüntee-Ansatz (82–86 °C):</strong> Wenig Agitation, Zielzeit 1:45–2:05 Min. Niemals über 90 °C brühen!"
+      rationale: "Bioreaktor-Fermentationen haben eine extrem hohe Löslichkeit und cremige Lactic-Textur. Abaca verhindert Überextraktion.",
+      setup: "<strong>84–86 °C (Light):</strong> Sanfte Agitation hält die joghurtartige Süße rein."
     },
     planB: {
-      trigger: "Problem: Wilde Candy-Charge kippt ins Bittere",
+      trigger: "Problem: Kippt ins Bittere oder Muffige",
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "5.3 – 5.8",
-      defaultClick: 55,
-      microns: "1.166 – 1.276 µm",
-      pourBadge: "2-Pour",
+      baseClick: 52,
+      spread: 3,
+      baseTemp: 81,
+      ratio: "1:15 (225g)",
+      time: "1:40–1:55",
       isTwoPour: true,
-      temp: "80–82 °C",
-      ratio: "1:14 + 15ml",
-      time: "1:35–1:55",
-      rationale: "Nur 2 Pours (1× 45 g Bloom + Hauptguss bis 210 g) bei 80–82 °C plus 15 ml Bypass-Wasser schneidet jede Bitterspitze komplett ab.",
-      setup: "<strong>2-Pour + Bypass:</strong> 45 g @ 0:00 → 210 g @ 0:30, danach 15 g frisches Wasser in die Karaffe."
+      rationale: "2-Pour bei 81 °C schneidet bittere Ferment-Verbindungen komplett ab.",
+      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30."
     }
   },
   {
-    short: "Decaf",
-    name: "8. Decaf (Anoxic / EA / SWP)",
+    name: "16. Co-Ferment / Infused & Koji",
+    origin: "Mit Früchten, Gewürzen oder Reis-Koji fermentiert (Candyshop)",
+    cat: "coferment",
+    planA: {
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 48,
+      spread: 3,
+      baseTemp: 84,
+      ratio: "1:15.5 (232g)",
+      time: "1:45–2:05",
+      isTwoPour: false,
+      rationale: "Höchste Löslichkeit aller Kaffees überhaupt! Der schnelle Abfluss im Abaca bei ~84 °C hält ihn maximal juicy und verhindert Parfüm-Schwere.",
+      setup: "<strong>Grüntee-Ansatz:</strong> Niemals über 88 °C brühen, wenig Agitation, Zielzeit unter 2:05 Min."
+    },
+    planB: {
+      trigger: "Problem: Extreme Candy-Charge wird bitter / künstlich",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 55,
+      spread: 3,
+      baseTemp: 80,
+      ratio: "1:14 + 15ml",
+      time: "1:35–1:50",
+      isTwoPour: true,
+      rationale: "Nur 2 Pours bei 80 °C bis 210 g + 15 ml Bypass-Wasser in der Karaffe eliminiert jede Bitterspitze sofort.",
+      setup: "<strong>2-Pour + Bypass:</strong> 45 g → 210 g, danach 15 g frisches Wasser zugeben."
+    }
+  },
+  {
+    name: "17. Giling Basah (Wet-Hulled) & Monsooned",
+    origin: "Sumatra, Sulawesi, Flores • Indien Monsooned Malabar",
+    cat: "special",
+    planA: {
+      paper: "Cafec T-90 (TH-3)",
+      tagClass: "tag-t90",
+      baseClick: 48,
+      spread: 3,
+      baseTemp: 84,
+      ratio: "1:14.5 (218g)",
+      time: "1:45–2:05",
+      isTwoPour: true,
+      rationale: "Bei hoher Feuchte geschälte oder dem Monsun ausgesetzte Bohnen sind weich/spröde, haben kaum Säure und viele Fines. T-90 fängt den Staub ab.",
+      setup: "<strong>2-Pour @ 84 °C:</strong> 45 g Bloom (30 s) → 218 g. Betont Gewürze, Kakao und vollen Körper."
+    },
+    planB: {
+      trigger: "Problem: Zu erdig / rauchig / bitter",
+      paper: "Cafec Abaca",
+      tagClass: "tag-abaca",
+      baseClick: 53,
+      spread: 3,
+      baseTemp: 80,
+      ratio: "1:15 (225g)",
+      time: "1:35–1:50",
+      isTwoPour: true,
+      rationale: "80 °C + schnelles Abaca macht selbst schwere Sumatra-/Monsun-Lots weich und sauber.",
+      setup: "<strong>Low-Temp 80 °C:</strong> Kurze Kontaktzeit unter 1:50 Min."
+    }
+  },
+  {
+    name: "18. Decaf (EA Sugarcane / SWP / CO₂ / Anoxic)",
+    origin: "Entkoffeiniert • Poröse Zellstruktur, wenig CO₂, viele Fines",
     cat: "special",
     planA: {
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      clicks: "4.3 – 5.0",
-      defaultClick: 46,
-      microns: "946 – 1.100 µm",
-      pourBadge: "2-Pour",
-      isTwoPour: true,
-      temp: "85–88 °C",
+      baseClick: 46,
+      spread: 3,
+      baseTemp: 86,
       ratio: "1:15 (225g)",
       time: "1:45–2:10",
-      rationale: "Entkoffeinierte Bohnen (z. B. Pink Sunset Anoxic) sind porös, haben wenig CO₂ und viele Fines. Abaca hält den Durchlauf frei für pure Frucht.",
-      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30 ruhig gießen. Kühleres Wasser (86 °C) verhindert Trockenheit."
+      isTwoPour: true,
+      rationale: "Entkoffeinierte Bohnen gasen kaum aus, splittern feiner und lösen sich sehr schnell. 1× Bloom (2-Pour) + Abaca verhindert Bitterkeit & Trockenheit.",
+      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30 ruhig in die Mitte gießen."
     },
     planB: {
       trigger: "Problem: Brüchige Charge staut oder wirkt zu dünn",
       paper: "Cafec T-90 (TH-3)",
       tagClass: "tag-t90",
-      clicks: "4.6 – 5.3",
-      defaultClick: 49,
-      microns: "1.012 – 1.166 µm",
-      pourBadge: "2-Pour",
-      isTwoPour: true,
-      temp: "85 °C",
+      baseClick: 49,
+      spread: 3,
+      baseTemp: 85,
       ratio: "1:15 (225g)",
       time: "1:50–2:15",
+      isTwoPour: true,
       rationale: "Die tiefen Krepp-Täler des T-90 fangen Decaf-Feinstaub zuverlässig ab und verleihen der Tasse spürbar mehr Körper.",
-      setup: "<strong>2-Pour @ 85 °C:</strong> 45 g Bloom (30 s), dann ruhiger Hauptguss in der Mitte bis 225 g."
-    }
-  },
-  {
-    short: "Medium / Dark",
-    name: "9. Medium-Dark / Dark / Monsooned",
-    cat: "special",
-    planA: {
-      paper: "Cafec T-90 (TH-3)",
-      tagClass: "tag-t90",
-      clicks: "4.5 – 5.2",
-      defaultClick: 48,
-      microns: "990 – 1.144 µm",
-      pourBadge: "2-Pour",
-      isTwoPour: true,
-      temp: "82–85 °C",
-      ratio: "1:14 (210g)",
-      time: "1:45–2:00",
-      rationale: "Cafecs Original-Empfehlung für Medium-Dark: fängt spröde Röst-Fines ab und bewahrt Schokolade, Nuss und Süße.",
-      setup: "<strong>2-Pour (1:14):</strong> 45 g Bloom @ 0:00 → 210 g Hauptguss @ 0:30 bei 82–85 °C für dichte Süße ohne Rauch."
-    },
-    planB: {
-      trigger: "Problem: Rauchige / bittere Röst-Charge",
-      paper: "Cafec Abaca",
-      tagClass: "tag-abaca",
-      clicks: "5.0 – 5.6",
-      defaultClick: 53,
-      microns: "1.100 – 1.232 µm",
-      pourBadge: "2-Pour",
-      isTwoPour: true,
-      temp: "80–82 °C",
-      ratio: "1:14 (210g)",
-      time: "1:35–1:50",
-      rationale: "Schneidet dunkle Röstaromen durch niedrige Temperatur (80–82 °C) und schnellen Durchfluss ab und betont Karamell.",
-      setup: "<strong>Low-Temp 80 °C:</strong> Kurze Kontaktzeit unter 1:50 Min. hält die Tasse weich und süß."
+      setup: "<strong>2-Pour @ 85 °C:</strong> Ruhig gießen, kein Swirl."
     }
   }
 ];
 
-let currentIndex = 0;
-let currentPlan = 'a';
-let testClickInt = 61;
+/* Roast Level Modifiers (Neutral adjustments across Ultra-Light, Light, Medium, Dark) */
+const roastModifiers = {
+  ultralight: { clickDelta: -2, tempDelta: +2, label: "Ultra-Light" },
+  light:      { clickDelta: 0,  tempDelta: 0,  label: "Light" },
+  medium:     { clickDelta: +2, tempDelta: -3, label: "Medium" },
+  dark:       { clickDelta: +4, tempDelta: -6, label: "Dark" }
+};
 
-// Timer State
+/* =========================================================================
+   KOMPLETTES KAFFEE-WIKI (ALLE 15 KARTEN INTEGRIERT)
+   ========================================================================= */
+const wikiCards = [
+  {
+    id: "W01",
+    cat: "science",
+    badge: "Wissen • Temperatur",
+    title: "Brüh- & Trinktemperatur",
+    sub: "Warum kühler brühen und abgekühlt trinken alles verändert",
+    metrics: [
+      { lbl: "Brühen (Hell)", val: "80–94 °C" },
+      { lbl: "Samo Bloom", val: "50–60 °C" },
+      { lbl: "Bitter-Peak ✕", val: "56–60 °C" },
+      { lbl: "Trink-Optimum", val: "31–44 °C" }
+    ],
+    bullets: [
+      "<strong>Brühtemperatur nach Zielprofil:</strong> 91–94 °C bringt lebendige Säure-Struktur; 80–86 °C senkt Bitterstoffe drastisch und betont florale Süße – selbst bei ultra-hellen Röstungen.",
+      "<strong>Immer ≥ 3 °C Sprünge testen:</strong> Wasserkocher schwanken um ±1 °C; kleine 1 °C-Schritte sind sensorisch kaum unterscheidbar.",
+      "<strong>Samo Bloom (50–60 °C):</strong> Den ersten Bloom kühl gießen, damit flüchtige Frucht- und Blüten-Ester nicht sofort verdampfen.",
+      "<strong>Trinktemperatur (31–44 °C):</strong> Bei 56–60 °C nimmt die Zunge Bitterkeit maximal wahr. Bei 44 °C ist Kaffee am süßesten, bei 31–37 °C erreicht das Aroma über die retronasale Wahrnehmung sein Maximum."
+    ],
+    tip: "<strong>Karaffen-Trick:</strong> Karaffe nach dem Brühen abdecken (hält Aromen drin) und kleine Schlucke in eine Tulpen-Tasse gießen – dort kühlt der Kaffee doppelt so schnell auf Trinktemperatur ab."
+  },
+  {
+    id: "W02",
+    cat: "science",
+    badge: "Wissen • Extraktion",
+    title: "Bitter vs. Adstringierend & Gieß-Physik",
+    sub: "Geschmack gezielt steuern über Mahlgrad, Gießhöhe & Pours",
+    metrics: [
+      { lbl: "Mahlgrad-Regel", val: "„Go Coarser!“" },
+      { lbl: "Pour-Limit", val: "Max. 2–3 Pours" },
+      { lbl: "Hoch / Schnell", val: "+10–15 s Zeit" },
+      { lbl: "Tief / Ruhig", val: "Schneller & rund" }
+    ],
+    bullets: [
+      "<strong>Bitterkeit (Geschmack wie dunkler Kakao):</strong> Temperatur um 3–5 °C senken, etwas gröber mahlen oder kürzeres Verhältnis (1:14) wählen.",
+      "<strong>Adstringenz (trockenes, pelziges Mundgefühl):</strong> Entsteht durch zu viele Aufgüsse (4–5 Pours) oder zu feinen Mahlgrad. Bleibe bei 2–3 Pours und verzichte auf Swirls.",
+      "<strong>Gieß-Physik ohne Mühlen-Verstellung:</strong> Ein zügiger Guss (9–10 ml/s) aus etwas mehr Höhe (kurz bevor der Strahl aufbricht) verwirbelt Fines an die Filterwand und verlängert die Zeit um 10–15 Sek. Ruhiges, tiefes Gießen (5 ml/s) beschleunigt den Durchlauf."
+    ],
+    tip: "<strong>Immer nur eine Variable ändern:</strong> Passe zuerst die Zielzeit (2:00–2:30 Min.) über die ZP6-Klicks an, bevor du Temperatur oder Ratio veränderst."
+  },
+  {
+    id: "W03",
+    cat: "science",
+    badge: "Wissen • Frische",
+    title: "Kaffee lagern, ruhen lassen & einfrieren",
+    sub: "Resting, Aromaventil abkleben & Bohnen richtig einfrieren",
+    metrics: [
+      { lbl: "Ruhezeit Hell", val: "2–4 Wochen" },
+      { lbl: "Aromaventil", val: "Zukleben!" },
+      { lbl: "Aufbewahrung", val: "Tüte + Zip" },
+      { lbl: "Einfrieren", val: "−18 °C (12,5×)" }
+    ],
+    bullets: [
+      "<strong>Resting einplanen:</strong> Frisch geröstet ist oft zu frisch. Helle Röstungen brauchen 2–4 Wochen Ruhezeit, damit überschüssiges CO₂ entweicht und sich die Süße öffnet (Medium/Dark: 1–2 Wochen).",
+      "<strong>Einweg-Ventil mit Klebeband verschließen:</strong> Bei hellen Röstungen sofort, bei dunkleren nach ca. 7 Tagen. Das verbleibende CO₂ schützt wie ein Schutzgas vor Sauerstoff.",
+      "<strong>Originalbeutel schlägt Vorratsdose:</strong> Beim Umfüllen in Dosen gelangt viel Sauerstoff an die Bohnen. Luft aus dem Beutel drücken und zusätzlich in einen Zip-Beutel legen.",
+      "<strong>Einfrieren bei −18 °C:</strong> Ganze Tüte im Zip-Beutel einfrieren. Vor dem Öffnen 12 Std. geschlossen auf Raumtemperatur auftauen lassen, damit kein Kondenswasser entsteht."
+    ],
+    tip: "<strong>Einzeldosen im Gefrierfach:</strong> Zentrifugenröhrchen (PP, bis zum Rand gefüllt ohne Kopfraum) lassen sich direkt gefroren oder nach 45 Min. Auftauen vermahlen."
+  },
+  {
+    id: "W04",
+    cat: "pourover",
+    badge: "Rezept • V60 Non-Decaf",
+    title: "V60 Klassik (3-Pour / 2× Bloom)",
+    sub: "Das universelle 1:15 Rezept für koffeinhaltige Filterkaffees",
+    metrics: [
+      { lbl: "Dosis / Wasser", val: "15 g : 225 ml" },
+      { lbl: "Bloom 1 (0:00)", val: "45 g (kein Swirl)" },
+      { lbl: "Bloom 2 (0:30)", val: "+45 g → 90 g" },
+      { lbl: "Hauptguss (1:00)", val: "→ 225 g (10 ml/s)" }
+    ],
+    bullets: [
+      "<strong>Vorbereitung:</strong> Filterpapier heiß ausspülen, 15 g Kaffee einfüllen und glatt klopfen.",
+      "<strong>0:00 – Erster Bloom (45 g):</strong> Zügig alle Bohnen benetzen (ca. 7 ml/s). Nicht schwenken (kein Swirl), damit keine Fines in die Spitze wandern.",
+      "<strong>0:30 – Zweiter Bloom (auf 90 g):</strong> Nochmal 45 g aufgießen – treibt restliches CO₂ aus und verhindert Channeling.",
+      "<strong>1:00 – Hauptguss (auf 225 g):</strong> Zügig (9–10 ml/s) in kleinen Kreisen in der Mitte eingießen. Ziel-Durchlaufzeit: 2:00–2:30 Min."
+    ],
+    tip: "<strong>Zeit-Kalibrierung:</strong> Unter 2:00 Min. → 0.2–0.3 Klicks feiner. Über 2:30 Min. → 0.2–0.3 Klicks gröber."
+  },
+  {
+    id: "W05",
+    cat: "pourover",
+    badge: "Rezept • V60 Decaf",
+    title: "V60 Decaf (2-Pour / 1× Bloom)",
+    sub: "Sanfte Extraktion für entkoffeinierte Spezialitätenkaffees",
+    metrics: [
+      { lbl: "Dosis / Wasser", val: "15 g : 225 ml" },
+      { lbl: "Bloom (0:00)", val: "45 g (1× sanft)" },
+      { lbl: "Hauptguss (0:30)", val: "→ 225 g ruhig" },
+      { lbl: "Temperatur", val: "85–88 °C" }
+    ],
+    bullets: [
+      "<strong>Warum nur 1× Bloom:</strong> Durch die Entkoffeinierung enthält die Bohne kaum noch CO₂, ist aber deutlich poröser und löslicher.",
+      "<strong>Schnelles Papier & gröberer Mahlgrad:</strong> Cafec Abaca (4.3–5.0 auf ZP6) verhindert, dass die vielen Decaf-Fines den Filter verstopfen.",
+      "<strong>Kühler brühen (85–88 °C):</strong> Bewahrt Fruchtigkeit und Süße und verhindert einen trockenen, holzigen Nachgeschmack."
+    ],
+    tip: "<strong>Zielzeit 1:45–2:10 Min.:</strong> Sobald das Wasser durchgelaufen ist, Filter direkt abnehmen."
+  },
+  {
+    id: "W06",
+    cat: "pourover",
+    badge: "Rezept • 2 Tassen (30 g)",
+    title: "V60 Großer Aufguss (30 g • „Two & Through“)",
+    sub: "Zwei volle Tassen (450 ml) ohne Qualitäts- oder Aromaverlust",
+    metrics: [
+      { lbl: "Dosis / Wasser", val: "30 g : 450 ml" },
+      { lbl: "Filterhalter", val: "V60 02 oder 03!" },
+      { lbl: "Temperatur", val: "85–88 °C" },
+      { lbl: "ZP6 Klicks", val: "+0.5–0.8 gröber" }
+    ],
+    bullets: [
+      "<strong>3× sanftes Vorbrühen im 20-Sekunden-Takt:</strong> 0:00 → <strong>90 g</strong> (Spirale, 5 g/s), 0:20 → <strong>155 g</strong>, 0:40 → <strong>205 g</strong>. Durch das tiefe Bett braucht das Wasser drei sanfte Etappen bis nach unten.",
+      "<strong>1:00 – Schneller Center-Blast bis 450 g:</strong> Direkt in die Mitte gießen, so zügig wie deine Kanne erlaubt. Erzeugt Süße und Körper bei kurzer Gesamtzeit (2:00–2:30 Min.).",
+      "<strong>Kühlere Temperatur (85–88 °C):</strong> Verhindert Bitterkeit bei großen Kaffeemengen."
+    ],
+    tip: "<strong>Alternative für maximale Florals:</strong> Für maximale Blüten-Komplexität zwei separate 15-g-Aufgüsse brühen; für runden Frühstückskörper ist dieses 30-g-Rezept ideal."
+  },
+  {
+    id: "W07",
+    cat: "pourover",
+    badge: "Setup • Bett-Tiefe & Halter",
+    title: "Grammzahl & Filterhalter-Größe (01 / 02 / 03)",
+    sub: "Warum Bett-Tiefe, Kopfraum und Röstvolumen entscheidend sind",
+    metrics: [
+      { lbl: "V60 01", val: "15–18 g (2:00–3:00)" },
+      { lbl: "V60 02", val: "15–25 g (2:30–3:45)" },
+      { lbl: "V60 03", val: "25–30 g+ (3:00–4:30)" },
+      { lbl: "Volumen-Faktor", val: "Dark +20% höher" }
+    ],
+    bullets: [
+      "<strong>Nie 25–30 g in den kleinen V60 01 quetschen:</strong> Es fehlt der Kopfraum für den Hauptguss, der Filter läuft über und das Kaffeebett wird viel zu tief.",
+      "<strong>Unter 15 g im normalen V60 vermeiden:</strong> Das Bett ist zu flach, Wasser rauscht ohne Widerstand durch (Bypass). Für 7–10 g den Cafec Deep 27 nutzen!",
+      "<strong>Volumen statt nur Gewicht:</strong> 15 g dunkle Röstung füllen den Filter fast 20 % höher als 15 g dichte, helle Röstung."
+    ],
+    tip: "<strong>20-g-Alltagsrezept (V60 02):</strong> 60 g Bloom (0:00) → 120 g Bloom (0:30) → 300 g Hauptguss (1:00), Zielzeit 2:30–3:15 Min."
+  },
+  {
+    id: "W08",
+    cat: "pourover",
+    badge: "Rezept • Micro-Dosing",
+    title: "Cafec Deep 27 (7–10 g Micro-Brews)",
+    sub: "Volles Aroma aus winzigen Portionen dank steilem 27°-Winkel",
+    metrics: [
+      { lbl: "Standard-Dosis", val: "8 g : 140 ml" },
+      { lbl: "ZP6 Klicks", val: "5.5 – 6.5 (grob!)" },
+      { lbl: "5 Pours (8 g)", val: "20→40→90→115→140" },
+      { lbl: "Zielzeit", val: "< 2:00 Min." }
+    ],
+    bullets: [
+      "<strong>Steiler 27°-Winkel:</strong> Erzeugt selbst bei 7–9 g ein tiefes Kaffeebett, das sich selbst filtert.",
+      "<strong>Gröber als im V60 mahlen (5.5–6.5 auf ZP6):</strong> Trotz kleiner Menge nicht fein mahlen – verhindert Clogging und bringt tee-artige Klarheit.",
+      "<strong>5 sanfte Pours (8 g → 140 ml):</strong> 20 g (0:00) → 40 g (0:20) → 90 g (0:40) → 115 g (1:00) → 140 g (1:20). Ruhig und mittig ohne Verwirbeln gießen.",
+      "<strong>10-g-Variante (4 Pours auf 160–170 ml):</strong> 25 g + 25 g Doppel-Bloom, dann 70 g hoch aufgießen und zum Schluss 40 g."
+    ],
+    tip: "<strong>Perfekt für Microlots & Nachmittag:</strong> Teilt kostbare Raritäten auf viele Genussmomente auf oder reduziert die Koffeinmenge pro Tasse."
+  },
+  {
+    id: "W09",
+    cat: "papers",
+    badge: "Papiere • Hersteller-Guide",
+    title: "Alle Kegel-Filterpapiere im Vergleich",
+    sub: "Sibarist, Cafec (T-92, Abaca+, T-90, T-83, Abaca), Hario, Origami & Kono",
+    metrics: [
+      { lbl: "Ultra-Fast", val: "Sibarist FAST / B3" },
+      { lbl: "Schnell", val: "Abaca • T-90 • Origami" },
+      { lbl: "Mittel", val: "Abaca+ • Hario JP" },
+      { lbl: "Langsam", val: "T-92 • T-83 • Hario NL" }
+    ],
+    bullets: [
+      "<strong>Krepp-Struktur entscheidet (nicht Dicke!):</strong> <em>Cafec T-90 (TH-3)</em> ist 0,28 mm dick, hat aber grobe 2-Seiten-Kreppung → extrem durchlässig. <em>Cafec T-92 (TH-1)</em> ist 0,15 mm dünn, aber innen glatt → gewollter Rückstau für Süße & Körper.",
+      "<strong>Cafec Abaca+ vs. Abaca:</strong> <em>Abaca+</em> hat enge, feine Kreppung für linearen Fluss und maximale Tee-Klarheit; <em>Abaca</em> hat maximale Flussrate gegen Clogging.",
+      "<strong>Hario-Unterschiede:</strong> <em>Japan 40er Karton (ohne Lasche)</em> = schnell; <em>Japan 100er Beutel (mit Lasche, knisternde Folie)</em> = mittel; <em>Niederlande/EU (glatte Folie)</em> = deutlich langsamer!",
+      "<strong>Spezialformen:</strong> <em>Sibarist FAST/B3</em> (High-Speed), <em>Kalita Wave / Orea / April</em> (Flat-Bottom), <em>Chemex Bonded</em> (maximal ölfrei & klar)."
+    ],
+    tip: "<strong>Immer weiß (sauerstoffgebleicht) wählen:</strong> Ungebleichte braune Papiere bringen oft einen holzigen Eigengeschmack mit."
+  },
+  {
+    id: "W10",
+    cat: "papers",
+    badge: "Guide • Alle Röstgrade",
+    title: "Röstgrade objektiv: Dark bis Ultra-Light & Co-Ferment",
+    sub: "So passen sich Dichte, Temperatur, Ratio und Papier an jede Röstung an",
+    metrics: [
+      { lbl: "Dark (Agtron ~85)", val: "82–85 °C • 1:14" },
+      { lbl: "Medium (~105)", val: "87–89 °C • 1:15" },
+      { lbl: "Light / Ultra (120–145)", val: "85 / 91–94 °C • 1:15–16" },
+      { lbl: "Co-Ferment / Candy", val: "82–86 °C • Abaca" }
+    ],
+    bullets: [
+      "<strong>Dunkle Röstungen:</strong> Spröde Bohnen, viele Fines, geringes Schüttgewicht, leicht löslich. Niedrige Temperatur (82–85 °C), 1:14 Ratio und 2 Pours bewahren Schokolade & Nuss ohne Rauch.",
+      "<strong>Mittlere Röstungen:</strong> Harmonische Balance aus Karamell-Süße und milder Frucht bei 87–89 °C und 1:15.",
+      "<strong>Helle & Super Helle Röstungen:</strong> Hohe Bohnendichte, wenig Fines. 3-Pour-Rezept mit doppeltem Bloom; 91–94 °C für brillante Säure oder 85 °C für pure florale Süße.",
+      "<strong>Co-Ferments / Thermal Shock:</strong> Extrem hohe Löslichkeit durch Fermentation – kühler (82–86 °C) und mit schnellem Abaca-Papier brühen."
+    ],
+    tip: "<strong>Neutraler Dial-In:</strong> Beurteile jeden Kaffee zuerst nach seiner Bohnendichte und Aufbereitung – nicht nach Vorurteilen über den Röstgrad."
+  },
+  {
+    id: "W11",
+    cat: "other",
+    badge: "Rezept • Espresso Klassik",
+    title: "Espresso Normale (1:2)",
+    sub: "Cremiger Klassiker mit Balance, Süße und dichter Textur",
+    metrics: [
+      { lbl: "Verhältnis", val: "1:2 (18 → 36 g)" },
+      { lbl: "Bezugszeit", val: "25–30 Sek." },
+      { lbl: "Druck", val: "~9 Bar" },
+      { lbl: "Temperatur", val: "88–93 °C" }
+    ],
+    bullets: [
+      "<strong>Siebfüllung nach Volumen:</strong> Fülle das Sieb so, dass nach dem Tampen ca. 1–2 mm Kopfraum zum Duschsieb bleiben. Bei hellen Röstungen passen wegen höherer Dichte oft 19–21 g in ein 18-g-Sieb; bei dunklen eher 17 g.",
+      "<strong>Dial-In über Widerstand (Mahlgrad):</strong> Unter 22 s & sauer → feiner mahlen. Über 33 s & bitter → gröber mahlen.",
+      "<strong>Geschmack über Output abrunden:</strong> Zu spitz? Bis 1:2.3 (41 g) laufen lassen. Zu schwer? Bei 1:1.7 (31 g) stoppen."
+    ],
+    tip: "<strong>Totraum beachten:</strong> Nach jeder Mahlgrad-Änderung 2–3 g Kaffee ausmahlen und verwerfen."
+  },
+  {
+    id: "W12",
+    cat: "other",
+    badge: "Rezept • Espresso Modern",
+    title: "Espresso Turbo-Shot (1:2.5 bis 1:3)",
+    sub: "Gröber mahlen, schneller beziehen – fruchtige Klarheit ohne Channeling",
+    metrics: [
+      { lbl: "Verhältnis", val: "1:2.5–3 (18 → 50 g)" },
+      { lbl: "Bezugszeit", val: "11–16 Sek." },
+      { lbl: "Druck", val: "4–6 Bar (automatisch)" },
+      { lbl: "Ideal für", val: "Light, Ultra & Candy" }
+    ],
+    bullets: [
+      "<strong>Deutlich gröber mahlen:</strong> Senkt den Puck-Widerstand automatisch auf 4–6 Bar und verhindert Channeling komplett.",
+      "<strong>11–16 Sekunden Bezugszeit:</strong> Durch die kurze Kontaktzeit werden primär fruchtige, süße Verbindungen gelöst, bevor bittere Komponenten dominieren.",
+      "<strong>Funktioniert auf jeder Maschine:</strong> Kein OPV-Umbau nötig – allein der gröbere Mahlgrad erzeugt das ideale Turbo-Profil."
+    ],
+    tip: "<strong>Sauer? Länger laufen lassen:</strong> Einfach bis 1:3 (54–60 g) beziehen oder einen winzigen Schritt feiner gehen."
+  },
+  {
+    id: "W13",
+    cat: "other",
+    badge: "Rezept • Low-Pressure Hybrid",
+    title: "Soup / Zuppa (Klassik & Lunga)",
+    sub: "Saftiger Espresso-Filter-Hybrid im OXO Rapid Brewer oder AeroPress",
+    metrics: [
+      { lbl: "ZP6 Klicks", val: "2.8 – 3.3" },
+      { lbl: "Zuppa Klassik", val: "22 g : 85 ml (98 °C)" },
+      { lbl: "Zuppa Lunga", val: "22 g : 220 ml (95 °C)" },
+      { lbl: "Pressen", val: "Sanft vor Zischen" }
+    ],
+    bullets: [
+      "<strong>Aufbau:</strong> Filter-Mahlgrad verwenden, Papierfilter unten UND oben auf dem Kaffeebett platzieren (verteilt das Wasser wie ein Duschsieb).",
+      "<strong>Zuppa Klassik (22 g / 85 ml, 98 °C):</strong> Leicht anpumpen bis der Boden benetzt ist, 10 Sek. warten, dann gleichmäßig durchdrücken (ergibt ca. 60 g sirupartigen Shot).",
+      "<strong>Zuppa Lunga (22 g / 220 ml, 95 °C):</strong> Etwas gröber (3.3–3.6), 220 ml aufgießen, kurz klopfen und langsam pressen. Kurz vor dem Zischen stoppen!"
+    ],
+    tip: "<strong>AeroPress-Variante:</strong> Mit Flow-Control / Prismo: 15 g Kaffee auf 150 ml Wasser, Filter-Mahlgrad, ohne Wartezeit langsam pressen."
+  },
+  {
+    id: "W14",
+    cat: "other",
+    badge: "Rezept • Immersion",
+    title: "AeroPress (Bloom & Slow Press)",
+    sub: "Drei Regeln für saftige, glasklare AeroPress-Tassen ohne Bitterkeit",
+    metrics: [
+      { lbl: "Dosis / Wasser", val: "15–17 g : 250 ml" },
+      { lbl: "ZP6 Klicks", val: "3.6 – 4.1" },
+      { lbl: "Bloom (0:00)", val: "50 ml für 45 Sek." },
+      { lbl: "Pressen (2:00)", val: "45–60 s (Handgewicht)" }
+    ],
+    bullets: [
+      "<strong>1. Gröber mahlen (Filtergrad):</strong> Verhindert ungleichmäßige Extraktion und Adstringenz.",
+      "<strong>2. Standard-Methode mit 45 s Bloom:</strong> 50 ml aufgießen und schwenken (verhindert unextrahiertes Durchtropfen ohne riskantes Umdrehen). Bei 0:45 auf 250 ml auffüllen und Stempel 1 cm aufsetzen.",
+      "<strong>3. Mit dem Gewicht der Hand pressen:</strong> Ab 2:00 Min. über 45–60 Sek. ganz sanft drücken und <strong>sofort stoppen, sobald es zischt</strong>."
+    ],
+    tip: "<strong>Dosis nach Röstgrad:</strong> 15 g bei Hell (92 °C), 16 g bei Medium (88 °C), 17 g bei Dunkel (82–84 °C)."
+  },
+  {
+    id: "W15",
+    cat: "other",
+    badge: "Rezept • Signature Cold Brew",
+    title: "Corrupted Cold Brew (1:10 + 69 °C SAMO-Bloom)",
+    sub: "Hot-Bloom-Aktivierung mit sofortiger Kalt-Abschreckung",
+    metrics: [
+      { lbl: "Verhältnis", val: "100 g : 1.000 ml" },
+      { lbl: "ZP6 Klicks", val: "7.6 – 8.8" },
+      { lbl: "SAMO-Bloom", val: "69 °C (0–120 Sek.)" },
+      { lbl: "Kalt-Ziehzeit", val: "Min. 12 h / Max. 24 h" }
+    ],
+    bullets: [
+      "<strong>1. SAMO-Hot Bloom bei 69 °C (0–120 Sek.):</strong> 100 g grob gemahlenen Kaffee (im Filterbeutel/Sieb) mit ca. 250 ml 69 °C warmem Wasser benetzen und 2 Minuten bloomen lassen. Öffnet Aromen und treibt CO₂ aus – unterhalb der Bitter-Schwelle.",
+      "<strong>2. Kaffeebett entnehmen & kalt auffüllen:</strong> Bei 2:00 Min. Kaffee kurz herausnehmen, restliches kaltes Wasser bis 1.000 ml einfüllen und den Kaffee wieder sanft eintunken.",
+      "<strong>3. Kalt ziehen lassen (12–24 Std.):</strong> Im Kühlschrank ziehen lassen. 12–16 h = maximal fruchtig-spritzig; 18–24 h = tiefer und schokoladiger."
+    ],
+    tip: "<strong>Warum erst raus & kalt rein?</strong> Das Eintauchen ins kalte Wasser schreckt den 69 °C-Bloom sofort ab, konserviert flüchtige Frucht-Ester und wühlt das Bett nicht auf."
+  }
+];
+
+/* =========================================================================
+   STATE & LOGIC
+   ========================================================================= */
+let currentIndex = 0;
+let currentRoast = 'light';
+let currentPlan = 'a';
+let testClickInt = 58;
+let procFilter = 'all';
+let wikiFilter = 'all';
+
 let timerInterval = null;
 let timerSeconds = 0;
 let timerRunning = false;
 
-/* Dynamic PWA Icon & Manifest for GitHub Pages / Android Pixel Homescreen */
 function initPWA() {
   try {
     const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-      <rect width="512" height="512" rx="120" fill="#0B0914"/>
-      <rect x="24" y="24" width="464" height="464" rx="104" fill="none" stroke="#A855F7" stroke-width="14" stroke-opacity="0.5"/>
-      <ellipse cx="256" cy="256" rx="108" ry="164" transform="rotate(-24 256 256)" fill="#A855F7"/>
-      <path d="M202 128 L278 234 L218 280 L306 386" stroke="#0B0914" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <defs>
+        <linearGradient id="pwaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F8F6FC"/>
+          <stop offset="50%" stop-color="#C084FC"/>
+          <stop offset="100%" stop-color="#A855F7"/>
+        </linearGradient>
+      </defs>
+      <rect width="512" height="512" rx="112" fill="#0B0914"/>
+      <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#A855F7" stroke-width="10" stroke-opacity="0.5"/>
+      <g fill="url(#pwaGrad)">
+        <path d="M 235.0,87.1 223.9,83.8 212.7,81.6 201.6,80.8 190.7,81.4 180.0,83.5 169.6,87.0 159.6,92.0 150.1,98.5 141.9,107.0 135.2,117.2 129.2,128.3 124.1,140.4 119.7,153.4 116.0,167.4 113.0,182.4 110.7,198.4 109.1,215.4 108.2,233.4 108.0,252.3 108.5,272.3 109.7,293.2 111.6,315.2 114.3,338.1 117.8,362.0 118.2,362.0 116.4,337.9 115.4,314.9 115.1,293.0 115.5,272.3 116.7,252.6 118.5,234.1 121.0,216.8 124.1,200.7 127.8,185.8 132.2,172.1 137.0,159.7 142.4,148.6 148.2,138.9 154.4,130.4 160.9,123.4 167.1,117.1 173.0,111.1 179.5,106.0 186.6,101.9 194.3,98.7 202.8,96.5 212.0,95.4 222.0,95.5 233.0,96.9 Z"/>
+    <path d="M 105.4,361.2 110.3,368.4 115.5,375.3 120.9,381.7 126.5,387.4 132.2,392.5 138.1,397.0 144.2,401.0 150.3,404.4 156.5,407.2 162.8,409.5 169.1,411.1 175.3,412.3 181.6,413.0 187.7,413.2 193.8,412.9 199.8,412.1 205.7,411.0 211.4,409.4 217.0,407.4 222.4,405.1 227.6,402.4 232.7,399.3 237.5,395.9 242.1,392.2 241.9,391.8 236.8,394.8 231.6,397.3 226.3,399.6 221.0,401.4 215.6,402.8 210.1,403.9 204.6,404.5 199.2,404.7 193.7,404.6 188.3,404.0 182.9,403.1 177.7,401.7 172.5,399.9 167.3,397.7 162.3,395.1 157.4,392.0 152.6,388.6 147.9,384.7 143.3,380.4 138.8,375.5 134.5,370.2 130.4,364.3 126.5,358.0 122.6,350.8 Z"/>
+    <path d="M 147.4,110.1 142.6,106.2 138.0,102.3 133.6,98.4 129.5,94.5 125.5,90.7 121.6,86.8 118.0,82.9 114.5,79.0 111.3,75.2 108.2,71.3 105.3,67.4 102.6,63.5 100.0,59.7 97.6,55.8 95.3,52.0 93.2,48.2 91.3,44.3 89.5,40.5 87.9,36.7 86.4,33.0 85.1,29.2 83.9,25.5 82.9,21.7 82.0,18.0 82.0,18.0 82.3,21.8 82.7,25.7 83.2,29.7 84.0,33.7 84.9,37.7 85.9,41.8 87.1,46.0 88.5,50.2 90.1,54.5 91.9,58.8 93.8,63.1 95.9,67.5 98.3,71.9 100.8,76.3 103.5,80.8 106.3,85.2 109.4,89.8 112.7,94.3 116.1,98.9 119.8,103.5 123.7,108.1 127.8,112.7 132.1,117.3 136.6,121.9 Z"/>
+    <path d="M 110.0,178.8 105.4,178.0 100.9,177.2 96.4,176.5 92.0,175.8 87.5,175.2 83.1,174.5 78.7,174.0 74.4,173.3 70.0,172.7 65.7,172.1 61.4,171.6 57.2,171.0 53.0,170.6 48.7,170.1 44.6,169.7 40.4,169.3 36.3,168.9 32.2,168.6 28.1,168.3 24.0,168.0 24.0,168.0 28.0,169.0 31.9,169.9 35.9,171.0 39.9,172.0 43.9,173.1 48.0,174.2 52.0,175.3 56.1,176.5 60.2,177.7 64.3,178.9 68.4,180.1 72.5,181.4 76.7,182.7 80.8,184.1 85.0,185.6 89.2,187.1 93.4,188.6 97.6,190.1 101.8,191.6 106.0,193.2 Z"/>
+    <path d="M 102.0,240.5 97.2,240.9 92.4,241.4 87.7,241.9 83.0,242.5 78.3,243.0 73.7,243.6 69.2,244.2 64.7,244.8 60.2,245.4 55.8,246.0 51.4,246.7 47.1,247.4 42.8,248.1 38.5,248.9 34.3,249.7 30.2,250.5 26.1,251.3 22.0,252.2 18.0,253.1 14.0,254.0 14.0,254.0 18.1,253.8 22.2,253.5 26.3,253.4 30.5,253.2 34.7,253.1 38.9,253.0 43.2,252.9 47.5,252.9 51.9,252.9 56.2,253.0 60.7,253.0 65.1,253.1 69.6,253.2 74.1,253.5 78.7,253.7 83.3,254.0 87.9,254.3 92.6,254.7 97.3,255.1 102.0,255.5 Z"/>
+    <path d="M 106.1,302.8 101.6,304.4 97.1,306.1 92.7,307.8 88.3,309.5 83.9,311.3 79.6,313.0 75.4,314.9 71.2,316.6 67.0,318.4 62.8,320.2 58.7,322.1 54.7,324.0 50.7,325.9 46.7,327.8 42.8,329.8 39.0,331.8 35.2,333.8 31.4,335.8 27.7,337.9 24.0,340.0 24.0,340.0 28.0,338.5 32.0,337.1 36.0,335.7 40.1,334.3 44.2,333.0 48.3,331.7 52.5,330.4 56.7,329.1 60.9,327.9 65.2,326.8 69.5,325.6 73.8,324.5 78.2,323.4 82.6,322.4 87.1,321.5 91.6,320.6 96.1,319.7 100.7,318.9 105.3,318.0 109.9,317.2 Z"/>
+    <path d="M 124.5,378.7 126.9,384.6 129.6,390.5 132.5,396.3 135.5,401.9 138.8,407.4 142.1,412.7 145.6,417.9 149.3,422.9 153.0,427.8 156.9,432.6 160.9,437.2 165.1,441.7 169.3,446.1 173.7,450.4 178.1,454.5 182.7,458.5 187.3,462.3 192.1,466.1 196.9,469.7 201.8,473.2 206.7,476.5 211.8,479.8 216.9,483.0 222.0,486.0 222.0,486.0 217.2,482.4 212.5,478.8 207.9,475.0 203.3,471.1 198.9,467.2 194.6,463.1 190.3,459.0 186.2,454.7 182.2,450.4 178.3,445.9 174.6,441.4 170.9,436.8 167.4,432.0 164.1,427.2 160.9,422.3 157.8,417.2 155.0,412.1 152.3,406.9 149.7,401.5 147.3,396.1 145.1,390.6 143.1,385.0 141.3,379.3 139.5,373.3 Z"/>
+    <path d="M 279.0,96.9 290.0,95.5 300.0,95.4 309.2,96.5 317.7,98.7 325.4,101.9 332.5,106.0 339.0,111.1 344.9,117.1 351.1,123.4 357.6,130.4 363.8,138.9 369.6,148.6 375.0,159.7 379.8,172.1 384.2,185.8 387.9,200.7 391.0,216.8 393.5,234.1 395.3,252.6 396.5,272.3 396.9,293.0 396.6,314.9 395.6,337.9 393.8,362.0 394.2,362.0 397.7,338.1 400.4,315.2 402.3,293.2 403.5,272.3 404.0,252.3 403.8,233.4 402.9,215.4 401.3,198.4 399.0,182.4 396.0,167.4 392.3,153.4 387.9,140.4 382.8,128.3 376.8,117.2 370.1,107.0 361.9,98.5 352.4,92.0 342.4,87.0 332.0,83.5 321.3,81.4 310.4,80.8 299.3,81.6 288.1,83.8 277.0,87.1 Z"/>
+    <path d="M 389.4,350.8 385.5,358.0 381.6,364.3 377.5,370.2 373.2,375.5 368.7,380.4 364.1,384.7 359.4,388.6 354.6,392.0 349.7,395.1 344.7,397.7 339.5,399.9 334.3,401.7 329.1,403.1 323.7,404.0 318.3,404.6 312.8,404.7 307.4,404.5 301.9,403.9 296.4,402.8 291.0,401.4 285.7,399.6 280.4,397.3 275.2,394.8 270.1,391.8 269.9,392.2 274.5,395.9 279.3,399.3 284.4,402.4 289.6,405.1 295.0,407.4 300.6,409.4 306.3,411.0 312.2,412.1 318.2,412.9 324.3,413.2 330.4,413.0 336.7,412.3 342.9,411.1 349.2,409.5 355.5,407.2 361.7,404.4 367.8,401.0 373.9,397.0 379.8,392.5 385.5,387.4 391.1,381.7 396.5,375.3 401.7,368.4 406.6,361.2 Z"/>
+    <path d="M 375.4,121.9 379.9,117.3 384.2,112.7 388.3,108.1 392.2,103.5 395.9,98.9 399.3,94.3 402.6,89.8 405.7,85.2 408.5,80.8 411.2,76.3 413.7,71.9 416.1,67.5 418.2,63.1 420.1,58.8 421.9,54.5 423.5,50.2 424.9,46.0 426.1,41.8 427.1,37.7 428.0,33.7 428.8,29.7 429.3,25.7 429.7,21.8 430.0,18.0 430.0,18.0 429.1,21.7 428.1,25.5 426.9,29.2 425.6,33.0 424.1,36.7 422.5,40.5 420.7,44.3 418.8,48.2 416.7,52.0 414.4,55.8 412.0,59.7 409.4,63.5 406.7,67.4 403.8,71.3 400.7,75.2 397.5,79.0 394.0,82.9 390.4,86.8 386.5,90.7 382.5,94.5 378.4,98.4 374.0,102.3 369.4,106.2 364.6,110.1 Z"/>
+    <path d="M 406.0,193.2 410.2,191.6 414.4,190.1 418.6,188.6 422.8,187.1 427.0,185.6 431.2,184.1 435.3,182.7 439.5,181.4 443.6,180.1 447.7,178.9 451.8,177.7 455.9,176.5 460.0,175.3 464.0,174.2 468.1,173.1 472.1,172.0 476.1,171.0 480.1,169.9 484.0,169.0 488.0,168.0 488.0,168.0 483.9,168.3 479.8,168.6 475.7,168.9 471.6,169.3 467.4,169.7 463.3,170.1 459.0,170.6 454.8,171.0 450.6,171.6 446.3,172.1 442.0,172.7 437.6,173.3 433.3,174.0 428.9,174.5 424.5,175.2 420.0,175.8 415.6,176.5 411.1,177.2 406.6,178.0 402.0,178.8 Z"/>
+    <path d="M 410.0,255.5 414.7,255.1 419.4,254.7 424.1,254.3 428.7,254.0 433.3,253.7 437.9,253.5 442.4,253.2 446.9,253.1 451.3,253.0 455.8,253.0 460.1,252.9 464.5,252.9 468.8,252.9 473.1,253.0 477.3,253.1 481.5,253.2 485.7,253.4 489.8,253.5 493.9,253.8 498.0,254.0 498.0,254.0 494.0,253.1 490.0,252.2 485.9,251.3 481.8,250.5 477.7,249.7 473.5,248.9 469.2,248.1 464.9,247.4 460.6,246.7 456.2,246.0 451.8,245.4 447.3,244.8 442.8,244.2 438.3,243.6 433.7,243.0 429.0,242.5 424.3,241.9 419.6,241.4 414.8,240.9 410.0,240.5 Z"/>
+    <path d="M 402.1,317.2 406.7,318.0 411.3,318.9 415.9,319.7 420.4,320.6 424.9,321.5 429.4,322.4 433.8,323.4 438.2,324.5 442.5,325.6 446.8,326.8 451.1,327.9 455.3,329.1 459.5,330.4 463.7,331.7 467.8,333.0 471.9,334.3 476.0,335.7 480.0,337.1 484.0,338.5 488.0,340.0 488.0,340.0 484.3,337.9 480.6,335.8 476.8,333.8 473.0,331.8 469.2,329.8 465.3,327.8 461.3,325.9 457.3,324.0 453.3,322.1 449.2,320.2 445.0,318.4 440.8,316.6 436.6,314.9 432.4,313.0 428.1,311.3 423.7,309.5 419.3,307.8 414.9,306.1 410.4,304.4 405.9,302.8 Z"/>
+    <path d="M 372.5,373.3 370.7,379.3 368.9,385.0 366.9,390.6 364.7,396.1 362.3,401.5 359.7,406.9 357.0,412.1 354.2,417.2 351.1,422.3 347.9,427.2 344.6,432.0 341.1,436.8 337.4,441.4 333.7,445.9 329.8,450.4 325.8,454.7 321.7,459.0 317.4,463.1 313.1,467.2 308.7,471.1 304.1,475.0 299.5,478.8 294.8,482.4 290.0,486.0 290.0,486.0 295.1,483.0 300.2,479.8 305.3,476.5 310.2,473.2 315.1,469.7 319.9,466.1 324.7,462.3 329.3,458.5 333.9,454.5 338.3,450.4 342.7,446.1 346.9,441.7 351.1,437.2 355.1,432.6 359.0,427.8 362.7,422.9 366.4,417.9 369.9,412.7 373.2,407.4 376.5,401.9 379.5,396.3 382.4,390.5 385.1,384.6 387.5,378.7 Z"/>
+    <path d="M 248.0,118.0 206.0,134.0 176.0,186.0 174.0,256.0 180.0,324.0 210.0,374.0 248.0,388.0 246.0,324.0 224.0,294.0 252.0,254.0 228.0,214.0 248.0,174.0 Z"/>
+    <path d="M 264.0,118.0 306.0,134.0 336.0,186.0 338.0,256.0 332.0,324.0 302.0,374.0 264.0,388.0 266.0,324.0 288.0,294.0 260.0,254.0 284.0,214.0 264.0,174.0 Z"/>
+    <path d="M 248.0,112.0 256.0,32.0 264.0,112.0 256.0,98.0 Z"/>
+    <path d="M 246.0,392.0 256.0,494.0 266.0,392.0 256.0,408.0 Z"/>
+      </g>
     </svg>`;
     const img = new Image();
     img.onload = function() {
@@ -1428,7 +2186,7 @@ function initPWA() {
       const manifest = {
         name: "Corrupted Coffee",
         short_name: "Corrupted",
-        description: "ZP6 Special & Cafec Filterpapier Brew-Widget",
+        description: "Brew Engine & Coffee Wiki • ZP6 Special & Cafec",
         start_url: "./",
         display: "standalone",
         background_color: "#0B0914",
@@ -1439,59 +2197,87 @@ function initPWA() {
           { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
         ]
       };
-      const manifestData = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
-      document.getElementById('manifest-link').href = manifestData;
+      document.getElementById('manifest-link').href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
     };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
   } catch (e) {}
 }
 
+function getComputedSetup(procObj, planKey, roastKey) {
+  const base = planKey === 'a' ? procObj.planA : procObj.planB;
+  const mod = roastModifiers[roastKey];
+
+  const centerClick = Math.max(25, Math.min(90, base.baseClick + mod.clickDelta));
+  const minClick = Math.max(25, centerClick - base.spread);
+  const maxClick = Math.min(90, centerClick + base.spread);
+
+  const tempCenter = Math.max(78, Math.min(96, base.baseTemp + mod.tempDelta));
+  const tempMin = tempCenter - 1;
+  const tempMax = tempCenter + 1;
+
+  // For Dark roasts, suggest 2-Pour and slightly tighter ratio if not already set
+  let pourBadge = base.pourBadge;
+  let isTwoPour = base.isTwoPour;
+  let ratio = base.ratio;
+
+  if (roastKey === 'dark') {
+    pourBadge = "2-Pour";
+    isTwoPour = true;
+    if (ratio.includes("1:15")) ratio = "1:14 (210g)";
+  }
+
+  return {
+    ...base,
+    centerClick,
+    clicksStr: `${(minClick / 10).toFixed(1)} – ${(maxClick / 10).toFixed(1)}`,
+    micronsStr: `${(minClick * 22).toLocaleString('de-DE')} – ${(maxClick * 22).toLocaleString('de-DE')} µm`,
+    tempStr: `${tempMin}–${tempMax} °C`,
+    pourBadge,
+    isTwoPour,
+    ratio
+  };
+}
+
 function initUI() {
   initPWA();
   const select = document.getElementById('bean-select');
-  const pillsWrap = document.getElementById('quick-beans');
+  select.innerHTML = processes.map((p, idx) => `<option value="${idx}">${p.name}</option>`).join('');
 
-  select.innerHTML = coffees.map((c, idx) => `<option value="${idx}">${c.name}</option>`).join('');
-  pillsWrap.innerHTML = coffees.map((c, idx) => `
-    <button class="q-bean ${idx === 0 ? 'active' : ''}" onclick="selectCoffee(${idx})">${c.short}</button>
-  `).join('');
-
-  renderOverview('all');
   selectCoffee(0);
+  renderOverview();
+  renderWiki();
   updateCalc(55);
 }
 
 function selectCoffee(idx) {
   currentIndex = idx;
   document.getElementById('bean-select').value = idx;
-  document.getElementById('coffee-counter').textContent = `${idx + 1} / ${coffees.length}`;
-
-  document.querySelectorAll('#quick-beans .q-bean').forEach((btn, i) => {
-    btn.classList.toggle('active', i === idx);
-    if (i === idx) {
-      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
-  });
-
+  document.getElementById('coffee-counter').textContent = `${idx + 1} / ${processes.length}`;
   renderHero();
+  updateTimerCue();
+}
+
+function setRoast(roast) {
+  currentRoast = roast;
+  ['ultralight', 'light', 'medium', 'dark'].forEach(r => {
+    document.getElementById('roast-' + r).classList.toggle('active', r === roast);
+  });
+  renderHero();
+  renderOverview();
   updateTimerCue();
 }
 
 function setPlan(plan) {
   currentPlan = plan;
-  const btnA = document.getElementById('btn-plan-a');
-  const btnB = document.getElementById('btn-plan-b');
-
-  btnA.className = 'plan-btn' + (plan === 'a' ? ' active-a' : '');
-  btnB.className = 'plan-btn' + (plan === 'b' ? ' active-b' : '');
-
+  document.getElementById('btn-plan-a').className = 'plan-btn' + (plan === 'a' ? ' active-a' : '');
+  document.getElementById('btn-plan-b').className = 'plan-btn' + (plan === 'b' ? ' active-b' : '');
   renderHero();
   updateTimerCue();
 }
 
 function renderHero() {
-  const c = coffees[currentIndex];
-  const data = currentPlan === 'a' ? c.planA : c.planB;
+  const proc = processes[currentIndex];
+  const data = getComputedSetup(proc, currentPlan, currentRoast);
   const card = document.getElementById('hero-card');
   const rescueBanner = document.getElementById('rescue-banner');
 
@@ -1509,13 +2295,13 @@ function renderHero() {
   paperEl.className = `paper-tag-lg ${data.tagClass}`;
 
   document.getElementById('hero-pour-badge').textContent = data.pourBadge;
-  document.getElementById('hero-clicks').textContent = data.clicks;
-  document.getElementById('hero-microns').textContent = data.microns;
+  document.getElementById('hero-clicks').textContent = data.clicksStr;
+  document.getElementById('hero-microns').textContent = data.micronsStr;
 
-  testClickInt = data.defaultClick;
+  testClickInt = data.centerClick;
   updateTestClickDisplay();
 
-  document.getElementById('hero-temp').textContent = data.temp;
+  document.getElementById('hero-temp').textContent = data.tempStr;
   document.getElementById('hero-ratio').textContent = data.ratio;
   document.getElementById('hero-time').textContent = data.time;
   document.getElementById('hero-rationale').textContent = data.rationale;
@@ -1532,38 +2318,49 @@ function updateTestClickDisplay() {
   document.getElementById('live-click-um').textContent = (testClickInt * 22).toLocaleString('de-DE') + ' µm';
 }
 
-/* Overview Tab */
-function renderOverview(filterCat) {
-  const list = document.getElementById('overview-list');
-  const filtered = coffees.map((c, idx) => ({ ...c, idx }))
-    .filter(c => filterCat === 'all' || c.cat === filterCat);
-
-  list.innerHTML = filtered.map(c => `
-    <div class="overview-card" onclick="openFromOverview(${c.idx})">
-      <div class="ov-header">
-        <div class="ov-title">${c.name}</div>
-        <span class="pour-badge" style="font-size:10px;padding:3px 7px;">${c.planA.temp}</span>
-      </div>
-      <div class="ov-row">
-        <div class="ov-box">
-          <small>✦ Plan A (${c.planA.paper.replace('Cafec ', '')})</small>
-          <strong style="font-family:'JetBrains Mono',monospace;font-size:13.5px;">${c.planA.clicks}</strong>
-          <span style="display:block;font-size:10.5px;color:var(--ink-muted);">${c.planA.pourBadge} • ${c.planA.time}</span>
-        </div>
-        <div class="ov-box plan-b">
-          <small>⚡ Plan B (${c.planB.paper.replace('Cafec ', '')})</small>
-          <strong style="font-family:'JetBrains Mono',monospace;font-size:13.5px;">${c.planB.clicks}</strong>
-          <span style="display:block;font-size:10.5px;color:var(--ink-muted);">${c.planB.temp} • ${c.planB.pourBadge}</span>
-        </div>
-      </div>
-    </div>
-  `).join('');
+/* Tab 2: 18 Processes Overview */
+function setProcFilter(cat, btn) {
+  procFilter = cat;
+  document.querySelectorAll('#overview-filters .q-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderOverview();
 }
 
-function filterOverview(cat, btn) {
-  document.querySelectorAll('#overview-filters .q-bean').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderOverview(cat);
+function renderOverview() {
+  const q = (document.getElementById('proc-search').value || '').toLowerCase().trim();
+  const list = document.getElementById('overview-list');
+
+  const filtered = processes.map((p, idx) => ({ ...p, idx })).filter(p => {
+    const matchCat = procFilter === 'all' || p.cat === procFilter;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q) || p.planA.paper.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  list.innerHTML = filtered.map(p => {
+    const dA = getComputedSetup(p, 'a', currentRoast);
+    const dB = getComputedSetup(p, 'b', currentRoast);
+    return `
+      <div class="proc-card" onclick="openFromOverview(${p.idx})">
+        <div class="proc-head">
+          <div class="proc-title">${p.name}</div>
+          <span class="pour-badge" style="font-size:10px;padding:3px 7px;">${dA.tempStr}</span>
+        </div>
+        <span class="proc-origin">${p.origin}</span>
+        <div class="ov-row">
+          <div class="ov-box">
+            <small>✦ Plan A (${dA.paper.replace('Cafec ', '')})</small>
+            <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;">${dA.clicksStr}</strong>
+            <span style="display:block;font-size:10.5px;color:var(--ink-muted);">${dA.pourBadge} • ${dA.time}</span>
+          </div>
+          <div class="ov-box plan-b">
+            <small>⚡ Plan B (${dB.paper.replace('Cafec ', '')})</small>
+            <strong style="font-family:'JetBrains Mono',monospace;font-size:13px;">${dB.clicksStr}</strong>
+            <span style="display:block;font-size:10.5px;color:var(--ink-muted);">${dB.tempStr} • ${dB.pourBadge}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function openFromOverview(idx) {
@@ -1572,7 +2369,54 @@ function openFromOverview(idx) {
   switchTab('decider');
 }
 
-/* Calculator Tab */
+/* Tab 3: Complete Coffee Wiki */
+function setWikiFilter(cat, btn) {
+  wikiFilter = cat;
+  document.querySelectorAll('#wiki-filters .q-pill').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderWiki();
+}
+
+function renderWiki() {
+  const q = (document.getElementById('wiki-search').value || '').toLowerCase().trim();
+  const list = document.getElementById('wiki-list');
+
+  const filtered = wikiCards.filter(w => {
+    const matchCat = wikiFilter === 'all' || w.cat === wikiFilter;
+    const hay = (w.title + ' ' + w.sub + ' ' + w.bullets.join(' ') + ' ' + w.tip).toLowerCase();
+    const matchQ = !q || hay.includes(q);
+    return matchCat && matchQ;
+  });
+
+  list.innerHTML = filtered.map((w, i) => `
+    <div class="wiki-card ${i === 0 && !q ? 'open' : ''}" id="wiki-${w.id}">
+      <div class="wiki-header" onclick="toggleWiki('${w.id}')">
+        <div>
+          <span class="wiki-badge">${w.badge}</span>
+          <div class="wiki-title">${w.title}</div>
+          <div class="wiki-sub">${w.sub}</div>
+        </div>
+        <svg class="wiki-arrow" style="transition:transform 0.2s;flex-shrink:0;color:var(--violet-bright);" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="wiki-body">
+        <div class="wiki-metrics">
+          ${w.metrics.map(m => `<div class="wm-box"><span>${m.lbl}</span><strong>${m.val}</strong></div>`).join('')}
+        </div>
+        <ul class="wiki-list">
+          ${w.bullets.map(b => `<li>${b}</li>`).join('')}
+        </ul>
+        <div class="setup-box">${w.tip}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleWiki(id) {
+  const el = document.getElementById('wiki-' + id);
+  if (el) el.classList.toggle('open');
+}
+
+/* Tab 4: ZP6 Calculator */
 function updateCalc(val) {
   const clicks = parseInt(val, 10);
   document.getElementById('calc-setting').textContent = (clicks / 10).toFixed(1);
@@ -1580,17 +2424,17 @@ function updateCalc(val) {
 
   let hint = "";
   if (clicks <= 34) {
-    hint = "<strong>Zuppa / Soup Zone (2.8–3.3):</strong> Ideal für OXO Rapid Brewer oder AeroPress Flow-Control (22 g auf 85 ml oder 220 ml).";
+    hint = "<strong>Zuppa / Soup Zone (2.8–3.3):</strong> OXO Rapid Brewer oder AeroPress Flow-Control (22 g : 85 ml Klassik / 220 ml Lunga).";
   } else if (clicks <= 41) {
-    hint = "<strong>AeroPress & schnelles V60 (3.6–4.1):</strong> Perfekt für 15 g AeroPress (45 s Bloom & Slow Press) oder Äthiopien/Kenia im Cafec T-90.";
+    hint = "<strong>AeroPress & schnelles V60 (3.6–4.1):</strong> 15 g AeroPress (45 s Bloom & Slow Press) oder kenianische/äthiopische Washeds.";
   } else if (clicks <= 52) {
-    hint = "<strong>Cafec Abaca & T-90 Sweetspot (4.2–5.2):</strong> Optimal für Anaerobic, Candyshop, Decaf & Dark im Abaca/T-90 sowie Honey im Abaca+.";
+    hint = "<strong>Cafec Abaca & T-90 Sweetspot (4.2–5.2):</strong> Anaerobic, Co-Ferment/Candyshop, Decaf & Dark im Abaca/T-90 sowie Honey im Abaca+.";
   } else if (clicks <= 64) {
-    hint = "<strong>Cafec Abaca+ & T-92 Zone (5.3–6.4):</strong> Sweetspot für Natural/Thermal Shock im Abaca+ und Nordic Light Washed im Cafec T-92 (inkl. 45° Slow-Feed).";
+    hint = "<strong>Cafec Abaca+ & T-92 Zone (5.3–6.4):</strong> Natural/Thermal Shock im Abaca+ und Washed (Südamerika & Nordic Light) im Cafec T-92.";
   } else if (clicks <= 74) {
     hint = "<strong>Deep 27 & 30 g V60 Zone (6.5–7.4):</strong> Extra-grob für hohe Kaffeebetten im Cafec Deep 27 (8 g) oder im großen 30 g V60.";
   } else {
-    hint = "<strong>Corrupted Cold Brew Zone (7.6–8.8):</strong> Perfekt für 1:10 (100 g / 1.000 ml) mit 69 °C SAMO-Hot Bloom (0–120 s) und 12–24 h Kalt-Immersion.";
+    hint = "<strong>Corrupted Cold Brew Zone (7.6–8.8):</strong> 1:10 (100 g : 1.000 ml) mit 69 °C SAMO-Hot Bloom (0–120 s) und 12–24 h Kalt-Immersion.";
   }
   document.getElementById('calc-hint').innerHTML = hint;
 }
@@ -1603,12 +2447,12 @@ function formatTime(sec) {
 }
 
 function updateTimerCue() {
-  const data = currentPlan === 'a' ? coffees[currentIndex].planA : coffees[currentIndex].planB;
+  const data = getComputedSetup(processes[currentIndex], currentPlan, currentRoast);
   const phaseEl = document.getElementById('timer-phase-label');
   const weightEl = document.getElementById('timer-target-weight');
 
   if (!timerRunning && timerSeconds === 0) {
-    phaseEl.textContent = `Bereit (${data.pourBadge} • ${data.temp})`;
+    phaseEl.textContent = `Bereit (${data.pourBadge} • ${data.tempStr})`;
     weightEl.textContent = "0 g";
     return;
   }
@@ -1619,7 +2463,7 @@ function updateTimerCue() {
       weightEl.textContent = "→ 45 g";
     } else if (timerSeconds < 120) {
       phaseEl.textContent = "2. Hauptguss ruhig in die Mitte";
-      weightEl.textContent = "→ 225 g";
+      weightEl.textContent = data.ratio.includes("210") ? "→ 210 g" : "→ 225 g";
     } else {
       phaseEl.textContent = "Drawdown läuft • Ziel: " + data.time;
       weightEl.textContent = "Fertig!";
@@ -1633,7 +2477,7 @@ function updateTimerCue() {
       weightEl.textContent = "→ 90 g";
     } else if (timerSeconds < 135) {
       phaseEl.textContent = "3. Hauptguss zügig (10 ml/s)";
-      weightEl.textContent = "→ 225 g";
+      weightEl.textContent = data.ratio.includes("240") ? "→ 240 g" : (data.ratio.includes("232") ? "→ 232 g" : "→ 225 g");
     } else {
       phaseEl.textContent = "Drawdown läuft • Ziel: " + data.time;
       weightEl.textContent = "Fertig!";
@@ -1668,7 +2512,7 @@ function resetTimer() {
   updateTimerCue();
 }
 
-/* Navigation & Theme */
+/* Navigation, Theme & Share */
 function switchTab(tab) {
   document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1688,16 +2532,16 @@ function toggleTheme() {
 }
 
 function shareWidget() {
-  const c = coffees[currentIndex];
-  const d = currentPlan === 'a' ? c.planA : c.planB;
+  const proc = processes[currentIndex];
+  const d = getComputedSetup(proc, currentPlan, currentRoast);
   const pageUrl = window.location.href;
-  const text = `Corrupted Coffee • ${c.name} (${currentPlan === 'a' ? 'Plan A' : 'Plan B'}): ${d.paper} @ ZP6 ${d.clicks} (${d.microns}), ${d.temp}, ${d.pourBadge}`;
+  const text = `Corrupted Coffee • ${proc.name} [${roastModifiers[currentRoast].label}] (${currentPlan === 'a' ? 'Plan A' : 'Plan B'}): ${d.paper} @ ZP6 ${d.clicksStr} (${d.micronsStr}), ${d.tempStr}, ${d.pourBadge}`;
 
   if (navigator.share) {
     navigator.share({ title: 'Corrupted Coffee', text, url: pageUrl }).catch(() => {});
   } else if (navigator.clipboard) {
     navigator.clipboard.writeText(`${text}\n${pageUrl}`).then(() => {
-      alert('Rezept & Link in Zwischenablage kopiert:\n' + text);
+      alert('Setup & Link in Zwischenablage kopiert:\n' + text);
     });
   }
 }
