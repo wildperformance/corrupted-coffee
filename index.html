@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="./assets/corrupted-coffee-icon.svg">
 <link rel="apple-touch-icon" href="./assets/corrupted-coffee-icon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./css/styles.css?v=3.0">
+<link rel="stylesheet" href="./css/styles.css?fix=1">
 </head>
 <body>
 
@@ -132,7 +132,7 @@
     <path d="M 709.9,393.7 708.4,398.7 706.8,403.4 705.0,408.1 703.1,412.6 701.1,417.0 699.0,421.4 696.7,425.6 694.3,429.7 691.8,433.8 689.1,437.7 686.3,441.5 683.5,445.2 680.5,448.8 677.4,452.3 674.2,455.7 670.9,459.1 667.6,462.3 664.1,465.4 660.6,468.4 657.0,471.3 653.4,474.1 649.6,476.9 645.8,479.5 642.0,482.0 642.0,482.0 646.1,479.9 650.2,477.7 654.2,475.4 658.2,473.0 662.2,470.5 666.0,467.8 669.9,465.0 673.7,462.1 677.4,459.1 681.0,456.0 684.6,452.7 688.0,449.3 691.4,445.8 694.8,442.1 698.0,438.3 701.1,434.4 704.1,430.4 707.1,426.2 709.9,421.9 712.6,417.4 715.2,412.8 717.6,408.1 720.0,403.2 722.1,398.3 Z"/>
           </g>
         </svg>
-        <span class="brand-sub">Brew Engine &amp; Wiki • ZP6 (22 µm) • v3.0</span>
+        <span class="brand-sub">Brew Engine &amp; Wiki • ZP6 (22 µm)</span>
       </div>
     </div>
 
@@ -150,7 +150,7 @@
   <!-- Baseline Workflow Strip -->
   <div class="baseline-strip">
     <span class="base-chip"><span class="base-dot"></span>ZP6 (0=Lock, 22µm)</span>
-    <span class="base-chip"><span class="base-dot" style="background:#FBBF24;"></span>V60-Floor ≥ 4.0 (Klassik = Neo)</span>
+    <span class="base-chip"><span class="base-dot" style="background:#FBBF24;"></span>V60-Floor ≥ 4.0 (Decaf 3.8)</span>
     <span class="base-chip"><span class="base-dot" style="background:#38BDF8;"></span>45° Slow-Feed + 3–5s Dampf</span>
     <span class="base-chip"><span class="base-dot" style="background:#34D399;"></span>15g : 225ml Basis</span>
   </div>
@@ -182,7 +182,7 @@
     <!-- Filterhalter & Bohnen-Zustand (Hario V60 Neo + Gefroren Kompensation) -->
     <div class="setup-cal-grid">
       <div class="cal-group" role="group" aria-label="Filterhalter">
-        <button type="button" class="cal-btn active" id="dripper-neo">V60 Neo<br><small style="font-weight:600;opacity:0.85;">Zielzeit −20 s</small></button>
+        <button type="button" class="cal-btn active" id="dripper-neo">V60 Neo<br><small style="font-weight:600;opacity:0.85;">−0.2 / −20 s</small></button>
         <button type="button" class="cal-btn" id="dripper-classic">Klassik V60<br><small style="font-weight:600;opacity:0.85;">Referenz</small></button>
       </div>
       <div class="cal-group" role="group" aria-label="Bohnenzustand">
@@ -342,9 +342,9 @@
     <div class="method-item">
       <div class="method-info">
         <strong>Hario V60 Neo (High-Flow Rippen)</strong>
-        <span>Gleiche Klicks wie Klassik V60! Schnellerer Brew (−15 bis −25 s) = klareres Ergebnis.</span>
+        <span>Etwas feiner (−0.2 Klicks, aber nie &lt; 4.0). Schnellerer Brew (−20 s) = klareres Ergebnis.</span>
       </div>
-      <div class="method-clicks">−20 s Zielzeit<small>Floor ≥ 4.0!</small></div>
+      <div class="method-clicks">−0.2 / −20 s<small>nie &lt; 4.0!</small></div>
     </div>
 
     <div class="method-item">
@@ -358,9 +358,9 @@
     <div class="method-item">
       <div class="method-info">
         <strong>ZP6 V60-Untergrenze (Praxis-Check)</strong>
-        <span>Kein V60-Rezept unter <strong>4.0</strong> (Klassik, Neo &amp; Decaf!) • OXO &amp; AeroPress unberührt</span>
+        <span>Regulärer V60 (Klassik &amp; Neo) ≥ <strong>4.0</strong> • <strong>Decaf: 3.8–3.9 OK</strong> • OXO &amp; AeroPress unberührt</span>
       </div>
-      <div class="method-clicks">≥ 4.0<small>40 Klicks</small></div>
+      <div class="method-clicks">≥ 4.0<small>Decaf 3.8</small></div>
     </div>
 
     <div class="selector-label" style="margin-top:16px;">
@@ -431,6 +431,6 @@
   </div>
 </nav>
 
-<script type="module" src="./js/app.js?v=3.0"></script>
+<script type="module" src="./js/app.js?fix=1"></script>
 </body>
 </html>

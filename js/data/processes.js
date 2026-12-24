@@ -1,8 +1,8 @@
 /**
- * Corrupted Coffee — Process & Origin Database (22 Profiles) • v3.0
+ * Corrupted Coffee — Process & Origin Database (22 Profiles)
  * Base calibration: 1Zpresso ZP6 Special (0 = Burr Lock, 22 µm/click)
  * Workflow baseline: 45° Slow-Feeding + 3–5 s Steam RDT + 15 g : 225 ml
- * Praxis-Floor: Kein V60-Rezept (egal ob Klassik, Neo oder Decaf) unter 4.0 (40 Klicks).
+ * Praxis-Floor: V60 (Klassik & Neo) nicht unter 4.0 (40 Klicks); Decaf-Spielraum bis 3.8–3.9.
  * OXO Rapid Brewer / Soup (2.8–3.6) & AeroPress (3.6–4.1) bleiben davon unberührt.
  */
 
@@ -13,7 +13,8 @@ export const ROAST_MODIFIERS = {
   dark:       { clickDelta: +4, tempDelta: -6, label: "Dark" }
 };
 
-export const ZP6_V60_FLOOR = 40; // 4.0 (40 Klicks) — einheitliche Untergrenze für ALLE V60-Rezepte
+export const ZP6_V60_FLOOR = 40;   // 4.0 (40 Klicks) — Untergrenze für alle regulären V60-Rezepte (Klassik & Neo)
+export const ZP6_DECAF_FLOOR = 38; // 3.8 (38 Klicks) — erlaubter Spielraum nur für Decaf
 
 export const PAPER_BRAKE_LADDER = {
   "Cafec Abaca":       "Cafec Abaca+ (oder T-92 für spürbaren Rückstau)",
@@ -23,7 +24,7 @@ export const PAPER_BRAKE_LADDER = {
 };
 
 export const DRIPPER_MODIFIERS = {
-  neo:     { clickDelta: 0, timeDeltaSec: -20, label: "Hario V60 Neo", note: "Gleiche Klicks wie Klassik V60 • schnellerer Brew (−20 s)" },
+  neo:     { clickDelta: -2, timeDeltaSec: -20, label: "Hario V60 Neo", note: "Etwas feiner (−0.2 Klicks, nie < 4.0) • schnellerer Brew (−20 s)" },
   classic: { clickDelta: 0, timeDeltaSec: 0,   label: "Klassik V60",   note: "Standard-V60 Referenz" }
 };
 
@@ -733,18 +734,19 @@ export const PROCESSES = [
     origin: "Entkoffeiniert • Poröse Zellstruktur, wenig CO₂, viele Fines",
     originInsight: "Durch die Entkoffeinierung gasen die Bohnen kaum aus, splittern feiner und extrahieren deutlich schneller.",
     cat: "special",
+    floorOverride: 38,
     planA: {
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
-      baseClick: 46,
-      spread: 3,
+      baseClick: 44,
+      spread: 5,
       baseTemp: 86,
       targetWater: 225,
       ratio: "1:15 (225g)",
       time: "1:45–2:10",
       isTwoPour: true,
-      rationale: "1× Bloom (2-Pour) + Abaca senkt das Risiko für Bitterkeit & Trockenheit.",
-      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30 ruhig in die Mitte gießen. Auch bei Decaf gilt: ≥ <strong>4.0</strong> (40 Klicks) im V60."
+      rationale: "1× Bloom (2-Pour) + Abaca senkt das Risiko für Bitterkeit & Trockenheit. Die Range deckt sowohl gröbere Starts als auch 3.8–3.9 ab.",
+      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30 ruhig in die Mitte gießen. Bei Decaf funktionieren neben gröberen Settings oft auch <strong>3.8–3.9</strong> hervorragend."
     },
     planB: {
       trigger: "Problem: Brüchige Charge staut oder wirkt zu dünn",

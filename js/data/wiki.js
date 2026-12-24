@@ -249,7 +249,7 @@ export const WIKI_CARDS = [
       "<strong>0:30 – Zweiter Bloom (auf 90 g):</strong> Nochmal 45 g aufgießen – treibt restliches CO₂ aus und verhindert Channeling.",
       "<strong>1:00 – Hauptguss (auf 225 g):</strong> Zügig (9–10 ml/s) in kleinen Kreisen in der Mitte eingießen. Ziel-Durchlaufzeit: 2:00–2:30 Min."
     ],
-    tip: "<strong>Zeit-Kalibrierung (Klassik vs. Neo):</strong> Gleiche Klicks im klassischen V60 und im <strong>V60 Neo</strong> (nie unter <strong>4.0</strong>): Mit Neo + Gefroren sind <strong>1:30–2:00 Min.</strong> völlig normal und belohnen mit mehr Klarheit und besserem Geschmack in der Tasse."
+    tip: "<strong>Zeit-Kalibrierung (Klassik vs. Neo):</strong> Im <strong>V60 Neo</strong> kannst du etwas feiner mahlen (−0.2 Klicks), aber nie unter <strong>4.0</strong>: Mit Neo + Gefroren sind <strong>1:30–2:00 Min.</strong> völlig normal und belohnen mit mehr Klarheit und besserem Geschmack in der Tasse."
   },
   {
     id: "W05",
@@ -287,14 +287,14 @@ export const WIKI_CARDS = [
       { lbl: "Dosis / Wasser", val: "15 g : 225 ml" },
       { lbl: "Bloom (0:00)", val: "45 g (1× sanft)" },
       { lbl: "Hauptguss (0:30)", val: "→ 225 g ruhig" },
-      { lbl: "Temperatur", val: "85–88 °C" }
+      { lbl: "Temperatur", val: "85–87 °C" }
     ],
     bullets: [
       "<strong>Warum nur 1× Bloom:</strong> Durch die Entkoffeinierung enthält die Bohne kaum noch CO₂, ist aber deutlich poröser und löslicher.",
-      "<strong>Schnelles Papier & gröberer Mahlgrad:</strong> Cafec Abaca (4.3–5.0 auf ZP6) verhindert, dass die vielen Decaf-Fines den Filter verstopfen.",
-      "<strong>Kühler brühen (85–88 °C):</strong> Bewahrt Fruchtigkeit und Süße und verhindert einen trockenen, holzigen Nachgeschmack."
+      "<strong>Schnelles Papier & gröberer Mahlgrad:</strong> Cafec Abaca (Range 3.8–4.9 auf ZP6) verhindert, dass die vielen Decaf-Fines den Filter verstopfen.",
+      "<strong>Kühler brühen (85–87 °C):</strong> Bewahrt Fruchtigkeit und Süße und verhindert einen trockenen, holzigen Nachgeschmack."
     ],
-    tip: "<strong>Zielzeit 1:45–2:10 Min. (V60 Neo: ~1:20–1:45 Min.):</strong> Sobald das Wasser durchgelaufen ist, Filter direkt abnehmen. Im V60 (auch Neo) gilt die gleiche <strong>4.0-Untergrenze (40 Klicks)</strong> – der schnellere Durchlauf bringt meist mehr Süße und Klarheit."
+    tip: "<strong>Zielzeit 1:45–2:10 Min. (V60 Neo: ~1:20–1:45 Min.):</strong> Sobald das Wasser durchgelaufen ist, Filter direkt abnehmen. <em>Decaf-Spielraum:</em> Neben gröberen Settings funktionieren bei Decaf oft auch <strong>3.8–3.9</strong> (1–2 Klicks feiner) hervorragend."
   },
   {
     id: "W06",
@@ -333,7 +333,7 @@ export const WIKI_CARDS = [
     metrics: [
       { lbl: "Dosis / Wasser", val: "30 g : 450 ml" },
       { lbl: "Filterhalter", val: "V60 02 oder 03!" },
-      { lbl: "Temperatur", val: "85–88 °C" },
+      { lbl: "Temperatur", val: "85–87 °C" },
       { lbl: "ZP6 Klicks", val: "+0.5–0.8 gröber" }
     ],
     bullets: [
@@ -872,7 +872,7 @@ export const WIKI_CARDS = [
       { lbl: "Lagom P64 / DF64", val: "5.5–7.8 / 50–72" }
     ],
     bullets: [
-      "<strong>1Zpresso ZP6 Special (kalibriert auf 0 = Burr Lock):</strong> Durch 45° Slow-Feeding und 3–5 s Dampf-RDT entstehen sehr wenige Fines. Einheitliche V60-Untergrenze (Klassik, Neo &amp; Decaf): <strong>≥ 4.0 (40 Klicks)</strong>. Für <strong>OXO/Zuppa (2.8–3.6)</strong> &amp; <strong>AeroPress (3.6–4.1)</strong> bleiben feinere Werte ausdrücklich empfohlen.",
+      "<strong>1Zpresso ZP6 Special (kalibriert auf 0 = Burr Lock):</strong> Durch 45° Slow-Feeding und 3–5 s Dampf-RDT entstehen sehr wenige Fines. V60-Untergrenze (Klassik &amp; Neo): <strong>≥ 4.0 (40 Klicks)</strong> – bei <strong>Decaf</strong> sind auch <strong>3.8–3.9</strong> oft sehr gut. Für <strong>OXO/Zuppa (2.8–3.6)</strong> &amp; <strong>AeroPress (3.6–4.1)</strong> bleiben feinere Werte ausdrücklich empfohlen.",
       "<strong>Wechsel des Filterpapiers:</strong> Beim Wechsel von schnellem Abaca auf dichteres T-92 immer 15–25 % gröber stellen.",
       "<strong>Zielzeit entscheidet:</strong> Jedes Mahlwerk produziert eine eigene Partikelverteilung – nutze die Klicks als Startwert und steuere über die Durchlaufzeit (2:00–2:30 Min.)."
     ],
@@ -977,7 +977,7 @@ export const WIKI_CARDS = [
       </svg>`],
     metrics: [
       { lbl: "V60 &amp; Neo Floor", val: "≥ 4.0 (40 Klicks)" },
-      { lbl: "Klassik vs. Neo", val: "Gleiche Klicks!" },
+      { lbl: "Neo-Anpassung", val: "−0.2 (nie < 4.0)" },
       { lbl: "Neo + Gefroren", val: "−20 bis −30 s Zielzeit" },
       { lbl: "Hauptbremse", val: "Filterpapier!" }
     ],
@@ -985,8 +985,8 @@ export const WIKI_CARDS = [
       "<strong>Warum unter 4.0 (40 Klicks) backig &amp; klebrig schmeckt:</strong> Feineres Mahlen auf der ZP6 verdichtet den Kern des Betts stark. Mehr gelöste Feinstoffe und Öle verschieben das Mundgefühl oft ins Schwere/Klebrige, während Wasser über feine Risse (Micro-Channeling) oder die Neo-Rippen ausweicht – der Brew bremst also häufig gar nicht zuverlässig ab.",
       "<strong>Das „Gröber-Paradoxon“ (warum gröber manchmal langsamer läuft):</strong> Bei engerem Mahlgrad klemmen sich Partikel gegenseitig fest („Bridging“). Öffnest du den Spalt leicht, können freie Fines durch die breiteren Kanäle nach unten wandern und die Filterporen bzw. die Spitze zusetzen (Fines-Migration) – die Endphase läuft dadurch mitunter langsamer.",
       "<strong>Filterpapier schlägt Mühlen-Gewalt:</strong> Willst du spürbar mehr Kontaktzeit und Körper, wechsle meist besser eine Stufe dichter (z. B. <em>Cafec Abaca → Abaca+ → T-92</em> oder <em>Hario NL</em>), statt unter 4.0 zu drehen.",
-      "<strong>Sensorik schlägt Stoppuhr:</strong> Kurze Zeiten von <strong>1:30–1:55 Min.</strong> sind im Hario V60 Neo (bei identischen Klicks wie im Klassik V60!) kein Fehler – der schnellere Durchlauf belohnt mit saubererer Sensorik und besserem Geschmack in der Tasse."
+      "<strong>Sensorik schlägt Stoppuhr:</strong> Kurze Zeiten von <strong>1:30–1:55 Min.</strong> sind im Hario V60 Neo (selbst mit −0.2 Klicks feiner, aber nie unter 4.0) kein Fehler – der schnellere Durchlauf belohnt mit saubererer Sensorik und besserem Geschmack in der Tasse."
     ],
-    tip: "<strong>Klarheit vor Stoppuhr:</strong> Die <strong>4.0-Regel</strong> gilt für <strong>alle V60-Aufbereitungen</strong> (Klassik, Neo &amp; Decaf gleichermaßen) – darunter fehlt auf der ZP6 der Spielraum. <strong>OXO Brewer (2.8–3.6)</strong> &amp; <strong>AeroPress (3.6–4.1)</strong> bleiben unberührt! Ein schnellerer V60 Neo-Brew belohnt mit saubererer Sensorik und besserem Geschmack in der Tasse."
+    tip: "<strong>Klarheit vor Stoppuhr:</strong> Die <strong>4.0-Regel</strong> gilt für <strong>alle regulären V60-Aufbereitungen</strong> (Klassik &amp; Neo – Neo darf etwas feiner, aber nie unter 4.0). Bei <strong>Decaf</strong> sind <strong>3.8–3.9</strong> oft top; <strong>OXO Brewer (2.8–3.6)</strong> &amp; <strong>AeroPress (3.6–4.1)</strong> bleiben unberührt! Ein schnellerer V60 Neo-Brew belohnt mit saubererer Sensorik und besserem Geschmack in der Tasse."
   }
 ];

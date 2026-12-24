@@ -4,9 +4,10 @@ import {
   BEAN_STATE_MODIFIERS,
   DRIPPER_MODIFIERS,
   ZP6_V60_FLOOR,
+  ZP6_DECAF_FLOOR,
   PAPER_BRAKE_LADDER
-} from './data/processes.js?v=3.0';
-import { WIKI_CARDS } from './data/wiki.js?v=3.0';
+} from './data/processes.js?fix=1';
+import { WIKI_CARDS } from './data/wiki.js?fix=1';
 
 function loadPref(key, allowed, fallback) {
   try {
@@ -27,11 +28,12 @@ function savePref(key, val) {
 
 const state = {
   coffeeIndex: 0,
-  roast: loadPref('roast', ['ultralight', 'light', 'medium', 'dark'], 'light'),
+  // Roast is bean-specific and starts cleanly on Light so temperatures never look unexpectedly shifted
+  roast: 'light',
   dripper: loadPref('dripper', ['neo', 'classic'], 'neo'),
   beanState: loadPref('beanState', ['frozen', 'fresh'], 'frozen'),
   plan: 'a',
-  testClickInt: 58,
+  testClickInt: 56,
   procFilter: 'all',
   wikiFilter: 'all',
   timerSeconds: 0,
@@ -61,16 +63,18 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
   const dMod = DRIPPER_MODIFIERS[dripperKey];
   const bMod = BEAN_STATE_MODIFIERS[beanStateKey];
 
-  // Grind: Klassik V60 & V60 Neo are 100% IDENTICAL. Hard V60 Floor = 4.0 (40 Klicks) across ALL 22 processes.
-  const rawCenter = base.baseClick + rMod.clickDelta;
+  // Grind: Neo may go slightly finer (-0.2), NEVER below activeFloor (4.0 standard V60, 3.8 Decaf only)
+  const activeFloor = procObj.floorOverride || ZP6_V60_FLOOR;
+  const isDecafFloor = activeFloor === ZP6_DECAF_FLOOR;
+  const rawCenter = base.baseClick + rMod.clickDelta + dMod.clickDelta + bMod.clickDelta;
   const rawMin = rawCenter - base.spread;
-  const floorApplied = rawMin < ZP6_V60_FLOOR;
+  const floorApplied = rawMin < activeFloor;
 
-  const minClick = Math.max(ZP6_V60_FLOOR, rawMin);
+  const minClick = Math.max(activeFloor, rawMin);
   const maxClick = Math.min(90, Math.max(minClick + 4, rawCenter + base.spread));
   const centerClick = Math.round((minClick + maxClick) / 2);
 
-  // Temperature
+  // Temperature (unchanged baseTemp +/- 1 °C + roast delta)
   const tempCenter = Math.max(78, Math.min(96, base.baseTemp + rMod.tempDelta));
   const tempMin = tempCenter - 1;
   const tempMax = tempCenter + 1;
@@ -91,7 +95,7 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
     }
   }
 
-  // Target time adjustment for Hario V60 Neo & Frozen beans (NEVER changes clicks!)
+  // Target time adjustment for Hario V60 Neo & Frozen beans
   const baseRange = parseTimeRange(base.time);
   const rawTimeDelta = dMod.timeDeltaSec + bMod.timeDeltaSec;
   const physMinFloor = isTwoPour ? 75 : 90;
@@ -106,17 +110,29 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
   const nextSlowerPaper = PAPER_BRAKE_LADDER[base.paper] || "Cafec T-92 (TH-1)";
   const showShortTimeCourage = rawTimeDelta < 0 || targetMinSec <= 115;
 
+  let baseRefStr;
+  if (isDecafFloor) {
+    baseRefStr = dripperKey === 'neo'
+      ? "Neo (−0.2) • Decaf-Range inkl. 3.8–3.9"
+      : "Decaf-Range inkl. 3.8–3.9 • gröber ebenfalls top";
+  } else if (floorApplied) {
+    baseRefStr = "V60-Floor aktiv: ≥ 4.0 (40 Klicks) • nicht feiner gehen";
+  } else if (dripperKey === 'neo') {
+    baseRefStr = "Neo: −0.2 Klicks feiner (aber nie unter 4.0)";
+  } else {
+    baseRefStr = "Klassik V60 • Sweetspot ≥ 4.0";
+  }
+
   return {
     ...base,
     centerClick,
     minClick,
     maxClick,
     floorApplied,
+    isDecafFloor,
     clicksStr: `${(minClick / 10).toFixed(1)} – ${(maxClick / 10).toFixed(1)}`,
     micronsStr: `${(minClick * 22).toLocaleString('de-DE')} – ${(maxClick * 22).toLocaleString('de-DE')} µm`,
-    baseRefStr: floorApplied
-      ? "V60-Floor aktiv: ≥ 4.0 (40 Klicks) • Klassik = Neo"
-      : "Gleiche Klicks: Klassik V60 = V60 Neo (nie < 4.0)",
+    baseRefStr,
     tempStr: `${tempMin}–${tempMax} °C`,
     pourBadge,
     isTwoPour,
@@ -181,7 +197,12 @@ function renderDecider() {
 
   const floorBadge = document.getElementById('hero-floor-badge');
   if (floorBadge) {
-    floorBadge.style.display = data.floorApplied ? 'inline-flex' : 'none';
+    if (data.floorApplied) {
+      floorBadge.textContent = data.isDecafFloor ? '⚠ Decaf-Floor ≥ 3.8 aktiv' : '⚠ V60-Floor ≥ 4.0 aktiv';
+      floorBadge.style.display = 'inline-flex';
+    } else {
+      floorBadge.style.display = 'none';
+    }
   }
 
   state.testClickInt = data.centerClick;
@@ -198,7 +219,7 @@ function renderDecider() {
   if (courageBox) {
     if (data.showShortTimeCourage) {
       courageBox.style.display = 'block';
-      courageBox.innerHTML = `<strong>✦ Schnellerer Brew = besseres Ergebnis (${data.time}):</strong> Im V60 Neo nutzt du exakt die gleichen ZP6-Klicks wie im Klassik V60 (nie unter 4.0). Der schnellere Durchlauf ist kein Fehler, sondern belohnt mit mehr Klarheit, saubererer Sensorik und besserem Geschmack in der Tasse. Falls dir Körper fehlt: erst <strong>${data.nextSlowerPaper}</strong> probieren, statt unter 4.0 zu mahlen.`;
+      courageBox.innerHTML = `<strong>✦ Schnellerer Brew = besseres Ergebnis (${data.time}):</strong> Mit dem V60 Neo kannst du etwas feiner gehen (−0.2 Klicks), aber bei regulärem V60 nicht unter <strong>4.0</strong>. Der schnellere Durchlauf ist kein Fehler, sondern belohnt mit mehr Klarheit, saubererer Sensorik und besserem Geschmack in der Tasse. Falls dir Körper fehlt: erst <strong>${data.nextSlowerPaper}</strong> probieren.`;
     } else {
       courageBox.style.display = 'none';
     }
@@ -216,13 +237,27 @@ function renderTestClick() {
 
   const proc = PROCESSES[state.coffeeIndex];
   const data = computeSetup(proc, state.plan, state.roast, state.dripper, state.beanState);
+  const isDecafProfile = proc.floorOverride === ZP6_DECAF_FLOOR;
 
-  if (state.testClickInt < ZP6_V60_FLOOR) {
-    warnEl.className = 'click-warn-bar is-danger';
-    warnEl.innerHTML = `✕ <strong>Unter V60-Untergrenze (&lt; 4.0 / 40 Klicks)!</strong> Mit der ZP6 Special wird der V60 (Klassik &amp; Neo) hier meist zu dicht/backig – kaum Spielraum, außer du willst bewusst ein extrem dichtes Ergebnis. Besser ≥ 4.0 bleiben &amp; ggf. auf <strong>${data.nextSlowerPaper}</strong> wechseln. (OXO/AeroPress bleiben unberührt.)`;
+  if (isDecafProfile) {
+    if (state.testClickInt < ZP6_DECAF_FLOOR) {
+      warnEl.className = 'click-warn-bar is-danger';
+      warnEl.innerHTML = `✕ <strong>Unter Decaf-Untergrenze (&lt; 3.8 / 38 Klicks)!</strong> Auch bei Decaf wird es im V60 darunter meist zu dicht/backig. (OXO/AeroPress bleiben unberührt.)`;
+    } else if (state.testClickInt < ZP6_V60_FLOOR) {
+      warnEl.className = 'click-warn-bar is-info';
+      warnEl.innerHTML = `ℹ <strong>Decaf-Spielraum (3.8–3.9):</strong> Bei Decaf funktionieren 1–2 Klicks feiner oft fantastisch – alternativ gröber (4.2–4.9) für noch mehr Klarheit.`;
+    } else {
+      warnEl.className = 'click-warn-bar';
+      warnEl.textContent = '';
+    }
   } else {
-    warnEl.className = 'click-warn-bar';
-    warnEl.textContent = '';
+    if (state.testClickInt < ZP6_V60_FLOOR) {
+      warnEl.className = 'click-warn-bar is-danger';
+      warnEl.innerHTML = `✕ <strong>Unter V60-Untergrenze (&lt; 4.0 / 40 Klicks)!</strong> Mit der ZP6 Special wird der V60 (Klassik &amp; Neo) hier meist zu dicht/backig – kaum Spielraum, außer du willst bewusst ein sehr dichtes Ergebnis. Lieber ≥ 4.0 bleiben &amp; ggf. auf <strong>${data.nextSlowerPaper}</strong> wechseln. (Decaf 3.8–3.9, OXO &amp; AeroPress bleiben unberührt.)`;
+    } else {
+      warnEl.className = 'click-warn-bar';
+      warnEl.textContent = '';
+    }
   }
 }
 
@@ -235,7 +270,7 @@ function renderOverview() {
     const dLbl = DRIPPER_MODIFIERS[state.dripper].label;
     const bLbl = BEAN_STATE_MODIFIERS[state.beanState].label;
     const rLbl = ROAST_MODIFIERS[state.roast].label;
-    strip.innerHTML = `<span>Aktiv: ${rLbl} • ${dLbl} • ${bLbl}</span><span style="color:var(--abacaplus);">Alle V60 ≥ 4.0</span>`;
+    strip.innerHTML = `<span>Aktiv: ${rLbl} • ${dLbl} • ${bLbl}</span><span style="color:var(--abacaplus);">V60 ≥ 4.0 (Decaf 3.8)</span>`;
   }
 
   const filtered = PROCESSES.map((p, idx) => ({ ...p, idx })).filter(p => {
@@ -313,10 +348,12 @@ function updateCalc(val) {
   let hint = "";
   if (clicks <= 34) {
     hint = "<strong>OXO / Zuppa Zone (2.8–3.3 Klassik, bis 3.6 Lunga):</strong> Für OXO Rapid Brewer &amp; AeroPress Flow-Control ausdrücklich empfohlen (kein V60!).";
+  } else if (clicks <= 37) {
+    hint = "<strong>OXO Lunga (bis 3.6) &amp; AeroPress (3.6–4.1 empfohlen):</strong> Für OXO &amp; AeroPress absolut empfehlenswert. Für V60 zu fein – dort besser ≥ 4.0 bleiben.";
   } else if (clicks <= 39) {
-    hint = "<strong>OXO Lunga (bis 3.6) &amp; AeroPress (3.6–4.1 empfohlen) • zu dicht für V60:</strong> Für V60 (Klassik, Neo &amp; Decaf) unter der <strong>4.0-Grenze</strong> – mit der ZP6 fehlt hier der Spielraum und es wird meist backig/dicht.";
+    hint = "<strong>AeroPress (empfohlen) &amp; Decaf-Spielraum im V60 (3.8–3.9):</strong> Bei Decaf oft fantastisch. Für reguläre V60-Kaffees (Klassik &amp; Neo) unter der <strong>4.0-Grenze</strong> – dort meist zu dicht/backig.";
   } else if (clicks <= 52) {
-    hint = "<strong>ZP6 V60 Sweetspot (4.0–5.2):</strong> Einheitlich für Klassik V60 &amp; V60 Neo (inkl. Decaf)! Ab 40 Klicks klar, juicy &amp; sensorisch optimal – schnellere Neo-Zeiten sind ausdrücklich gewollt.";
+    hint = "<strong>ZP6 V60 Sweetspot (4.0–5.2):</strong> Ab 40 Klicks sauber, klar &amp; juicy! Gilt für Klassik V60 &amp; V60 Neo (Neo darf etwas feiner, aber nie &lt; 4.0).";
   } else if (clicks <= 64) {
     hint = "<strong>Cafec Abaca+ &amp; T-92 Zone (5.3–6.4):</strong> Natural/Thermal Shock im Abaca+ und Washed (Südamerika &amp; Nordic Light) im Cafec T-92.";
   } else if (clicks <= 74) {
@@ -416,7 +453,6 @@ function bindEvents() {
   ['ultralight', 'light', 'medium', 'dark'].forEach(r => {
     document.getElementById(`roast-${r}`).addEventListener('click', () => {
       state.roast = r;
-      savePref('roast', r);
       renderDecider();
       renderOverview();
     });
