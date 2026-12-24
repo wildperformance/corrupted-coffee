@@ -3,11 +3,10 @@ import {
   ROAST_MODIFIERS,
   BEAN_STATE_MODIFIERS,
   DRIPPER_MODIFIERS,
-  ZP6_RECOMMENDED_FLOOR,
-  ZP6_HARD_LIMIT,
+  ZP6_V60_FLOOR,
   PAPER_BRAKE_LADDER
-} from './data/processes.js';
-import { WIKI_CARDS } from './data/wiki.js';
+} from './data/processes.js?v=3.0';
+import { WIKI_CARDS } from './data/wiki.js?v=3.0';
 
 function loadPref(key, allowed, fallback) {
   try {
@@ -62,14 +61,12 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
   const dMod = DRIPPER_MODIFIERS[dripperKey];
   const bMod = BEAN_STATE_MODIFIERS[beanStateKey];
 
-  // Grind: enforce ZP6 filter floor (>= 4.0 standard, 3.8 for Decaf exception)
-  const activeFloor = procObj.floorOverride || ZP6_RECOMMENDED_FLOOR;
-  const isDecafFloor = activeFloor === ZP6_HARD_LIMIT;
-  const rawCenter = base.baseClick + rMod.clickDelta + dMod.clickDelta + bMod.clickDelta;
+  // Grind: Klassik V60 & V60 Neo are 100% IDENTICAL. Hard V60 Floor = 4.0 (40 Klicks) across ALL 22 processes.
+  const rawCenter = base.baseClick + rMod.clickDelta;
   const rawMin = rawCenter - base.spread;
-  const floorApplied = rawMin < activeFloor;
+  const floorApplied = rawMin < ZP6_V60_FLOOR;
 
-  const minClick = Math.max(activeFloor, rawMin);
+  const minClick = Math.max(ZP6_V60_FLOOR, rawMin);
   const maxClick = Math.min(90, Math.max(minClick + 4, rawCenter + base.spread));
   const centerClick = Math.round((minClick + maxClick) / 2);
 
@@ -94,10 +91,10 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
     }
   }
 
-  // Target time adjustment for Hario V60 Neo & Frozen beans
+  // Target time adjustment for Hario V60 Neo & Frozen beans (NEVER changes clicks!)
   const baseRange = parseTimeRange(base.time);
   const rawTimeDelta = dMod.timeDeltaSec + bMod.timeDeltaSec;
-  const physMinFloor = isTwoPour ? 75 : 90; // 1:15 (2-Pour) / 1:30 (3-Pour) realistic post-pour floor
+  const physMinFloor = isTwoPour ? 75 : 90;
   const targetMinSec = Math.max(physMinFloor, baseRange.minSec + rawTimeDelta);
   const targetMaxSec = Math.max(targetMinSec + 18, baseRange.maxSec + rawTimeDelta);
   const timeStr = `${formatTime(targetMinSec)}–${formatTime(targetMaxSec)}`;
@@ -107,7 +104,7 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
     : "Klassik-Referenz";
 
   const nextSlowerPaper = PAPER_BRAKE_LADDER[base.paper] || "Cafec T-92 (TH-1)";
-  const showShortTimeCourage = targetMinSec <= 115 || dripperKey === 'neo' || beanStateKey === 'frozen';
+  const showShortTimeCourage = rawTimeDelta < 0 || targetMinSec <= 115;
 
   return {
     ...base,
@@ -117,11 +114,9 @@ function computeSetup(procObj, planKey, roastKey, dripperKey, beanStateKey) {
     floorApplied,
     clicksStr: `${(minClick / 10).toFixed(1)} – ${(maxClick / 10).toFixed(1)}`,
     micronsStr: `${(minClick * 22).toLocaleString('de-DE')} – ${(maxClick * 22).toLocaleString('de-DE')} µm`,
-    baseRefStr: isDecafFloor
-      ? "Decaf-Ausnahme: 3.8–3.9 OK (OXO/AeroPress unberührt)"
-      : floorApplied
-        ? "Floor aktiv: ≥ 4.0 (abs. 3.8) • Bremse per Papier!"
-        : "Sweetspot ≥ 4.0 • Decaf bis 3.8–3.9 OK",
+    baseRefStr: floorApplied
+      ? "V60-Floor aktiv: ≥ 4.0 (40 Klicks) • Klassik = Neo"
+      : "Gleiche Klicks: Klassik V60 = V60 Neo (nie < 4.0)",
     tempStr: `${tempMin}–${tempMax} °C`,
     pourBadge,
     isTwoPour,
@@ -203,7 +198,7 @@ function renderDecider() {
   if (courageBox) {
     if (data.showShortTimeCourage) {
       courageBox.style.display = 'block';
-      courageBox.innerHTML = `<strong>✦ Mut zur kurzen Zeit (${data.time}):</strong> Läuft es klar, fruchtig und süß durch, ist das kein Brühfehler – kürzere Zeiten liefern mit ZP6 + Slow-Feed oft höhere Klarheit. Zu dünn? Erst <strong>${data.nextSlowerPaper}</strong> probieren, statt unter 4.0 zu mahlen.`;
+      courageBox.innerHTML = `<strong>✦ Schnellerer Brew = besseres Ergebnis (${data.time}):</strong> Im V60 Neo nutzt du exakt die gleichen ZP6-Klicks wie im Klassik V60 (nie unter 4.0). Der schnellere Durchlauf ist kein Fehler, sondern belohnt mit mehr Klarheit, saubererer Sensorik und besserem Geschmack in der Tasse. Falls dir Körper fehlt: erst <strong>${data.nextSlowerPaper}</strong> probieren, statt unter 4.0 zu mahlen.`;
     } else {
       courageBox.style.display = 'none';
     }
@@ -222,18 +217,9 @@ function renderTestClick() {
   const proc = PROCESSES[state.coffeeIndex];
   const data = computeSetup(proc, state.plan, state.roast, state.dripper, state.beanState);
 
-  const isDecafProfile = proc.floorOverride === ZP6_HARD_LIMIT;
-  if (state.testClickInt < ZP6_HARD_LIMIT) {
+  if (state.testClickInt < ZP6_V60_FLOOR) {
     warnEl.className = 'click-warn-bar is-danger';
-    warnEl.innerHTML = `✕ <strong>Unter V60-Untergrenze (&lt; 3.8 / 38 Klicks)!</strong> Im V60 oft backig &amp; klebrig (für OXO/AeroPress aber OK). Im V60 besser auf <strong>${data.nextSlowerPaper}</strong> wechseln.`;
-  } else if (state.testClickInt < ZP6_RECOMMENDED_FLOOR) {
-    if (isDecafProfile) {
-      warnEl.className = 'click-warn-bar is-info';
-      warnEl.innerHTML = `ℹ <strong>Decaf-Ausnahme (3.8–3.9 / 38–39 Klicks):</strong> Bei entkoffeinierten Bohnen sind 1–2 Klicks feiner oft noch gut balanciert – unter 3.8 im V60 lieber per Papier bremsen.`;
-    } else {
-      warnEl.className = 'click-warn-bar is-amber';
-      warnEl.innerHTML = `⚠ <strong>V60-Grenzbereich (3.8–3.9 / 38–39 Klicks):</strong> Bei koffeinhaltigen Bohnen oft zu dicht (bei Decaf &amp; AeroPress OK). Lieber ab <strong>4.0</strong> bleiben &amp; über Filterpapier bremsen.`;
-    }
+    warnEl.innerHTML = `✕ <strong>Unter V60-Untergrenze (&lt; 4.0 / 40 Klicks)!</strong> Mit der ZP6 Special wird der V60 (Klassik &amp; Neo) hier meist zu dicht/backig – kaum Spielraum, außer du willst bewusst ein extrem dichtes Ergebnis. Besser ≥ 4.0 bleiben &amp; ggf. auf <strong>${data.nextSlowerPaper}</strong> wechseln. (OXO/AeroPress bleiben unberührt.)`;
   } else {
     warnEl.className = 'click-warn-bar';
     warnEl.textContent = '';
@@ -249,7 +235,7 @@ function renderOverview() {
     const dLbl = DRIPPER_MODIFIERS[state.dripper].label;
     const bLbl = BEAN_STATE_MODIFIERS[state.beanState].label;
     const rLbl = ROAST_MODIFIERS[state.roast].label;
-    strip.innerHTML = `<span>Aktiv: ${rLbl} • ${dLbl} • ${bLbl}</span><span style="color:var(--abacaplus);">Floor ≥ 4.0</span>`;
+    strip.innerHTML = `<span>Aktiv: ${rLbl} • ${dLbl} • ${bLbl}</span><span style="color:var(--abacaplus);">Alle V60 ≥ 4.0</span>`;
   }
 
   const filtered = PROCESSES.map((p, idx) => ({ ...p, idx })).filter(p => {
@@ -327,12 +313,10 @@ function updateCalc(val) {
   let hint = "";
   if (clicks <= 34) {
     hint = "<strong>OXO / Zuppa Zone (2.8–3.3 Klassik, bis 3.6 Lunga):</strong> Für OXO Rapid Brewer &amp; AeroPress Flow-Control ausdrücklich empfohlen (kein V60!).";
-  } else if (clicks <= 37) {
-    hint = "<strong>Zuppa Lunga (bis 3.6) &amp; AeroPress (3.6–4.1):</strong> Für OXO/AeroPress absolut empfehlenswert! Nur für V60 zu fein (&lt; 3.8) – dort besser Filterpapier wechseln.";
   } else if (clicks <= 39) {
-    hint = "<strong>AeroPress (empfohlen) &amp; Decaf-Ausnahme im V60 (3.8–3.9):</strong> Bei Decaf sind 1–2 Klicks feiner oft OK. Bei normalen V60-Kaffees Grenzbereich – erst Abaca+/T-92 testen!";
+    hint = "<strong>OXO Lunga (bis 3.6) &amp; AeroPress (3.6–4.1 empfohlen) • zu dicht für V60:</strong> Für V60 (Klassik, Neo &amp; Decaf) unter der <strong>4.0-Grenze</strong> – mit der ZP6 fehlt hier der Spielraum und es wird meist backig/dicht.";
   } else if (clicks <= 52) {
-    hint = "<strong>ZP6 V60 Sweetspot (4.0–5.2):</strong> Ab 40 Klicks sauber, klar &amp; juicy! Ideal für Afrika, Anaerobic, Double Lactic Honey, Osmotic, Co-Ferment &amp; Decaf (auch im V60 Neo).";
+    hint = "<strong>ZP6 V60 Sweetspot (4.0–5.2):</strong> Einheitlich für Klassik V60 &amp; V60 Neo (inkl. Decaf)! Ab 40 Klicks klar, juicy &amp; sensorisch optimal – schnellere Neo-Zeiten sind ausdrücklich gewollt.";
   } else if (clicks <= 64) {
     hint = "<strong>Cafec Abaca+ &amp; T-92 Zone (5.3–6.4):</strong> Natural/Thermal Shock im Abaca+ und Washed (Südamerika &amp; Nordic Light) im Cafec T-92.";
   } else if (clicks <= 74) {
@@ -373,7 +357,7 @@ function updateTimerCue() {
       weightEl.textContent = "Läuft…";
     } else if (state.timerSeconds <= data.targetMaxSec) {
       cueBox.classList.add('is-sweetspot');
-      phaseEl.textContent = "✓ Optimal-Fenster! (Mut belohnt)";
+      phaseEl.textContent = "✓ Optimal-Fenster! (Schnell = klar & lecker)";
       weightEl.textContent = "Fertig?";
     } else {
       cueBox.classList.add('is-over');
@@ -395,7 +379,7 @@ function updateTimerCue() {
       weightEl.textContent = "Läuft…";
     } else if (state.timerSeconds <= data.targetMaxSec) {
       cueBox.classList.add('is-sweetspot');
-      phaseEl.textContent = "✓ Optimal-Fenster! (Mut belohnt)";
+      phaseEl.textContent = "✓ Optimal-Fenster! (Schnell = klar & lecker)";
       weightEl.textContent = "Fertig?";
     } else {
       cueBox.classList.add('is-over');
