@@ -926,3 +926,102 @@ input[type="range"] {
 }
 
 .nav-btn svg { width: 20px; height: 20px; }
+
+/* Real-world Floor Warning, Paper Brake & Courage Feedback */
+.floor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--t90-bg);
+  color: var(--t90);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  margin-top: 5px;
+}
+
+.click-warn-bar {
+  display: none;
+  margin-top: -4px;
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  font-size: 11.8px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.click-warn-bar.is-info {
+  display: block;
+  background: var(--abaca-bg);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: var(--abaca);
+}
+
+.click-warn-bar.is-amber {
+  display: block;
+  background: var(--t90-bg);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--t90);
+}
+
+.click-warn-bar.is-danger {
+  display: block;
+  background: var(--rescue-bg);
+  border: 1px solid rgba(251, 113, 133, 0.5);
+  color: var(--rescue);
+}
+
+.time-ref-note {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.2px;
+  color: var(--abacaplus);
+  margin-top: 2px;
+}
+
+.courage-box {
+  margin-top: 10px;
+  background: var(--abacaplus-bg);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 12.2px;
+  color: var(--ink);
+  line-height: 1.44;
+}
+
+.courage-box strong {
+  color: var(--abacaplus);
+}
+
+.timer-cue.is-sweetspot {
+  background: var(--abacaplus-bg);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: var(--abacaplus);
+}
+
+.timer-cue.is-over {
+  background: var(--t90-bg);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: var(--t90);
+}
+
+.overview-status-strip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}

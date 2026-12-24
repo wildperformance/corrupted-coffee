@@ -2,6 +2,7 @@
  * Corrupted Coffee — Process & Origin Database (22 Profiles)
  * Base calibration: 1Zpresso ZP6 Special (0 = Burr Lock, 22 µm/click)
  * Workflow baseline: 45° Slow-Feeding + 3–5 s Steam RDT + 15 g : 225 ml
+ * Praxis-Floor: V60 meist >= 4.0 (Decaf: 3.8–3.9 OK). OXO/Zuppa (2.8–3.6) & AeroPress (3.6–4.1) bleiben unberührt.
  */
 
 export const ROAST_MODIFIERS = {
@@ -11,14 +12,24 @@ export const ROAST_MODIFIERS = {
   dark:       { clickDelta: +4, tempDelta: -6, label: "Dark" }
 };
 
+export const ZP6_RECOMMENDED_FLOOR = 40; // 4.0 (40 Klicks) — ab hier meist klar & juicy
+export const ZP6_HARD_LIMIT = 38;        // 3.8 (38 Klicks) — absolute V60-Untergrenze
+
+export const PAPER_BRAKE_LADDER = {
+  "Cafec Abaca":       "Cafec Abaca+ (oder T-92 für spürbaren Rückstau)",
+  "Cafec T-90 (TH-3)": "Cafec Abaca+ oder Cafec T-92 (TH-1)",
+  "Cafec Abaca+":      "Cafec T-92 (TH-1) (oder Hario NL)",
+  "Cafec T-92 (TH-1)": "Hario NL / 2–3 cm höher gießen (+Agitation)"
+};
+
 export const DRIPPER_MODIFIERS = {
-  neo:     { clickDelta: -5, label: "Hario V60 Neo", note: "High-Flow Rippen (−0.5 Klicks feiner)" },
-  classic: { clickDelta: 0,  label: "Klassik V60",   note: "Standard-V60 Referenz" }
+  neo:     { clickDelta: 0, timeDeltaSec: -20, label: "Hario V60 Neo", note: "Zielzeit −20 s (High-Flow statt feiner mahlen)" },
+  classic: { clickDelta: 0, timeDeltaSec: 0,   label: "Klassik V60",   note: "Standard-V60 Referenz" }
 };
 
 export const BEAN_STATE_MODIFIERS = {
-  frozen: { clickDelta: -2, label: "Gefroren (−18 °C)", note: "Schmalere Partikel / hohes CO₂ (−0.2 Klicks)" },
-  fresh:  { clickDelta: 0,  label: "Raumtemp.",         note: "Entgast bei Raumtemperatur" }
+  frozen: { clickDelta: 0, timeDeltaSec: -10, label: "Gefroren (−18 °C)", note: "Zielzeit −10 s (weniger Brems-Fines / CO₂)" },
+  fresh:  { clickDelta: 0, timeDeltaSec: 0,   label: "Raumtemp.",         note: "Entgast bei Raumtemperatur" }
 };
 
 export const PROCESSES = [
@@ -433,7 +444,7 @@ export const PROCESSES = [
       ratio: "1:15 (225g)",
       time: "1:55–2:15",
       isTwoPour: false,
-      rationale: "Abaca verhindert Clogging zuverlässig und lässt Blaubeer- und Jasminnoten strahlen.",
+      rationale: "Abaca reduziert Clogging deutlich und lässt Blaubeer- und Jasminnoten strahlen.",
       setup: "<strong>Kein Swirl!</strong> Ruhig gießen, damit der Filterboden offen bleibt."
     },
     planB: {
@@ -612,7 +623,7 @@ export const PROCESSES = [
       ratio: "1:15 (225g)",
       time: "1:40–1:55",
       isTwoPour: true,
-      rationale: "2-Pour bei 81 °C schneidet bittere Ferment-Verbindungen komplett ab.",
+      rationale: "2-Pour bei 81 °C reduziert bittere Ferment-Verbindungen spürbar.",
       setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30."
     }
   },
@@ -666,7 +677,7 @@ export const PROCESSES = [
       time: "1:45–2:05",
       isTwoPour: false,
       rationale: "Schneller Abfluss im Abaca bei ~84 °C hält ihn maximal juicy und verhindert Parfüm-Schwere.",
-      setup: "<strong>Grüntee-Ansatz:</strong> Niemals über 88 °C brühen, wenig Agitation, Zielzeit unter 2:05 Min."
+      setup: "<strong>Grüntee-Ansatz:</strong> Möglichst nicht über 88 °C brühen, wenig Agitation, Zielzeit unter 2:05 Min."
     },
     planB: {
       trigger: "Problem: Extreme Candy-Charge wird bitter / künstlich",
@@ -680,7 +691,7 @@ export const PROCESSES = [
       ratio: "1:14 + 15ml",
       time: "1:35–1:50",
       isTwoPour: true,
-      rationale: "Nur 2 Pours bei 80 °C bis 210 g + 15 ml Bypass-Wasser eliminiert jede Bitterspitze sofort.",
+      rationale: "Nur 2 Pours bei 80 °C bis 210 g + 15 ml Bypass-Wasser mildert Bitterspitzen meist deutlich ab.",
       setup: "<strong>2-Pour + Bypass:</strong> 45 g → 210 g, danach 15 g frisches Wasser zugeben."
     }
   },
@@ -722,6 +733,7 @@ export const PROCESSES = [
     origin: "Entkoffeiniert • Poröse Zellstruktur, wenig CO₂, viele Fines",
     originInsight: "Durch die Entkoffeinierung gasen die Bohnen kaum aus, splittern feiner und extrahieren deutlich schneller.",
     cat: "special",
+    floorOverride: 38, // Decaf-Ausnahme: 1–2 Klicks feiner auf 3.8–3.9 OK
     planA: {
       paper: "Cafec Abaca",
       tagClass: "tag-abaca",
@@ -732,8 +744,8 @@ export const PROCESSES = [
       ratio: "1:15 (225g)",
       time: "1:45–2:10",
       isTwoPour: true,
-      rationale: "1× Bloom (2-Pour) + Abaca verhindert Bitterkeit & Trockenheit zuverlässig.",
-      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30 ruhig in die Mitte gießen."
+      rationale: "1× Bloom (2-Pour) + Abaca senkt das Risiko für Bitterkeit & Trockenheit.",
+      setup: "<strong>2-Pour (1× Bloom):</strong> 45 g @ 0:00 → 225 g @ 0:30 ruhig in die Mitte gießen. <em>Decaf-Ausnahme:</em> Bei Bedarf 1–2 Klicks feiner auf <strong>3.8–3.9</strong>."
     },
     planB: {
       trigger: "Problem: Brüchige Charge staut oder wirkt zu dünn",

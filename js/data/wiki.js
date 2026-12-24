@@ -144,7 +144,7 @@ export const WIKI_CARDS = [
       "<strong>Adstringenz (trockenes, pelziges Mundgefühl):</strong> Entsteht durch zu viele Aufgüsse (4–5 Pours) oder zu feinen Mahlgrad. Bleibe bei 2–3 Pours und verzichte auf Swirls.",
       "<strong>Gieß-Physik ohne Mühlen-Verstellung:</strong> Ein zügiger Guss (9–10 ml/s) aus etwas mehr Höhe (kurz bevor der Strahl aufbricht) verwirbelt Fines an die Filterwand und verlängert die Zeit um 10–15 Sek. Ruhiges, tiefes Gießen (5 ml/s) beschleunigt den Durchlauf."
     ],
-    tip: "<strong>Immer nur eine Variable ändern:</strong> Passe zuerst die Zielzeit (2:00–2:30 Min.) über die ZP6-Klicks an, bevor du Temperatur oder Ratio veränderst."
+    tip: "<strong>Immer nur eine Variable ändern:</strong> Sensorik geht vor Stoppuhr! Gehe auf der ZP6 im V60 möglichst nicht unter <strong>4.0</strong> (abs. Grenze <strong>3.8</strong>) – bremse zu schnelle Aufgüsse primär über das <strong>Filterpapier</strong> (Abaca → Abaca+ → T-92), statt immer feiner zu mahlen."
   },
   {
     id: "W03",
@@ -249,7 +249,7 @@ export const WIKI_CARDS = [
       "<strong>0:30 – Zweiter Bloom (auf 90 g):</strong> Nochmal 45 g aufgießen – treibt restliches CO₂ aus und verhindert Channeling.",
       "<strong>1:00 – Hauptguss (auf 225 g):</strong> Zügig (9–10 ml/s) in kleinen Kreisen in der Mitte eingießen. Ziel-Durchlaufzeit: 2:00–2:30 Min."
     ],
-    tip: "<strong>Zeit-Kalibrierung:</strong> Unter 2:00 Min. → 0.2–0.3 Klicks feiner. Über 2:30 Min. → 0.2–0.3 Klicks gröber."
+    tip: "<strong>Zeit-Kalibrierung (Klassik vs. Neo):</strong> Im klassischen V60 meist <strong>2:00–2:30 Min.</strong>; mit <strong>Hario V60 Neo + Gefroren</strong> sind <strong>1:30–2:00 Min.</strong> völlig normal und oft klarer! Schmeckt es wirklich zu dünn, erst auf ein langsameres Papier wechseln statt unter 4.0 zu mahlen."
   },
   {
     id: "W05",
@@ -294,7 +294,7 @@ export const WIKI_CARDS = [
       "<strong>Schnelles Papier & gröberer Mahlgrad:</strong> Cafec Abaca (4.3–5.0 auf ZP6) verhindert, dass die vielen Decaf-Fines den Filter verstopfen.",
       "<strong>Kühler brühen (85–88 °C):</strong> Bewahrt Fruchtigkeit und Süße und verhindert einen trockenen, holzigen Nachgeschmack."
     ],
-    tip: "<strong>Zielzeit 1:45–2:10 Min.:</strong> Sobald das Wasser durchgelaufen ist, Filter direkt abnehmen."
+    tip: "<strong>Zielzeit 1:45–2:10 Min. (V60 Neo: ~1:20–1:45 Min.):</strong> Sobald das Wasser durchgelaufen ist, Filter direkt abnehmen. <em>Decaf-Ausnahme:</em> 1–2 Klicks feiner auf <strong>3.8–3.9</strong> sind bei Bedarf völlig OK."
   },
   {
     id: "W06",
@@ -872,11 +872,11 @@ export const WIKI_CARDS = [
       { lbl: "Lagom P64 / DF64", val: "5.5–7.8 / 50–72" }
     ],
     bullets: [
-      "<strong>1Zpresso ZP6 Special (kalibriert auf 0 = Burr Lock):</strong> Durch 45° Slow-Feeding und 3–5 s Dampf-RDT entstehen minimalste Fines → 4.2–5.2 im schnellen Abaca/T-90 und 5.5–6.8 im dichteren Cafec T-92.",
+      "<strong>1Zpresso ZP6 Special (kalibriert auf 0 = Burr Lock):</strong> Durch 45° Slow-Feeding und 3–5 s Dampf-RDT entstehen sehr wenige Fines. V60-Untergrenze: meist <strong>4.0</strong> (<strong>Decaf: 3.8–3.9 OK</strong>). Für <strong>OXO/Zuppa (2.8–3.6)</strong> &amp; <strong>AeroPress (3.6–4.1)</strong> bleiben feinere Werte ausdrücklich empfohlen.",
       "<strong>Wechsel des Filterpapiers:</strong> Beim Wechsel von schnellem Abaca auf dichteres T-92 immer 15–25 % gröber stellen.",
       "<strong>Zielzeit entscheidet:</strong> Jedes Mahlwerk produziert eine eigene Partikelverteilung – nutze die Klicks als Startwert und steuere über die Durchlaufzeit (2:00–2:30 Min.)."
     ],
-    tip: "<strong>Dosis-Korrektur:</strong> Bei 30 g V60 (+15 g gegenüber Standard) immer +0.5 bis +0.8 Klicks gröber stellen."
+    tip: "<strong>Dosis-Korrektur:</strong> Bei 30 g V60 (+15 g gegenüber Standard) in der Regel +0.5 bis +0.8 Klicks gröber stellen."
   }
 
   ,{
@@ -929,5 +929,64 @@ export const WIKI_CARDS = [
       "<strong>Was „Honey“ über die Herkunft verrät:</strong> Pionierland ist <strong>Costa Rica</strong> (entwickelt zur Wassereinsparung in Micromills), gefolgt von Zentralamerika. In <strong>Brasilien</strong> heißt die klassische Variante <em>Pulped Natural</em> (nussig-schokoladig), während <strong>Kolumbien</strong> Honey heute meist mit <em>Anaerobic / Double Lactic / Mosto</em> kombiniert."
     ],
     tip: "<strong>Faustregel für unbekannte Honey-Packungen:</strong> Steht nur „Honey“ + Zentralamerika drauf → starte mit <strong>Cafec Abaca+ @ 90 °C</strong>. Steht „Kolumbien + Honey + Lactic/Anaerobic“ drauf → wechsle auf <strong>Cafec Abaca @ 85 °C</strong>."
+  }
+
+  ,{
+    id: "W18",
+    cat: "science",
+    badge: "Praxis • ZP6 & V60 Neo",
+    title: "ZP6-Floor (4.0), kurze Zeiten & das Gröber-Paradoxon",
+    sub: "Warum < 3.8–4.0 backig wirkt, wann gröber bremst & warum Mut zur kurzen Zeit gewinnt",
+    svgs: [`
+      <svg viewBox="0 0 340 198" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="336" height="194" rx="12" fill="var(--svg-bg)"/>
+
+        <!-- OBEN LINKS: < 3.8 - 4.0 Klicks (Verdichtet / Backig) -->
+        <rect x="10" y="10" width="155" height="106" rx="10" fill="var(--svg-card)" stroke="rgba(251,113,133,0.5)" stroke-width="1.3"/>
+        <text x="87.5" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="800" fill="#FB7185">✕ ZP6 &lt; 4.0 (abs. 3.8)</text>
+        <polygon points="48,34 127,34 98,79 77,79" fill="var(--svg-cone)" stroke="var(--svg-ink)" stroke-width="1.6"/>
+        <polygon points="62,53 113,53 97,78 78,78" fill="#5A3420"/>
+        <path d="M84,39 L80,55 L85,68 L79,78" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="2.5,2" fill="none"/>
+        <path d="M111,45 Q116,58 103,75" stroke="#FB7185" stroke-width="1.6" fill="none"/>
+        <text x="87.5" y="94" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#FB7185">Backig, klebrig, zu dicht</text>
+        <text x="87.5" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.3" fill="var(--svg-muted)">Channeling / Rand-Bypass täuscht!</text>
+
+        <!-- OBEN RECHTS: >= 4.0 Klicks (Klar / Juicy / Kurz) -->
+        <rect x="175" y="10" width="155" height="106" rx="10" fill="var(--svg-card)" stroke="rgba(52,211,153,0.5)" stroke-width="1.3"/>
+        <text x="252.5" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.2" font-weight="800" fill="#34D399">✓ ZP6 ≥ 4.0 (Sweetspot)</text>
+        <polygon points="213,34 292,34 263,79 242,79" fill="var(--svg-cone)" stroke="var(--svg-ink)" stroke-width="1.6"/>
+        <polygon points="227,54 278,54 262,78 243,78" fill="var(--svg-coffee)"/>
+        <path d="M239,40 L241,72 M252,39 L252,73 M266,40 L264,72" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"/>
+        <text x="252.5" y="94" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#34D399">Klar, juicy &amp; kurz (1:30–2:00)</text>
+        <text x="252.5" y="106" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.3" fill="var(--svg-muted)">Mut zur kurzen Zeit = max. Aroma</text>
+
+        <!-- UNTEN: BREMS-HIERARCHIE & GRÖBER-PARADOXON -->
+        <rect x="10" y="124" width="320" height="64" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)"/>
+        <text x="20" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="8.8" font-weight="800" fill="var(--violet-bright)">Brems-Reihenfolge (wenn es wirklich zu dünn/schnell schmeckt):</text>
+        <rect x="18" y="147" width="102" height="33" rx="6" fill="var(--t92-bg)"/>
+        <text x="69" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#C084FC">1. Papier wechseln</text>
+        <text x="69" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.9" fill="var(--svg-ink)">Abaca → Abaca+ → T-92</text>
+
+        <rect x="125" y="147" width="96" height="33" rx="6" fill="var(--abaca-bg)"/>
+        <text x="173" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#38BDF8">2. Höher gießen</text>
+        <text x="173" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.9" fill="var(--svg-ink)">+Agitation (+10–15 s)</text>
+
+        <rect x="226" y="147" width="96" height="33" rx="6" fill="var(--abacaplus-bg)"/>
+        <text x="274" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="800" fill="#34D399">3. Klicks (≥ 4.0)</text>
+        <text x="274" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.9" fill="var(--svg-ink)">Evtl. gröber testen!</text>
+      </svg>`],
+    metrics: [
+      { lbl: "V60 Empfehlung", val: "≥ 4.0 (40 Klicks)" },
+      { lbl: "Absolute Grenze", val: "3.8 (38 Klicks)" },
+      { lbl: "Neo + Gefroren", val: "−20 bis −30 s Zielzeit" },
+      { lbl: "Hauptbremse", val: "Filterpapier!" }
+    ],
+    bullets: [
+      "<strong>Warum unter 4.0 (bzw. 3.8) backig &amp; klebrig schmeckt:</strong> Feineres Mahlen auf der ZP6 verdichtet den Kern des Betts stark. Mehr gelöste Feinstoffe und Öle verschieben das Mundgefühl oft ins Schwere/Klebrige, während Wasser über feine Risse (Micro-Channeling) oder die Neo-Rippen ausweicht – der Brew bremst also häufig gar nicht zuverlässig ab.",
+      "<strong>Das „Gröber-Paradoxon“ (warum gröber manchmal langsamer läuft):</strong> Bei engerem Mahlgrad klemmen sich Partikel gegenseitig fest („Bridging“). Öffnest du den Spalt leicht, können freie Fines durch die breiteren Kanäle nach unten wandern und die Filterporen bzw. die Spitze zusetzen (Fines-Migration) – die Endphase läuft dadurch mitunter langsamer.",
+      "<strong>Filterpapier schlägt Mühlen-Gewalt:</strong> Willst du spürbar mehr Kontaktzeit und Körper, wechsle meist besser eine Stufe dichter (z. B. <em>Cafec Abaca → Abaca+ → T-92</em> oder <em>Hario NL</em>), statt unter 4.0 zu drehen.",
+      "<strong>Sensorik schlägt Stoppuhr:</strong> Kurze Zeiten von <strong>1:30–1:55 Min.</strong> sind im Hario V60 Neo mit ZP6 + Slow-Feeding + gefrorenen Bohnen kein Fehler, sondern liefern häufig die saubersten, süßesten Tassen."
+    ],
+    tip: "<strong>Ausnahmen &amp; Mut zur kurzen Zeit:</strong> Die 4.0-Regel gilt für klassischen <strong>V60</strong> (bei <strong>Decaf</strong> sind 1–2 Klicks feiner auf <strong>3.8–3.9</strong> OK). <strong>OXO Brewer (2.8–3.6)</strong> &amp; <strong>AeroPress (3.6–4.1)</strong> bleiben davon unberührt! Schmeckt dein V60 bei 1:35 Min. klar und süß, passt alles."
   }
 ];

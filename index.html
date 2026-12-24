@@ -150,6 +150,7 @@
   <!-- Baseline Workflow Strip -->
   <div class="baseline-strip">
     <span class="base-chip"><span class="base-dot"></span>ZP6 (0=Lock, 22µm)</span>
+    <span class="base-chip"><span class="base-dot" style="background:#FBBF24;"></span>Floor ≥ 4.0 (abs. 3.8)</span>
     <span class="base-chip"><span class="base-dot" style="background:#38BDF8;"></span>45° Slow-Feed + 3–5s Dampf</span>
     <span class="base-chip"><span class="base-dot" style="background:#34D399;"></span>15g : 225ml Basis</span>
   </div>
@@ -181,11 +182,11 @@
     <!-- Filterhalter & Bohnen-Zustand (Hario V60 Neo + Gefroren Kompensation) -->
     <div class="setup-cal-grid">
       <div class="cal-group" role="group" aria-label="Filterhalter">
-        <button type="button" class="cal-btn active" id="dripper-neo">V60 Neo<br><small style="font-weight:600;opacity:0.85;">−0.5 Klicks</small></button>
+        <button type="button" class="cal-btn active" id="dripper-neo">V60 Neo<br><small style="font-weight:600;opacity:0.85;">Zielzeit −20 s</small></button>
         <button type="button" class="cal-btn" id="dripper-classic">Klassik V60<br><small style="font-weight:600;opacity:0.85;">Referenz</small></button>
       </div>
       <div class="cal-group" role="group" aria-label="Bohnenzustand">
-        <button type="button" class="cal-btn active" id="beanstate-frozen">Gefroren<br><small style="font-weight:600;opacity:0.85;">−0.2 Klicks</small></button>
+        <button type="button" class="cal-btn active" id="beanstate-frozen">Gefroren<br><small style="font-weight:600;opacity:0.85;">Zielzeit −10 s</small></button>
         <button type="button" class="cal-btn" id="beanstate-fresh">Raumtemp.<br><small style="font-weight:600;opacity:0.85;">Referenz</small></button>
       </div>
     </div>
@@ -220,21 +221,23 @@
       <div class="click-hero-box">
         <div>
           <span style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);font-weight:700;display:block;margin-bottom:2px;">ZP6 Zielbereich</span>
-          <div id="hero-clicks" class="click-main-val">4.8 – 5.4</div>
-          <span id="hero-microns" class="click-sub-um">1.056 – 1.188 µm</span>
+          <div id="hero-clicks" class="click-main-val">5.5 – 6.1</div>
+          <span id="hero-microns" class="click-sub-um">1.210 – 1.342 µm</span>
           <span id="hero-offset-note" class="click-delta-note"></span>
+          <span id="hero-floor-badge" class="floor-badge" style="display:none;">⚠ Floor ≥ 4.0 aktiv</span>
         </div>
 
         <div class="stepper-group">
           <span class="stepper-label">Mein Klick-Test</span>
           <div class="stepper-btns">
             <button type="button" class="step-btn" id="step-minus" aria-label="Feiner">−</button>
-            <div class="live-click-pill" id="live-click-val">5.1</div>
+            <div class="live-click-pill" id="live-click-val">5.8</div>
             <button type="button" class="step-btn" id="step-plus" aria-label="Gröber">+</button>
           </div>
-          <span id="live-click-um" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-muted);">1.122 µm</span>
+          <span id="live-click-um" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-muted);">1.276 µm</span>
         </div>
       </div>
+      <div id="live-click-warning" class="click-warn-bar" role="status" aria-live="polite"></div>
 
       <!-- 3 Kennzahlen -->
       <div class="params-grid">
@@ -248,12 +251,14 @@
         </div>
         <div class="param-cell">
           <span>Zielzeit</span>
-          <strong id="hero-time">2:05–2:30</strong>
+          <strong id="hero-time">1:35–2:00</strong>
+          <span id="hero-time-ref" class="time-ref-note">Basis: 2:05–2:30 (−30 s)</span>
         </div>
       </div>
 
       <p id="hero-rationale" class="rationale-text"></p>
       <div id="hero-setup-box" class="setup-box"></div>
+      <div id="hero-courage-box" class="courage-box" style="display:none;"></div>
     </div>
 
     <!-- Live Brew Timer -->
@@ -268,7 +273,7 @@
           <button type="button" class="t-btn t-btn-reset" id="timer-reset-btn">Reset</button>
         </div>
       </div>
-      <div class="timer-cue">
+      <div class="timer-cue" id="timer-cue-box">
         <span id="timer-phase-label">Bereit: 15 g Kaffee einfüllen</span>
         <span id="timer-target-weight" style="font-family:'JetBrains Mono',monospace;color:var(--violet-bright);">0 g</span>
       </div>
@@ -289,17 +294,18 @@
       <button type="button" class="q-pill" data-cat="coferment">Osmotic / Co-Ferment</button>
       <button type="button" class="q-pill" data-cat="special">Wet-Hulled / Decaf</button>
     </div>
+    <div id="overview-status-strip" class="overview-status-strip"></div>
     <div id="overview-list"></div>
   </section>
 
   <!-- =========================================================
-       TAB 3: KOMPLETTES KAFFEE-WIKI (17 ILLUSTRIERTE KARTEN)
+       TAB 3: KOMPLETTES KAFFEE-WIKI (18 ILLUSTRIERTE KARTEN)
        ========================================================= -->
   <section id="view-wiki" class="view-section">
     <input type="search" id="wiki-search" class="search-input" autocomplete="off" placeholder="Im Wiki suchen (z. B. Honey, Temperatur, Deep 27, Turbo, Lagerung...)">
     <div class="quick-pills" id="wiki-filters">
-      <button type="button" class="q-pill active" data-cat="all">Alle Karten (17)</button>
-      <button type="button" class="q-pill" data-cat="science">Kaffeewissen &amp; Honey</button>
+      <button type="button" class="q-pill active" data-cat="all">Alle Karten (18)</button>
+      <button type="button" class="q-pill" data-cat="science">Wissen, Honey &amp; Neo</button>
       <button type="button" class="q-pill" data-cat="pourover">Pour Over &amp; Halter</button>
       <button type="button" class="q-pill" data-cat="papers">Papiere &amp; Röstgrade</button>
       <button type="button" class="q-pill" data-cat="other">Espresso, Zuppa &amp; Cold Brew</button>
@@ -336,17 +342,25 @@
     <div class="method-item">
       <div class="method-info">
         <strong>Hario V60 Neo (High-Flow Rippen)</strong>
-        <span>Reduziert Wand-Sog &amp; Bypass-Widerstand drastisch (−15 bis −25 s)</span>
+        <span>Weniger Wand-Sog (−15 bis −25 s). Statt feiner zu mahlen: Zielzeit anpassen!</span>
       </div>
-      <div class="method-clicks">−0.5 Klicks<small>−110 µm feiner</small></div>
+      <div class="method-clicks">−20 s Zielzeit<small>Floor ≥ 4.0!</small></div>
     </div>
 
     <div class="method-item">
       <div class="method-info">
         <strong>Gefrorene Bohnen (−18 °C) + Slow-Feed</strong>
-        <span>Schmalere Partikelverteilung (weniger Fines) bzw. mehr CO₂-Auftrieb</span>
+        <span>Weniger Brems-Fines &amp; mehr CO₂-Auftrieb (−5 bis −10 s)</span>
       </div>
-      <div class="method-clicks">−0.2 Klicks<small>−44 µm feiner</small></div>
+      <div class="method-clicks">−10 s Zielzeit<small>Bremse: Papier</small></div>
+    </div>
+
+    <div class="method-item">
+      <div class="method-info">
+        <strong>ZP6 V60-Untergrenze (Praxis-Check)</strong>
+        <span>V60 meist ≥ 4.0 (<strong>Decaf: 3.8–3.9 OK</strong>) • OXO &amp; AeroPress bleiben unberührt</span>
+      </div>
+      <div class="method-clicks">≥ 4.0<small>abs. 3.8</small></div>
     </div>
 
     <div class="selector-label" style="margin-top:16px;">
@@ -355,15 +369,15 @@
 
     <div class="method-item">
       <div class="method-info">
-        <strong>Soup / Zuppa (OXO / AeroPress)</strong>
-        <span>22 g auf 85 ml (Klassik) oder 220 ml (Lunga), 95–98 °C</span>
+        <strong>OXO / Soup / Zuppa (Druck • empfohlen)</strong>
+        <span>22 g auf 85 ml (Klassik 2.8–3.2) oder 220 ml (Lunga 3.3–3.6), 95–98 °C</span>
       </div>
       <div class="method-clicks">2.8 – 3.3<small>616 – 726 µm</small></div>
     </div>
 
     <div class="method-item">
       <div class="method-info">
-        <strong>AeroPress (Bloom &amp; Slow Press)</strong>
+        <strong>AeroPress (Immersion • kein V60!)</strong>
         <span>15–17 g : 250 ml, 45 s Bloom, sanft pressen vor Zischen</span>
       </div>
       <div class="method-clicks">3.6 – 4.1<small>792 – 902 µm</small></div>
